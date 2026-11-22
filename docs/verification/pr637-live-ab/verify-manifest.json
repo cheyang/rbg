@@ -1,0 +1,28 @@
+{
+  "pr": "https://github.com/sgl-project/rbg/pull/637",
+  "topic": "pr637-live-ab",
+  "layer": "live",
+  "cluster": "ACK k8s v1.36.2-aliyun.1, 3 nodes, containerd 2.3.4",
+  "baseSha": "45e6e1c208e1c0526f8b1f2d2fc26c6934ab389a",
+  "headSha": "7b9b47c279e7d24eb386230c668397205785b9d1",
+  "findings": [
+    {
+      "id": "F1",
+      "claim": "Upgrade from a build persisting the old bare-hash groupRestartRevision resets groupRestartCount and releases restartBudgetExhausted without recover=true",
+      "tests": [
+        {
+          "name": "live A/B: organic exhaustion under base, control restart, head swap",
+          "polarity": "bug-canary",
+          "layer": "live",
+          "artifacts": [
+            "results/121108-exhausted-state.txt",
+            "results/121512-control-after-restart.txt",
+            "results/232604-head-after-reset.txt",
+            "results/head-log-bounded.txt"
+          ]
+        }
+      ],
+      "liveNote": "Decisive signal: after starting the head binary, groupRestartRevision flips from bare 64-hex to '<revision-name>/<hash>' while count drops to 0 and exhausted drops to false with no recover annotation on the object; GroupRestartBudgetRecovered event present. With the proposed re-stamp migration the reset must NOT occur (count and exhausted preserved)."
+    }
+  ]
+}

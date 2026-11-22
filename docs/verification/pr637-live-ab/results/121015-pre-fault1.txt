@@ -1,0 +1,13 @@
+===== snapshot pre-fault1 @ 2026-11-22T12:10:15+08:00 =====
+--- RoleInstance bounded (budget fields) ---
+37434133
+groupRestartCount=
+groupRestartRevision=
+restartBudgetExhausted=
+annotations={"kubectl.kubernetes.io/last-applied-configuration":"{\"apiVersion\":\"workloads.x-k8s.io/v1alpha2\",\"kind\":\"RoleInstance\",\"metadata\":{\"annotations\":{},\"name\":\"bounded\",\"namespace\":\"pr637-verify\"},\"spec\":{\"components\":[{\"name\":\"worker\",\"size\":2,\"template\":{\"spec\":{\"containers\":[{\"command\":[\"sh\",\"-c\",\"while [ ! -f /tmp/fail ]; do sleep 2; done; exit 1\"],\"image\":\"alpine:3.20\",\"name\":\"worker\"}],\"restartPolicy\":\"Never\"}}}],\"restartPolicyConfig\":{\"activateAfter\":\"Created\",\"maxGroupRestarts\":1,\"type\":\"RecreateRoleInstanceOnPodRestart\"}}}\n"}
+finalizers=["rbg.workloads.x-k8s.io/group-restart-budget-cleanup"]
+conditions=RoleInstanceReady RoleInstanceAllPodsReady Progressing/True True False
+--- Pods ---
+NAME               UID                                    PHASE     DELETING   RESTARTS   FINALIZERS
+bounded-worker-0   f7e9ea04-b60f-4b73-9908-c56338f8b96e   Running   <none>     0          <none>
+bounded-worker-1   5adc26a8-744b-4fd0-8549-3378869f537c   Running   <none>     0          <none>

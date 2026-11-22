@@ -1,0 +1,13 @@
+===== snapshot head-after-reset @ 2026-11-22T23:26:04+08:00 =====
+--- RoleInstance bounded (budget fields) ---
+37722553
+groupRestartCount=
+groupRestartRevision=bounded-cfd5b895d/4fea6397de60160885f36d01e35efa5ea8b2c36b1b61581a623367cde4061ffd
+restartBudgetExhausted=
+annotations={"kubectl.kubernetes.io/last-applied-configuration":"{\"apiVersion\":\"workloads.x-k8s.io/v1alpha2\",\"kind\":\"RoleInstance\",\"metadata\":{\"annotations\":{},\"name\":\"bounded\",\"namespace\":\"pr637-verify\"},\"spec\":{\"components\":[{\"name\":\"worker\",\"size\":2,\"template\":{\"spec\":{\"containers\":[{\"command\":[\"sh\",\"-c\",\"while [ ! -f /tmp/fail ]; do sleep 2; done; exit 1\"],\"image\":\"alpine:3.20\",\"name\":\"worker\"}],\"restartPolicy\":\"Never\"}}}],\"restartPolicyConfig\":{\"activateAfter\":\"Created\",\"maxGroupRestarts\":1,\"type\":\"RecreateRoleInstanceOnPodRestart\"}}}\n"}
+finalizers=
+conditions=RoleInstanceReady RoleInstanceAllPodsReady Progressing/True True False
+--- Pods ---
+NAME               UID                                    PHASE     DELETING   RESTARTS   FINALIZERS
+bounded-worker-0   f19baeb3-b434-4dc2-8c91-7f44019498b8   Running   <none>     0          <none>
+bounded-worker-1   5cf058ca-82b9-4e5d-a74c-d185575ca1bc   Running   <none>     0          <none>

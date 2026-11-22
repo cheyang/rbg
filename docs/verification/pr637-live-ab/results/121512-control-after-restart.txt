@@ -1,0 +1,13 @@
+===== snapshot control-after-restart @ 2026-11-22T12:15:12+08:00 =====
+--- RoleInstance bounded (budget fields) ---
+37434945
+groupRestartCount=1
+groupRestartRevision=8470f3e5d5dbdbdd593f547f9a661bc633ab8a1508bff02632d4a20216cf3d33
+restartBudgetExhausted=true
+annotations={"kubectl.kubernetes.io/last-applied-configuration":"{\"apiVersion\":\"workloads.x-k8s.io/v1alpha2\",\"kind\":\"RoleInstance\",\"metadata\":{\"annotations\":{},\"name\":\"bounded\",\"namespace\":\"pr637-verify\"},\"spec\":{\"components\":[{\"name\":\"worker\",\"size\":2,\"template\":{\"spec\":{\"containers\":[{\"command\":[\"sh\",\"-c\",\"while [ ! -f /tmp/fail ]; do sleep 2; done; exit 1\"],\"image\":\"alpine:3.20\",\"name\":\"worker\"}],\"restartPolicy\":\"Never\"}}}],\"restartPolicyConfig\":{\"activateAfter\":\"Created\",\"maxGroupRestarts\":1,\"type\":\"RecreateRoleInstanceOnPodRestart\"}}}\n"}
+finalizers=["rbg.workloads.x-k8s.io/group-restart-budget-cleanup"]
+conditions=RoleInstanceReady RoleInstanceAllPodsReady Progressing Degraded/False False True True
+--- Pods ---
+NAME               UID                                    PHASE    DELETING               RESTARTS   FINALIZERS
+bounded-worker-0   a87b4ba7-526d-417f-8c4a-cea4c0f4dd72   Failed   2026-11-22T04:10:42Z   0          [rbg.workloads.x-k8s.io/group-restart-budget-cleanup]
+bounded-worker-1   ca239b06-08b2-446c-8eac-17c07b7c1dd4   Failed   2026-11-22T04:11:13Z   0          [rbg.workloads.x-k8s.io/group-restart-budget-cleanup]

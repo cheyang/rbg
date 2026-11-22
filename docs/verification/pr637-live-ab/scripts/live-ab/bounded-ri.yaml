@@ -1,0 +1,20 @@
+apiVersion: workloads.x-k8s.io/v1alpha2
+kind: RoleInstance
+metadata:
+  name: bounded
+  namespace: pr637-verify
+spec:
+  restartPolicyConfig:
+    type: RecreateRoleInstanceOnPodRestart
+    activateAfter: Created
+    maxGroupRestarts: 1
+  components:
+  - name: worker
+    size: 2
+    template:
+      spec:
+        restartPolicy: Never
+        containers:
+        - name: worker
+          image: alpine:3.20
+          command: ["sh", "-c", "while [ ! -f /tmp/fail ]; do sleep 2; done; exit 1"]
