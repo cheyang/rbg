@@ -1,0 +1,15 @@
+{
+ "assertions": [
+  {
+   "actual": "ba091362 mixed-scope caller fails with up-standalone appeared",
+   "assertionId": "A1",
+   "status": "fail"
+  },
+  {
+   "actual": "revert control executed and removed",
+   "assertionId": "A2",
+   "status": "pass"
+  }
+ ],
+ "message": "expected revert-control target failure"
+}

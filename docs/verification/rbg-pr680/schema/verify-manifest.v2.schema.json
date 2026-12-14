@@ -1,0 +1,343 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openclaw.local/review-finding-verifier/verify-manifest.v2.schema.json",
+  "title": "PR acceptance manifest (v2)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "id", "pr", "revisions", "policy", "problem", "rootCauses", "solutionAssessment", "authorTestAudit", "acceptanceCriteria", "regressionRisks", "environments", "testCases"],
+  "properties": {
+    "schemaVersion": {"type": "string", "const": "2"},
+    "id": {"type": "string", "minLength": 1, "pattern": "^ac-[a-z0-9-]+$"},
+    "pr": {"$ref": "#/$defs/pr"},
+    "revisions": {"$ref": "#/$defs/revisions"},
+    "policy": {"$ref": "#/$defs/policy"},
+    "problem": {"$ref": "#/$defs/problem"},
+    "rootCauses": {"type": "array", "items": {"$ref": "#/$defs/rootCause"}},
+    "solutionAssessment": {"$ref": "#/$defs/solutionAssessment"},
+    "authorTestAudit": {"$ref": "#/$defs/authorTestAudit"},
+    "acceptanceCriteria": {"type": "array", "items": {"$ref": "#/$defs/acceptanceCriterion"}, "minItems": 1},
+    "regressionRisks": {"type": "array", "items": {"$ref": "#/$defs/regressionRisk"}, "minItems": 1},
+    "environments": {"type": "array", "items": {"$ref": "#/$defs/environment"}, "minItems": 1},
+    "testCases": {"type": "array", "items": {"$ref": "#/$defs/testCase"}, "minItems": 1}
+  },
+  "$defs": {
+    "pr": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["url", "repository", "number"],
+      "properties": {
+        "url": {"type": "string", "format": "uri", "minLength": 1},
+        "repository": {"type": "string", "minLength": 3, "pattern": "^[^/]+/[^/]+$"},
+        "number": {"type": "integer", "minimum": 1}
+      }
+    },
+    "revisions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["baseBranch", "baseSha", "mergeBaseSha", "headSha", "harnessRepository", "harnessSha"],
+      "properties": {
+        "baseBranch": {"type": "string", "minLength": 1},
+        "baseSha": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+        "mergeBaseSha": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+        "headSha": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+        "harnessRepository": {"type": "string", "minLength": 3, "pattern": "^[^/]+/[^/]+$"},
+        "harnessSha": {"type": "string", "pattern": "^[0-9a-f]{40}$"}
+      }
+    },
+    "policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kubernetesRequired", "requiredEnvironmentIds", "baseHeadValidity", "harnessCurrentness", "allowSkipRequired", "cleanupMustSucceed", "clusterAuthorization"],
+      "properties": {
+        "kubernetesRequired": {"type": "boolean"},
+        "kubernetesWaiverReason": {"type": "string", "minLength": 1},
+        "requiredEnvironmentIds": {"type": "array", "items": {"type": "string"}},
+        "baseHeadValidity": {"type": "string", "enum": ["both-required", "base-required", "head-required"]},
+        "harnessCurrentness": {"type": "string", "const": "required"},
+        "allowSkipRequired": {"type": "boolean"},
+        "cleanupMustSucceed": {"type": "boolean"},
+        "clusterAuthorization": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["reference", "scope"],
+          "properties": {
+            "reference": {"type": "string", "minLength": 1, "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"},
+            "scope": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["environmentIds", "namespacePrefixes", "allowSharedCluster", "allowClusterScopedChanges", "clusterScopedResources"],
+              "properties": {
+                "environmentIds": {"type": "array", "items": {"type": "string"}},
+                "namespacePrefixes": {"type": "array", "items": {"type": "string"}},
+                "allowSharedCluster": {"type": "boolean"},
+                "allowClusterScopedChanges": {"type": "boolean"},
+                "clusterScopedResources": {"type": "array", "items": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9.-]*$"}}
+              }
+            }
+          }
+        }
+      }
+    },
+    "problem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "type", "statement", "currentBehavior", "expectedBehavior", "requirements"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1, "pattern": "^P[0-9]+$"},
+        "type": {"type": "string", "enum": ["bug", "feature", "performance", "refactor", "non-functional"]},
+        "source": {"type": "string"},
+        "statement": {"type": "string", "minLength": 1},
+        "symptoms": {"type": "string"},
+        "user": {"type": "string"},
+        "config": {"type": "string"},
+        "triggerConditions": {"type": "array", "items": {"type": "string"}},
+        "affectedComponents": {"type": "array", "items": {"type": "string"}},
+        "currentBehavior": {"type": "string", "minLength": 1},
+        "expectedBehavior": {"type": "string", "minLength": 1},
+        "scope": {"type": "string"},
+        "nonGoals": {"type": "array", "items": {"type": "string"}},
+        "value": {"type": "string"},
+        "cost": {"type": "string"},
+        "risk": {"type": "string"},
+        "alternatives": {"type": "array", "items": {"type": "string"}},
+        "requirements": {"$ref": "#/$defs/problemRequirements"}
+      }
+    },
+    "problemRequirements": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "trigger": {"type": "string", "minLength": 1},
+        "observed": {"type": "string", "minLength": 1},
+        "expected": {"type": "string", "minLength": 1},
+        "premise": {"type": "string", "minLength": 1},
+        "requirementBasis": {"type": "string", "minLength": 1},
+        "capabilityGap": {"type": "string", "minLength": 1},
+        "workload": {"type": "string", "minLength": 1},
+        "baseline": {"type": "string", "minLength": 1},
+        "method": {"type": "string", "minLength": 1},
+        "threshold": {"type": "string", "minLength": 1},
+        "resourceCost": {"type": "string", "minLength": 1},
+        "maintenanceGoal": {"type": "string", "minLength": 1},
+        "preservedBehaviors": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1},
+        "validationScope": {"type": "string", "minLength": 1}
+      }
+    },
+    "evidenceReference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["evidenceRef", "description"],
+      "properties": {
+        "evidenceRef": {"type": "string", "minLength": 1, "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"},
+        "description": {"type": "string", "minLength": 1}
+      }
+    },
+    "rootCause": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "problemId", "hypothesis", "mechanism", "supportingEvidence", "status"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1, "pattern": "^RC[0-9]+$"},
+        "problemId": {"type": "string", "minLength": 1, "pattern": "^P[0-9]+$"},
+        "hypothesis": {"type": "string", "minLength": 1},
+        "mechanism": {"type": "string", "minLength": 1},
+        "supportingEvidence": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/$defs/evidenceReference"}
+        },
+        "refutingEvidence": {"type": "array", "items": {"type": "string"}},
+        "alternativeExplanations": {"type": "array", "items": {"type": "string"}},
+        "status": {"type": "string", "enum": ["confirmed", "refuted", "inconclusive", "pending"]},
+        "conditions": {"type": "string"},
+        "scope": {"type": "string"}
+      }
+    },
+    "solutionAssessment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "mappings"],
+      "properties": {
+        "status": {"type": "string", "enum": ["sufficient", "partial", "insufficient", "unknown"]},
+        "mappings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["changedPaths", "rationale"],
+            "properties": {
+              "rootCauseId": {"type": "string", "pattern": "^RC[0-9]+$"},
+              "problemId": {"type": "string", "pattern": "^P[0-9]+$"},
+              "changedPaths": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1},
+              "rationale": {"type": "string", "minLength": 1}
+            }
+          }
+        },
+        "coverage": {"type": "string"},
+        "gaps": {"type": "array", "items": {"type": "string"}},
+        "behavioralChange": {"type": "string"},
+        "compatibility": {"type": "string"}
+      }
+    },
+    "authorTestAudit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "entries"],
+      "properties": {
+        "status": {"type": "string", "enum": ["completed", "pending", "not-applicable"]},
+        "entries": {"type": "array", "items": {"$ref": "#/$defs/authorTestEntry"}},
+        "noChangedTestsReason": {"type": "string", "minLength": 1}
+      }
+    },
+    "authorTestEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["testPath", "change", "origin", "purposes", "testCaseIds", "discovered", "executed", "assertsBusinessOutcome", "mocksTargetBehavior", "weakenedAssertions", "addedSkip", "revertFixCheck", "baseCompatibility", "evidenceRef", "conclusion"],
+      "properties": {
+        "testPath": {"type": "string", "minLength": 1},
+        "change": {"type": "string", "enum": ["added", "modified", "deleted", "skipped"]},
+        "origin": {"type": "string", "enum": ["pr-added", "pr-modified", "existing", "reviewer-added"]},
+        "purposes": {"type": "array", "items": {"type": "string", "enum": ["premise", "root-cause", "acceptance", "regression"]}, "minItems": 1},
+        "testCaseIds": {"type": "array", "items": {"type": "string"}},
+        "discovered": {"type": "boolean"},
+        "executed": {"type": "boolean"},
+        "assertsBusinessOutcome": {"type": "boolean"},
+        "mocksTargetBehavior": {"type": "boolean"},
+        "weakenedAssertions": {"type": "boolean"},
+        "addedSkip": {"type": "boolean"},
+        "revertFixCheck": {"$ref": "#/$defs/revertFixCheck"},
+        "baseCompatibility": {"type": "string", "enum": ["compatible", "incompatible", "not-applicable", "not-run"]},
+        "evidenceRef": {"type": "string", "minLength": 1, "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"},
+        "conclusion": {"type": "string", "enum": ["effective", "ineffective", "not-executable"]},
+        "notes": {"type": "string"}
+      }
+    },
+    "revertFixCheck": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status"],
+      "properties": {
+        "status": {"type": "string", "enum": ["failed-for-target-reason", "passed", "not-applicable", "not-run"]},
+        "evidenceRef": {"type": "string", "minLength": 1, "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"},
+        "reason": {"type": "string", "minLength": 1}
+      }
+    },
+    "acceptanceCriterion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "problemId", "statement", "observableOutcome", "liveRequired", "testCaseIds"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1, "pattern": "^AC[0-9]+$"},
+        "problemId": {"type": "string", "pattern": "^P[0-9]+$"},
+        "statement": {"type": "string", "minLength": 1},
+        "observableOutcome": {"type": "string", "minLength": 1},
+        "liveRequired": {"type": "boolean"},
+        "liveReason": {"type": "string"},
+        "testCaseIds": {"type": "array", "items": {"type": "string"}, "minItems": 1}
+      }
+    },
+    "regressionRisk": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "changedPaths", "affectedBehavior", "impactExplanation", "severity", "disposition", "reason", "liveRequired", "testCaseIds"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1, "pattern": "^R[0-9]+$"},
+        "changedPaths": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1},
+        "affectedBehavior": {"type": "string", "minLength": 1},
+        "impactExplanation": {"type": "string", "minLength": 1},
+        "severity": {"type": "string", "enum": ["blocker", "major", "minor", "low"]},
+        "disposition": {"type": "string", "enum": ["test", "not-applicable"]},
+        "reason": {"type": "string", "minLength": 1},
+        "liveRequired": {"type": "boolean"},
+        "testCaseIds": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "environment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "requirements", "capabilities", "setupDocument"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "kind": {"type": "string", "enum": ["unit", "integration", "kubernetes", "local"]},
+        "requirements": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1},
+        "capabilities": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1},
+        "setupDocument": {"type": "string", "minLength": 1},
+        "provider": {"type": "string"},
+        "versionConstraint": {"type": "string", "pattern": "^(?:>=|<=|>|<|=)?[vV]?[0-9]+(?:\\.[0-9]+){0,3}$"},
+        "namespacePrefix": {"type": "string", "maxLength": 38, "description": "Trailing-hyphen DNS prefix; per-cell namespaces are <prefix><run-id>-<tc>-<target>-<rep> and must fit 63 chars."},
+        "isolation": {"type": "string", "enum": ["dedicated-temp", "shared-namespaced"]},
+        "versionTool": {"type": "string", "minLength": 1, "description": "Which requirement the versionConstraint applies to; required for a verifiable constraint on non-Kubernetes environments."},
+        "clusterScopedChanges": {"type": "boolean"},
+        "authorizationRequired": {"type": "boolean"}
+      }
+    },
+    "testCase": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "role", "origin", "purposes", "required", "criterionIds", "riskIds", "causeIds", "layer", "environmentIds", "document", "sourcePaths", "command", "timeoutSeconds", "repetitions", "preconditions", "steps", "assertions", "expectations", "cleanup"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1, "pattern": "^TC[0-9]+$"},
+        "title": {"type": "string", "minLength": 1},
+        "role": {"type": "string", "enum": ["business", "preflight"]},
+        "origin": {"type": "string", "enum": ["pr-added", "pr-modified", "existing", "reviewer-added"]},
+        "purposes": {"type": "array", "items": {"type": "string", "enum": ["premise", "root-cause", "acceptance", "regression"]}, "minItems": 1},
+        "required": {"type": "boolean"},
+        "criterionIds": {"type": "array", "items": {"type": "string"}},
+        "riskIds": {"type": "array", "items": {"type": "string"}},
+        "causeIds": {"type": "array", "items": {"type": "string"}},
+        "layer": {"type": "string", "enum": ["unit", "integration", "kubernetes", "local"]},
+        "environmentIds": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+        "document": {"type": "string", "minLength": 1},
+        "sourcePaths": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1},
+        "command": {"$ref": "#/$defs/command"},
+        "timeoutSeconds": {"type": "integer", "minimum": 1},
+        "repetitions": {"type": "integer", "minimum": 1},
+        "preconditions": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        "steps": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1},
+        "assertions": {"type": "array", "items": {"$ref": "#/$defs/assertion"}, "minItems": 1},
+        "expectations": {"type": "array", "items": {"$ref": "#/$defs/expectation"}, "minItems": 1},
+        "cleanup": {"$ref": "#/$defs/cleanup"}
+      }
+    },
+    "command": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["argv", "cwd"],
+      "properties": {
+        "argv": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1},
+        "cwd": {"type": "string", "minLength": 1}
+      }
+    },
+    "assertion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "description", "expected"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1, "pattern": "^A[0-9]+$"},
+        "description": {"type": "string", "minLength": 1},
+        "expected": {"type": "string", "minLength": 1}
+      }
+    },
+    "expectation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["target", "outcome"],
+      "properties": {
+        "target": {"type": "string", "enum": ["base", "head"]},
+        "outcome": {"type": "string", "enum": ["pass", "target-failure"]},
+        "failureAssertionIds": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "cleanup": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "verification"],
+      "properties": {
+        "status": {"type": "string", "enum": ["required", "not-required"]},
+        "command": {"type": "string", "minLength": 1},
+        "verification": {"type": "string", "minLength": 1},
+        "failureKind": {"type": "string", "enum": ["product", "infrastructure", "authorization"], "description": "Classification applied when cleanup fails: 'product' means product resource reclamation failed (gate FAIL); 'infrastructure'/'authorization' mean harness or environment cleanup trouble (gate BLOCKED). Default 'infrastructure'."}
+      }
+    }
+  }
+}

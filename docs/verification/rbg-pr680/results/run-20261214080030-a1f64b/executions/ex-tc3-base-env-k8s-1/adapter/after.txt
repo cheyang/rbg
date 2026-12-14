@@ -1,0 +1,314 @@
+#rbg-snapshot v2 namespace=rbg680ac-run-20261214080030-a1f64b-tc3-base-1
+cr/fx-components-74ffd874c4-1 owner=RoleBasedGroup/fx-components revision=1
+cr/fx-components-engine-0-6c4db457d7 owner=RoleInstance/fx-components-engine-0 revision=1
+cr/fx-components-engine-6fc9f6b75d owner=RoleInstanceSet/fx-components-engine revision=1
+cr/fx-lwp-backoff-7957bc646d-1 owner=RoleBasedGroup/fx-lwp-backoff revision=1
+cr/fx-lwp-backoff-engine-0-cbc9bcb7f owner=RoleInstance/fx-lwp-backoff-engine-0 revision=1
+cr/fx-lwp-backoff-engine-7559cccfb5 owner=RoleInstanceSet/fx-lwp-backoff-engine revision=1
+cr/fx-lwp-default-7f7cdf9474-1 owner=RoleBasedGroup/fx-lwp-default revision=1
+cr/fx-lwp-default-engine-0-67b9c6c846 owner=RoleInstance/fx-lwp-default-engine-0 revision=1
+cr/fx-lwp-default-engine-58b9ff8446 owner=RoleInstanceSet/fx-lwp-default-engine revision=1
+cr/fx-lwp-legacy-6c95f5d44b-1 owner=RoleBasedGroup/fx-lwp-legacy revision=1
+cr/fx-lwp-legacy-engine-0-fb5ccb5f8 owner=RoleInstance/fx-lwp-legacy-engine-0 revision=1
+cr/fx-lwp-legacy-engine-7c84444b9d owner=RoleInstanceSet/fx-lwp-legacy-engine revision=1
+cr/fx-standalone-67b8dd7985-1 owner=RoleBasedGroup/fx-standalone revision=1
+cr/fx-standalone-server-0-8d4b465cb owner=RoleInstance/fx-standalone-server-0 revision=1
+cr/fx-standalone-server-1-69b885f648 owner=RoleInstance/fx-standalone-server-1 revision=1
+cr/fx-standalone-server-86dc5598d4 owner=RoleInstanceSet/fx-standalone-server revision=1
+cr/fx-template-ref-6d6654b49c-1 owner=RoleBasedGroup/fx-template-ref revision=1
+cr/fx-template-ref-server-0-54bbcbd86 owner=RoleInstance/fx-template-ref-server-0 revision=1
+cr/fx-template-ref-server-57b94d7b45 owner=RoleInstanceSet/fx-template-ref-server revision=1
+endpoints/s-fx-components-engine ready=fx-components-engine-0-router-0,fx-components-engine-0-worker-0
+endpoints/s-fx-lwp-backoff-engine ready=fx-lwp-backoff-engine-0-0
+endpoints/s-fx-lwp-default-engine ready=fx-lwp-default-engine-0-0
+endpoints/s-fx-lwp-legacy-engine ready=fx-lwp-legacy-engine-0-0
+endpoints/s-fx-standalone-server ready=fx-standalone-server-0,fx-standalone-server-1
+endpoints/s-fx-template-ref-server ready=fx-template-ref-server-0
+pod/fx-components-engine-0-router-0 uid=23a2050f-4ecc-4705-8703-f29b198b15b6 owner=RoleInstance/fx-components-engine-0 node=rbg-pr680-acceptance-8c529a-control-plane images=main:busybox:1.36 initImages=- revision=6c4db457d7 restarts=main:0 initRestarts=-
+pod/fx-components-engine-0-router-0#label:controller-revision-hash value=6c4db457d7
+pod/fx-components-engine-0-router-0#label:rbg.workloads.x-k8s.io/component-id value=0
+pod/fx-components-engine-0-router-0#label:rbg.workloads.x-k8s.io/component-name value=router
+pod/fx-components-engine-0-router-0#label:rbg.workloads.x-k8s.io/component-size value=1
+pod/fx-components-engine-0-router-0#label:rbg.workloads.x-k8s.io/group-name value=fx-components
+pod/fx-components-engine-0-router-0#label:rbg.workloads.x-k8s.io/group-uid value=ab49598603dd7bc172c6f41c1104c1a10f3aa91f
+pod/fx-components-engine-0-router-0#label:rbg.workloads.x-k8s.io/managed value=true
+pod/fx-components-engine-0-router-0#label:rbg.workloads.x-k8s.io/role-instance-index value=0
+pod/fx-components-engine-0-router-0#label:rbg.workloads.x-k8s.io/role-instance-name value=fx-components-engine-0
+pod/fx-components-engine-0-router-0#label:rbg.workloads.x-k8s.io/role-name value=engine
+pod/fx-components-engine-0-router-0#label:statefulset.kubernetes.io/pod-name value=fx-components-engine-0
+pod/fx-components-engine-0-worker-0 uid=02cf8610-04ee-4734-a60c-31fa2a7bdb55 owner=RoleInstance/fx-components-engine-0 node=rbg-pr680-acceptance-8c529a-control-plane images=main:busybox:1.36 initImages=- revision=6c4db457d7 restarts=main:0 initRestarts=-
+pod/fx-components-engine-0-worker-0#label:controller-revision-hash value=6c4db457d7
+pod/fx-components-engine-0-worker-0#label:rbg.workloads.x-k8s.io/component-id value=0
+pod/fx-components-engine-0-worker-0#label:rbg.workloads.x-k8s.io/component-name value=worker
+pod/fx-components-engine-0-worker-0#label:rbg.workloads.x-k8s.io/component-size value=1
+pod/fx-components-engine-0-worker-0#label:rbg.workloads.x-k8s.io/group-name value=fx-components
+pod/fx-components-engine-0-worker-0#label:rbg.workloads.x-k8s.io/group-uid value=ab49598603dd7bc172c6f41c1104c1a10f3aa91f
+pod/fx-components-engine-0-worker-0#label:rbg.workloads.x-k8s.io/managed value=true
+pod/fx-components-engine-0-worker-0#label:rbg.workloads.x-k8s.io/role-instance-index value=0
+pod/fx-components-engine-0-worker-0#label:rbg.workloads.x-k8s.io/role-instance-name value=fx-components-engine-0
+pod/fx-components-engine-0-worker-0#label:rbg.workloads.x-k8s.io/role-name value=engine
+pod/fx-components-engine-0-worker-0#label:statefulset.kubernetes.io/pod-name value=fx-components-engine-0
+pod/fx-lwp-backoff-engine-0-0 uid=dcee11c5-d21f-4af6-8552-eb7d79d77a70 owner=RoleInstance/fx-lwp-backoff-engine-0 node=rbg-pr680-acceptance-8c529a-control-plane images=main:busybox:1.36 initImages=- revision=cbc9bcb7f restarts=main:0 initRestarts=-
+pod/fx-lwp-backoff-engine-0-0#label:controller-revision-hash value=cbc9bcb7f
+pod/fx-lwp-backoff-engine-0-0#label:rbg.workloads.x-k8s.io/component-id value=0
+pod/fx-lwp-backoff-engine-0-0#label:rbg.workloads.x-k8s.io/component-index value=0
+pod/fx-lwp-backoff-engine-0-0#label:rbg.workloads.x-k8s.io/component-name value=leader
+pod/fx-lwp-backoff-engine-0-0#label:rbg.workloads.x-k8s.io/component-size value=2
+pod/fx-lwp-backoff-engine-0-0#label:rbg.workloads.x-k8s.io/group-name value=fx-lwp-backoff
+pod/fx-lwp-backoff-engine-0-0#label:rbg.workloads.x-k8s.io/group-uid value=3e6fe16947161763cd82fdc23d7f8d5442967b8e
+pod/fx-lwp-backoff-engine-0-0#label:rbg.workloads.x-k8s.io/managed value=true
+pod/fx-lwp-backoff-engine-0-0#label:rbg.workloads.x-k8s.io/role-instance-index value=0
+pod/fx-lwp-backoff-engine-0-0#label:rbg.workloads.x-k8s.io/role-instance-name value=fx-lwp-backoff-engine-0
+pod/fx-lwp-backoff-engine-0-0#label:rbg.workloads.x-k8s.io/role-name value=engine
+pod/fx-lwp-backoff-engine-0-0#label:statefulset.kubernetes.io/pod-name value=fx-lwp-backoff-engine-0
+pod/fx-lwp-backoff-engine-0-1 uid=724db99a-1535-44ce-871d-90c11ecc6aed owner=RoleInstance/fx-lwp-backoff-engine-0 node=rbg-pr680-acceptance-8c529a-control-plane images=main:busybox:1.36 initImages=- revision=cbc9bcb7f restarts=main:0 initRestarts=-
+pod/fx-lwp-backoff-engine-0-1#label:controller-revision-hash value=cbc9bcb7f
+pod/fx-lwp-backoff-engine-0-1#label:rbg.workloads.x-k8s.io/component-id value=0
+pod/fx-lwp-backoff-engine-0-1#label:rbg.workloads.x-k8s.io/component-index value=1
+pod/fx-lwp-backoff-engine-0-1#label:rbg.workloads.x-k8s.io/component-name value=worker
+pod/fx-lwp-backoff-engine-0-1#label:rbg.workloads.x-k8s.io/component-size value=2
+pod/fx-lwp-backoff-engine-0-1#label:rbg.workloads.x-k8s.io/group-name value=fx-lwp-backoff
+pod/fx-lwp-backoff-engine-0-1#label:rbg.workloads.x-k8s.io/group-uid value=3e6fe16947161763cd82fdc23d7f8d5442967b8e
+pod/fx-lwp-backoff-engine-0-1#label:rbg.workloads.x-k8s.io/managed value=true
+pod/fx-lwp-backoff-engine-0-1#label:rbg.workloads.x-k8s.io/role-instance-index value=0
+pod/fx-lwp-backoff-engine-0-1#label:rbg.workloads.x-k8s.io/role-instance-name value=fx-lwp-backoff-engine-0
+pod/fx-lwp-backoff-engine-0-1#label:rbg.workloads.x-k8s.io/role-name value=engine
+pod/fx-lwp-backoff-engine-0-1#label:statefulset.kubernetes.io/pod-name value=fx-lwp-backoff-engine-0
+pod/fx-lwp-default-engine-0-0 uid=5f7a2baf-dca3-4c67-8981-0a50f126adfd owner=RoleInstance/fx-lwp-default-engine-0 node=rbg-pr680-acceptance-8c529a-control-plane images=main:busybox:1.36 initImages=- revision=67b9c6c846 restarts=main:0 initRestarts=-
+pod/fx-lwp-default-engine-0-0#label:controller-revision-hash value=67b9c6c846
+pod/fx-lwp-default-engine-0-0#label:rbg.workloads.x-k8s.io/component-id value=0
+pod/fx-lwp-default-engine-0-0#label:rbg.workloads.x-k8s.io/component-index value=0
+pod/fx-lwp-default-engine-0-0#label:rbg.workloads.x-k8s.io/component-name value=leader
+pod/fx-lwp-default-engine-0-0#label:rbg.workloads.x-k8s.io/component-size value=2
+pod/fx-lwp-default-engine-0-0#label:rbg.workloads.x-k8s.io/group-name value=fx-lwp-default
+pod/fx-lwp-default-engine-0-0#label:rbg.workloads.x-k8s.io/group-uid value=fc229d9617db7a703505e661b73e6dc0b9791adb
+pod/fx-lwp-default-engine-0-0#label:rbg.workloads.x-k8s.io/managed value=true
+pod/fx-lwp-default-engine-0-0#label:rbg.workloads.x-k8s.io/role-instance-index value=0
+pod/fx-lwp-default-engine-0-0#label:rbg.workloads.x-k8s.io/role-instance-name value=fx-lwp-default-engine-0
+pod/fx-lwp-default-engine-0-0#label:rbg.workloads.x-k8s.io/role-name value=engine
+pod/fx-lwp-default-engine-0-0#label:statefulset.kubernetes.io/pod-name value=fx-lwp-default-engine-0
+pod/fx-lwp-default-engine-0-1 uid=e805d2a5-6363-452b-9665-fb4c357d33f7 owner=RoleInstance/fx-lwp-default-engine-0 node=rbg-pr680-acceptance-8c529a-control-plane images=main:busybox:1.36 initImages=- revision=67b9c6c846 restarts=main:0 initRestarts=-
+pod/fx-lwp-default-engine-0-1#label:controller-revision-hash value=67b9c6c846
+pod/fx-lwp-default-engine-0-1#label:rbg.workloads.x-k8s.io/component-id value=0
+pod/fx-lwp-default-engine-0-1#label:rbg.workloads.x-k8s.io/component-index value=1
+pod/fx-lwp-default-engine-0-1#label:rbg.workloads.x-k8s.io/component-name value=worker
+pod/fx-lwp-default-engine-0-1#label:rbg.workloads.x-k8s.io/component-size value=2
+pod/fx-lwp-default-engine-0-1#label:rbg.workloads.x-k8s.io/group-name value=fx-lwp-default
+pod/fx-lwp-default-engine-0-1#label:rbg.workloads.x-k8s.io/group-uid value=fc229d9617db7a703505e661b73e6dc0b9791adb
+pod/fx-lwp-default-engine-0-1#label:rbg.workloads.x-k8s.io/managed value=true
+pod/fx-lwp-default-engine-0-1#label:rbg.workloads.x-k8s.io/role-instance-index value=0
+pod/fx-lwp-default-engine-0-1#label:rbg.workloads.x-k8s.io/role-instance-name value=fx-lwp-default-engine-0
+pod/fx-lwp-default-engine-0-1#label:rbg.workloads.x-k8s.io/role-name value=engine
+pod/fx-lwp-default-engine-0-1#label:statefulset.kubernetes.io/pod-name value=fx-lwp-default-engine-0
+pod/fx-lwp-legacy-engine-0-0 uid=43fd8f7b-d05d-4228-9797-3508431a3728 owner=RoleInstance/fx-lwp-legacy-engine-0 node=rbg-pr680-acceptance-8c529a-control-plane images=main:busybox:1.36 initImages=- revision=fb5ccb5f8 restarts=main:0 initRestarts=-
+pod/fx-lwp-legacy-engine-0-0#label:controller-revision-hash value=fb5ccb5f8
+pod/fx-lwp-legacy-engine-0-0#label:rbg.workloads.x-k8s.io/component-id value=0
+pod/fx-lwp-legacy-engine-0-0#label:rbg.workloads.x-k8s.io/component-index value=0
+pod/fx-lwp-legacy-engine-0-0#label:rbg.workloads.x-k8s.io/component-name value=leader
+pod/fx-lwp-legacy-engine-0-0#label:rbg.workloads.x-k8s.io/component-size value=2
+pod/fx-lwp-legacy-engine-0-0#label:rbg.workloads.x-k8s.io/group-name value=fx-lwp-legacy
+pod/fx-lwp-legacy-engine-0-0#label:rbg.workloads.x-k8s.io/group-uid value=b56258d1fc3085f827d1fcb5ea7543acf127a35e
+pod/fx-lwp-legacy-engine-0-0#label:rbg.workloads.x-k8s.io/managed value=true
+pod/fx-lwp-legacy-engine-0-0#label:rbg.workloads.x-k8s.io/role-instance-index value=0
+pod/fx-lwp-legacy-engine-0-0#label:rbg.workloads.x-k8s.io/role-instance-name value=fx-lwp-legacy-engine-0
+pod/fx-lwp-legacy-engine-0-0#label:rbg.workloads.x-k8s.io/role-name value=engine
+pod/fx-lwp-legacy-engine-0-0#label:statefulset.kubernetes.io/pod-name value=fx-lwp-legacy-engine-0
+pod/fx-lwp-legacy-engine-0-1 uid=75772e3b-17ba-41a4-846d-d6455cb87ce0 owner=RoleInstance/fx-lwp-legacy-engine-0 node=rbg-pr680-acceptance-8c529a-control-plane images=main:busybox:1.36 initImages=- revision=fb5ccb5f8 restarts=main:0 initRestarts=-
+pod/fx-lwp-legacy-engine-0-1#label:controller-revision-hash value=fb5ccb5f8
+pod/fx-lwp-legacy-engine-0-1#label:rbg.workloads.x-k8s.io/component-id value=0
+pod/fx-lwp-legacy-engine-0-1#label:rbg.workloads.x-k8s.io/component-index value=1
+pod/fx-lwp-legacy-engine-0-1#label:rbg.workloads.x-k8s.io/component-name value=worker
+pod/fx-lwp-legacy-engine-0-1#label:rbg.workloads.x-k8s.io/component-size value=2
+pod/fx-lwp-legacy-engine-0-1#label:rbg.workloads.x-k8s.io/group-name value=fx-lwp-legacy
+pod/fx-lwp-legacy-engine-0-1#label:rbg.workloads.x-k8s.io/group-uid value=b56258d1fc3085f827d1fcb5ea7543acf127a35e
+pod/fx-lwp-legacy-engine-0-1#label:rbg.workloads.x-k8s.io/managed value=true
+pod/fx-lwp-legacy-engine-0-1#label:rbg.workloads.x-k8s.io/role-instance-index value=0
+pod/fx-lwp-legacy-engine-0-1#label:rbg.workloads.x-k8s.io/role-instance-name value=fx-lwp-legacy-engine-0
+pod/fx-lwp-legacy-engine-0-1#label:rbg.workloads.x-k8s.io/role-name value=engine
+pod/fx-lwp-legacy-engine-0-1#label:statefulset.kubernetes.io/pod-name value=fx-lwp-legacy-engine-0
+pod/fx-standalone-server-0 uid=e99b43fa-eb27-4d44-a60d-f42f1697d327 owner=RoleInstance/fx-standalone-server-0 node=rbg-pr680-acceptance-8c529a-control-plane images=main:busybox:1.36 initImages=- revision=8d4b465cb restarts=main:0 initRestarts=-
+pod/fx-standalone-server-0#label:controller-revision-hash value=8d4b465cb
+pod/fx-standalone-server-0#label:rbg.workloads.x-k8s.io/component-id value=0
+pod/fx-standalone-server-0#label:rbg.workloads.x-k8s.io/component-name value=server
+pod/fx-standalone-server-0#label:rbg.workloads.x-k8s.io/component-size value=1
+pod/fx-standalone-server-0#label:rbg.workloads.x-k8s.io/group-name value=fx-standalone
+pod/fx-standalone-server-0#label:rbg.workloads.x-k8s.io/group-uid value=7f0b08ce1b9edbb1d0fc8bc281e190a40ce7dfa0
+pod/fx-standalone-server-0#label:rbg.workloads.x-k8s.io/managed value=true
+pod/fx-standalone-server-0#label:rbg.workloads.x-k8s.io/role-instance-index value=0
+pod/fx-standalone-server-0#label:rbg.workloads.x-k8s.io/role-instance-name value=fx-standalone-server-0
+pod/fx-standalone-server-0#label:rbg.workloads.x-k8s.io/role-name value=server
+pod/fx-standalone-server-0#label:statefulset.kubernetes.io/pod-name value=fx-standalone-server-0
+pod/fx-standalone-server-1 uid=dbb7cad8-3253-4de1-8f15-c78a318e60bf owner=RoleInstance/fx-standalone-server-1 node=rbg-pr680-acceptance-8c529a-control-plane images=main:busybox:1.36 initImages=- revision=69b885f648 restarts=main:0 initRestarts=-
+pod/fx-standalone-server-1#label:controller-revision-hash value=69b885f648
+pod/fx-standalone-server-1#label:rbg.workloads.x-k8s.io/component-id value=0
+pod/fx-standalone-server-1#label:rbg.workloads.x-k8s.io/component-name value=server
+pod/fx-standalone-server-1#label:rbg.workloads.x-k8s.io/component-size value=1
+pod/fx-standalone-server-1#label:rbg.workloads.x-k8s.io/group-name value=fx-standalone
+pod/fx-standalone-server-1#label:rbg.workloads.x-k8s.io/group-uid value=7f0b08ce1b9edbb1d0fc8bc281e190a40ce7dfa0
+pod/fx-standalone-server-1#label:rbg.workloads.x-k8s.io/managed value=true
+pod/fx-standalone-server-1#label:rbg.workloads.x-k8s.io/role-instance-index value=1
+pod/fx-standalone-server-1#label:rbg.workloads.x-k8s.io/role-instance-name value=fx-standalone-server-1
+pod/fx-standalone-server-1#label:rbg.workloads.x-k8s.io/role-name value=server
+pod/fx-standalone-server-1#label:statefulset.kubernetes.io/pod-name value=fx-standalone-server-1
+pod/fx-template-ref-server-0 uid=ff0b415d-f6a6-43f2-bcdb-2bc158442815 owner=RoleInstance/fx-template-ref-server-0 node=rbg-pr680-acceptance-8c529a-control-plane images=main:busybox:1.36 initImages=- revision=54bbcbd86 restarts=main:0 initRestarts=-
+pod/fx-template-ref-server-0#label:controller-revision-hash value=54bbcbd86
+pod/fx-template-ref-server-0#label:rbg.workloads.x-k8s.io/component-id value=0
+pod/fx-template-ref-server-0#label:rbg.workloads.x-k8s.io/component-name value=server
+pod/fx-template-ref-server-0#label:rbg.workloads.x-k8s.io/component-size value=1
+pod/fx-template-ref-server-0#label:rbg.workloads.x-k8s.io/group-name value=fx-template-ref
+pod/fx-template-ref-server-0#label:rbg.workloads.x-k8s.io/group-uid value=4744531060208e3b5cc1080f9515cd73a503647b
+pod/fx-template-ref-server-0#label:rbg.workloads.x-k8s.io/managed value=true
+pod/fx-template-ref-server-0#label:rbg.workloads.x-k8s.io/role-instance-index value=0
+pod/fx-template-ref-server-0#label:rbg.workloads.x-k8s.io/role-instance-name value=fx-template-ref-server-0
+pod/fx-template-ref-server-0#label:rbg.workloads.x-k8s.io/role-name value=server
+pod/fx-template-ref-server-0#label:statefulset.kubernetes.io/pod-name value=fx-template-ref-server-0
+rbg/fx-components uid=af366bc5-2302-45dd-80fc-4a5ef8404c42 generation=1
+rbg/fx-lwp-backoff uid=3e8f1f09-9f9e-4f0d-a772-9c6494b4f64c generation=1
+rbg/fx-lwp-default uid=c79960b0-439c-4f6c-b7b0-9a3a0e5fccc0 generation=1
+rbg/fx-lwp-legacy uid=18135a69-d632-4b2f-9b79-9d2639a692fd generation=1
+rbg/fx-standalone uid=dfee19ee-018f-4266-a140-1968470d2522 generation=1
+rbg/fx-template-ref uid=a88a1df2-1e40-452b-86e8-54de1c466406 generation=1
+ri/fx-components-engine-0 uid=9aef58c8-176d-497a-9c67-e673afaa50fb generation=1 revision=fx-components-engine-6fc9f6b75d
+ri/fx-components-engine-0#label:controller-revision-hash value=fx-components-engine-6fc9f6b75d
+ri/fx-components-engine-0#label:rbg.workloads.x-k8s.io/group-name value=fx-components
+ri/fx-components-engine-0#label:rbg.workloads.x-k8s.io/group-uid value=ab49598603dd7bc172c6f41c1104c1a10f3aa91f
+ri/fx-components-engine-0#label:rbg.workloads.x-k8s.io/role-instance-index value=0
+ri/fx-components-engine-0#label:rbg.workloads.x-k8s.io/role-name value=engine
+ri/fx-components-engine-0#label:rbg.workloads.x-k8s.io/role-revision-engine value=7bfbd48475
+ri/fx-components-engine-0#label:rbg.workloads.x-k8s.io/role-type value=Components
+ri/fx-components-engine-0#label:statefulset.kubernetes.io/pod-name value=fx-components-engine-0
+ri/fx-lwp-backoff-engine-0 uid=6e737ef8-6456-445e-8a77-3e34a7ee6064 generation=1 revision=fx-lwp-backoff-engine-7559cccfb5
+ri/fx-lwp-backoff-engine-0#label:controller-revision-hash value=fx-lwp-backoff-engine-7559cccfb5
+ri/fx-lwp-backoff-engine-0#label:rbg.workloads.x-k8s.io/group-name value=fx-lwp-backoff
+ri/fx-lwp-backoff-engine-0#label:rbg.workloads.x-k8s.io/group-uid value=3e6fe16947161763cd82fdc23d7f8d5442967b8e
+ri/fx-lwp-backoff-engine-0#label:rbg.workloads.x-k8s.io/role-instance-index value=0
+ri/fx-lwp-backoff-engine-0#label:rbg.workloads.x-k8s.io/role-name value=engine
+ri/fx-lwp-backoff-engine-0#label:rbg.workloads.x-k8s.io/role-revision-engine value=7948c4b4d9
+ri/fx-lwp-backoff-engine-0#label:rbg.workloads.x-k8s.io/role-type value=LeaderWorkerSet
+ri/fx-lwp-backoff-engine-0#label:statefulset.kubernetes.io/pod-name value=fx-lwp-backoff-engine-0
+ri/fx-lwp-default-engine-0 uid=fbb48926-082d-4c58-8b44-fafe750e0c7f generation=1 revision=fx-lwp-default-engine-58b9ff8446
+ri/fx-lwp-default-engine-0#label:controller-revision-hash value=fx-lwp-default-engine-58b9ff8446
+ri/fx-lwp-default-engine-0#label:rbg.workloads.x-k8s.io/group-name value=fx-lwp-default
+ri/fx-lwp-default-engine-0#label:rbg.workloads.x-k8s.io/group-uid value=fc229d9617db7a703505e661b73e6dc0b9791adb
+ri/fx-lwp-default-engine-0#label:rbg.workloads.x-k8s.io/role-instance-index value=0
+ri/fx-lwp-default-engine-0#label:rbg.workloads.x-k8s.io/role-name value=engine
+ri/fx-lwp-default-engine-0#label:rbg.workloads.x-k8s.io/role-revision-engine value=6c896db87f
+ri/fx-lwp-default-engine-0#label:rbg.workloads.x-k8s.io/role-type value=LeaderWorkerSet
+ri/fx-lwp-default-engine-0#label:statefulset.kubernetes.io/pod-name value=fx-lwp-default-engine-0
+ri/fx-lwp-legacy-engine-0 uid=b9dc2710-df42-4940-86b3-130ee872a5a9 generation=1 revision=fx-lwp-legacy-engine-7c84444b9d
+ri/fx-lwp-legacy-engine-0#label:controller-revision-hash value=fx-lwp-legacy-engine-7c84444b9d
+ri/fx-lwp-legacy-engine-0#label:rbg.workloads.x-k8s.io/group-name value=fx-lwp-legacy
+ri/fx-lwp-legacy-engine-0#label:rbg.workloads.x-k8s.io/group-uid value=b56258d1fc3085f827d1fcb5ea7543acf127a35e
+ri/fx-lwp-legacy-engine-0#label:rbg.workloads.x-k8s.io/role-instance-index value=0
+ri/fx-lwp-legacy-engine-0#label:rbg.workloads.x-k8s.io/role-name value=engine
+ri/fx-lwp-legacy-engine-0#label:rbg.workloads.x-k8s.io/role-revision-engine value=68957d7bdc
+ri/fx-lwp-legacy-engine-0#label:rbg.workloads.x-k8s.io/role-type value=LeaderWorkerSet
+ri/fx-lwp-legacy-engine-0#label:statefulset.kubernetes.io/pod-name value=fx-lwp-legacy-engine-0
+ri/fx-standalone-server-0 uid=34e87863-c2b4-459f-979f-810898220825 generation=1 revision=fx-standalone-server-86dc5598d4
+ri/fx-standalone-server-0#label:controller-revision-hash value=fx-standalone-server-86dc5598d4
+ri/fx-standalone-server-0#label:rbg-conventions/remove-me value=true
+ri/fx-standalone-server-0#label:rbg.workloads.x-k8s.io/group-name value=fx-standalone
+ri/fx-standalone-server-0#label:rbg.workloads.x-k8s.io/group-uid value=7f0b08ce1b9edbb1d0fc8bc281e190a40ce7dfa0
+ri/fx-standalone-server-0#label:rbg.workloads.x-k8s.io/role-instance-index value=0
+ri/fx-standalone-server-0#label:rbg.workloads.x-k8s.io/role-name value=server
+ri/fx-standalone-server-0#label:rbg.workloads.x-k8s.io/role-revision-server value=844c57cf4b
+ri/fx-standalone-server-0#label:rbg.workloads.x-k8s.io/role-type value=PodTemplate
+ri/fx-standalone-server-0#label:statefulset.kubernetes.io/pod-name value=fx-standalone-server-0
+ri/fx-standalone-server-1 uid=dec0674b-9072-430f-b381-0697d2e0bf3c generation=1 revision=fx-standalone-server-86dc5598d4
+ri/fx-standalone-server-1#label:controller-revision-hash value=fx-standalone-server-86dc5598d4
+ri/fx-standalone-server-1#label:rbg-conventions/remove-me value=true
+ri/fx-standalone-server-1#label:rbg.workloads.x-k8s.io/group-name value=fx-standalone
+ri/fx-standalone-server-1#label:rbg.workloads.x-k8s.io/group-uid value=7f0b08ce1b9edbb1d0fc8bc281e190a40ce7dfa0
+ri/fx-standalone-server-1#label:rbg.workloads.x-k8s.io/role-instance-index value=1
+ri/fx-standalone-server-1#label:rbg.workloads.x-k8s.io/role-name value=server
+ri/fx-standalone-server-1#label:rbg.workloads.x-k8s.io/role-revision-server value=844c57cf4b
+ri/fx-standalone-server-1#label:rbg.workloads.x-k8s.io/role-type value=PodTemplate
+ri/fx-standalone-server-1#label:statefulset.kubernetes.io/pod-name value=fx-standalone-server-1
+ri/fx-template-ref-server-0 uid=c3fd7e54-bc40-4c2f-94f4-c2cd94121bc5 generation=1 revision=fx-template-ref-server-57b94d7b45
+ri/fx-template-ref-server-0#label:controller-revision-hash value=fx-template-ref-server-57b94d7b45
+ri/fx-template-ref-server-0#label:rbg.workloads.x-k8s.io/group-name value=fx-template-ref
+ri/fx-template-ref-server-0#label:rbg.workloads.x-k8s.io/group-uid value=4744531060208e3b5cc1080f9515cd73a503647b
+ri/fx-template-ref-server-0#label:rbg.workloads.x-k8s.io/role-instance-index value=0
+ri/fx-template-ref-server-0#label:rbg.workloads.x-k8s.io/role-name value=server
+ri/fx-template-ref-server-0#label:rbg.workloads.x-k8s.io/role-revision-server value=74d6f67ff4
+ri/fx-template-ref-server-0#label:rbg.workloads.x-k8s.io/role-type value=PodTemplate
+ri/fx-template-ref-server-0#label:statefulset.kubernetes.io/pod-name value=fx-template-ref-server-0
+ris/fx-components-engine uid=ba22c306-fba1-461e-8891-86bce169b50b generation=2 updateRevision=fx-components-engine-6fc9f6b75d currentRevision=fx-components-engine-6fc9f6b75d roleHash=rbg.workloads.x-k8s.io/role-revision-engine=7bfbd48475
+ris/fx-components-engine#annotation:rbg.workloads.x-k8s.io/role-instance-pattern value=Stateful
+ris/fx-components-engine#annotation:rbg.workloads.x-k8s.io/role-size value=1
+ris/fx-components-engine#label:rbg.workloads.x-k8s.io/group-name value=fx-components
+ris/fx-components-engine#label:rbg.workloads.x-k8s.io/group-uid value=ab49598603dd7bc172c6f41c1104c1a10f3aa91f
+ris/fx-components-engine#label:rbg.workloads.x-k8s.io/role-name value=engine
+ris/fx-components-engine#label:rbg.workloads.x-k8s.io/role-revision-engine value=7bfbd48475
+ris/fx-components-engine#label:rbg.workloads.x-k8s.io/role-type value=Components
+ris/fx-lwp-backoff-engine uid=cfee8ed7-abf0-471e-b73b-d0c7ae3cd24c generation=2 updateRevision=fx-lwp-backoff-engine-7559cccfb5 currentRevision=fx-lwp-backoff-engine-7559cccfb5 roleHash=rbg.workloads.x-k8s.io/role-revision-engine=7948c4b4d9
+ris/fx-lwp-backoff-engine#annotation:rbg.workloads.x-k8s.io/role-instance-pattern value=Stateful
+ris/fx-lwp-backoff-engine#annotation:rbg.workloads.x-k8s.io/role-size value=1
+ris/fx-lwp-backoff-engine#label:rbg.workloads.x-k8s.io/group-name value=fx-lwp-backoff
+ris/fx-lwp-backoff-engine#label:rbg.workloads.x-k8s.io/group-uid value=3e6fe16947161763cd82fdc23d7f8d5442967b8e
+ris/fx-lwp-backoff-engine#label:rbg.workloads.x-k8s.io/role-name value=engine
+ris/fx-lwp-backoff-engine#label:rbg.workloads.x-k8s.io/role-revision-engine value=7948c4b4d9
+ris/fx-lwp-backoff-engine#label:rbg.workloads.x-k8s.io/role-type value=LeaderWorkerSet
+ris/fx-lwp-default-engine uid=ae2202f6-3fe1-4860-8b33-5ac923ebf3f8 generation=2 updateRevision=fx-lwp-default-engine-58b9ff8446 currentRevision=fx-lwp-default-engine-58b9ff8446 roleHash=rbg.workloads.x-k8s.io/role-revision-engine=6c896db87f
+ris/fx-lwp-default-engine#annotation:rbg.workloads.x-k8s.io/role-instance-pattern value=Stateful
+ris/fx-lwp-default-engine#annotation:rbg.workloads.x-k8s.io/role-size value=1
+ris/fx-lwp-default-engine#label:rbg.workloads.x-k8s.io/group-name value=fx-lwp-default
+ris/fx-lwp-default-engine#label:rbg.workloads.x-k8s.io/group-uid value=fc229d9617db7a703505e661b73e6dc0b9791adb
+ris/fx-lwp-default-engine#label:rbg.workloads.x-k8s.io/role-name value=engine
+ris/fx-lwp-default-engine#label:rbg.workloads.x-k8s.io/role-revision-engine value=6c896db87f
+ris/fx-lwp-default-engine#label:rbg.workloads.x-k8s.io/role-type value=LeaderWorkerSet
+ris/fx-lwp-legacy-engine uid=5ab84adc-3d1b-476b-9b6f-1b16f59bd688 generation=2 updateRevision=fx-lwp-legacy-engine-7c84444b9d currentRevision=fx-lwp-legacy-engine-7c84444b9d roleHash=rbg.workloads.x-k8s.io/role-revision-engine=68957d7bdc
+ris/fx-lwp-legacy-engine#annotation:rbg.workloads.x-k8s.io/role-instance-pattern value=Stateful
+ris/fx-lwp-legacy-engine#annotation:rbg.workloads.x-k8s.io/role-size value=1
+ris/fx-lwp-legacy-engine#label:rbg.workloads.x-k8s.io/group-name value=fx-lwp-legacy
+ris/fx-lwp-legacy-engine#label:rbg.workloads.x-k8s.io/group-uid value=b56258d1fc3085f827d1fcb5ea7543acf127a35e
+ris/fx-lwp-legacy-engine#label:rbg.workloads.x-k8s.io/role-name value=engine
+ris/fx-lwp-legacy-engine#label:rbg.workloads.x-k8s.io/role-revision-engine value=68957d7bdc
+ris/fx-lwp-legacy-engine#label:rbg.workloads.x-k8s.io/role-type value=LeaderWorkerSet
+ris/fx-standalone-server uid=df36e025-6684-4762-9722-ca81687fd6bd generation=2 updateRevision=fx-standalone-server-86dc5598d4 currentRevision=fx-standalone-server-86dc5598d4 roleHash=rbg.workloads.x-k8s.io/role-revision-server=844c57cf4b
+ris/fx-standalone-server#annotation:rbg.workloads.x-k8s.io/role-instance-pattern value=Stateful
+ris/fx-standalone-server#annotation:rbg.workloads.x-k8s.io/role-size value=2
+ris/fx-standalone-server#label:rbg-conventions/remove-me value=true
+ris/fx-standalone-server#label:rbg.workloads.x-k8s.io/group-name value=fx-standalone
+ris/fx-standalone-server#label:rbg.workloads.x-k8s.io/group-uid value=7f0b08ce1b9edbb1d0fc8bc281e190a40ce7dfa0
+ris/fx-standalone-server#label:rbg.workloads.x-k8s.io/role-name value=server
+ris/fx-standalone-server#label:rbg.workloads.x-k8s.io/role-revision-server value=844c57cf4b
+ris/fx-standalone-server#label:rbg.workloads.x-k8s.io/role-type value=PodTemplate
+ris/fx-template-ref-server uid=82de0abc-a1d1-4ca8-83e1-9774d899d9ce generation=2 updateRevision=fx-template-ref-server-57b94d7b45 currentRevision=fx-template-ref-server-57b94d7b45 roleHash=rbg.workloads.x-k8s.io/role-revision-server=74d6f67ff4
+ris/fx-template-ref-server#annotation:rbg.workloads.x-k8s.io/role-instance-pattern value=Stateful
+ris/fx-template-ref-server#annotation:rbg.workloads.x-k8s.io/role-size value=1
+ris/fx-template-ref-server#label:rbg.workloads.x-k8s.io/group-name value=fx-template-ref
+ris/fx-template-ref-server#label:rbg.workloads.x-k8s.io/group-uid value=4744531060208e3b5cc1080f9515cd73a503647b
+ris/fx-template-ref-server#label:rbg.workloads.x-k8s.io/role-name value=server
+ris/fx-template-ref-server#label:rbg.workloads.x-k8s.io/role-revision-server value=74d6f67ff4
+ris/fx-template-ref-server#label:rbg.workloads.x-k8s.io/role-type value=PodTemplate
+svc/s-fx-components-engine uid=473f3619-575f-4b0d-9333-6f1473cb1477 type=ClusterIP clusterIP=None ports=- publishNotReady=true selector=rbg.workloads.x-k8s.io/group-name=fx-components,rbg.workloads.x-k8s.io/role-name=engine
+svc/s-fx-components-engine#annotation:rbg.workloads.x-k8s.io/role-size value=1
+svc/s-fx-components-engine#label:rbg.workloads.x-k8s.io/group-name value=fx-components
+svc/s-fx-components-engine#label:rbg.workloads.x-k8s.io/group-uid value=ab49598603dd7bc172c6f41c1104c1a10f3aa91f
+svc/s-fx-components-engine#label:rbg.workloads.x-k8s.io/role-name value=engine
+svc/s-fx-lwp-backoff-engine uid=3424cd1c-c78a-4502-82fd-2f7a03375e88 type=ClusterIP clusterIP=None ports=- publishNotReady=true selector=rbg.workloads.x-k8s.io/component-name=leader,rbg.workloads.x-k8s.io/group-name=fx-lwp-backoff,rbg.workloads.x-k8s.io/role-name=engine
+svc/s-fx-lwp-backoff-engine#annotation:rbg.workloads.x-k8s.io/role-size value=1
+svc/s-fx-lwp-backoff-engine#label:rbg.workloads.x-k8s.io/group-name value=fx-lwp-backoff
+svc/s-fx-lwp-backoff-engine#label:rbg.workloads.x-k8s.io/group-uid value=3e6fe16947161763cd82fdc23d7f8d5442967b8e
+svc/s-fx-lwp-backoff-engine#label:rbg.workloads.x-k8s.io/role-name value=engine
+svc/s-fx-lwp-default-engine uid=5acd3e96-6c56-4701-a927-fa64763a6895 type=ClusterIP clusterIP=None ports=- publishNotReady=true selector=rbg.workloads.x-k8s.io/component-name=leader,rbg.workloads.x-k8s.io/group-name=fx-lwp-default,rbg.workloads.x-k8s.io/role-name=engine
+svc/s-fx-lwp-default-engine#annotation:rbg.workloads.x-k8s.io/role-size value=1
+svc/s-fx-lwp-default-engine#label:rbg.workloads.x-k8s.io/group-name value=fx-lwp-default
+svc/s-fx-lwp-default-engine#label:rbg.workloads.x-k8s.io/group-uid value=fc229d9617db7a703505e661b73e6dc0b9791adb
+svc/s-fx-lwp-default-engine#label:rbg.workloads.x-k8s.io/role-name value=engine
+svc/s-fx-lwp-legacy-engine uid=51f7e9f3-34ca-4452-ad2d-ef0dedfdce41 type=ClusterIP clusterIP=None ports=- publishNotReady=true selector=rbg.workloads.x-k8s.io/component-name=leader,rbg.workloads.x-k8s.io/group-name=fx-lwp-legacy,rbg.workloads.x-k8s.io/role-name=engine
+svc/s-fx-lwp-legacy-engine#annotation:rbg.workloads.x-k8s.io/role-size value=1
+svc/s-fx-lwp-legacy-engine#label:rbg.workloads.x-k8s.io/group-name value=fx-lwp-legacy
+svc/s-fx-lwp-legacy-engine#label:rbg.workloads.x-k8s.io/group-uid value=b56258d1fc3085f827d1fcb5ea7543acf127a35e
+svc/s-fx-lwp-legacy-engine#label:rbg.workloads.x-k8s.io/role-name value=engine
+svc/s-fx-standalone-server uid=184828e9-d543-48b8-a5c5-f8959eefd745 type=ClusterIP clusterIP=None ports=- publishNotReady=true selector=rbg.workloads.x-k8s.io/group-name=fx-standalone,rbg.workloads.x-k8s.io/role-name=server
+svc/s-fx-standalone-server#annotation:rbg.workloads.x-k8s.io/role-size value=2
+svc/s-fx-standalone-server#label:rbg.workloads.x-k8s.io/group-name value=fx-standalone
+svc/s-fx-standalone-server#label:rbg.workloads.x-k8s.io/group-uid value=7f0b08ce1b9edbb1d0fc8bc281e190a40ce7dfa0
+svc/s-fx-standalone-server#label:rbg.workloads.x-k8s.io/role-name value=server
+svc/s-fx-template-ref-server uid=27f844f3-96d5-4c3b-9c56-b5e310d1d0f0 type=ClusterIP clusterIP=None ports=- publishNotReady=true selector=rbg.workloads.x-k8s.io/group-name=fx-template-ref,rbg.workloads.x-k8s.io/role-name=server
+svc/s-fx-template-ref-server#annotation:rbg.workloads.x-k8s.io/role-size value=1
+svc/s-fx-template-ref-server#label:rbg.workloads.x-k8s.io/group-name value=fx-template-ref
+svc/s-fx-template-ref-server#label:rbg.workloads.x-k8s.io/group-uid value=4744531060208e3b5cc1080f9515cd73a503647b
+svc/s-fx-template-ref-server#label:rbg.workloads.x-k8s.io/role-name value=server

@@ -1,0 +1,27 @@
+{
+ "assertions": [
+  {
+   "actual": "rolebasedgroups: v1alpha1 served/storage=True/False, v1alpha2 served/storage=True/True; rolebasedgroupsets: v1alpha1 served/storage=True/False, v1alpha2 served/storage=True/True; rolebasedgroupscalingadapters: v1alpha1 served/storage=True/False, v1alpha2 served/storage=True/True; clusterengineruntimeprofiles: v1alpha1 served/storage=True/False, v1alpha2 served/storage=True/True",
+   "assertionId": "A1",
+   "status": "fail"
+  },
+  {
+   "actual": "one or both legacy manifests still exist",
+   "assertionId": "A2",
+   "status": "fail"
+  },
+  {
+   "actual": "all live resourceVersions stayed unchanged",
+   "assertionId": "A3",
+   "status": "pass"
+  }
+ ],
+ "message": "real API-server server-side dry-run replacement; no live CRD mutation",
+ "subjectArtifacts": [
+  {
+   "buildSource": "target config/crd/bases",
+   "digest": "sha256:3cd2c2094549d4ca16f0aaba1b2dcfdffbb34c0f5dd8fbed41377bc0ddf8ef40",
+   "name": "dual-version-crd-bundle"
+  }
+ ]
+}

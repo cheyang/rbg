@@ -1,0 +1,22 @@
+{
+ "assertions": [
+  {
+   "actual": "PASS: nothing changed (313 records compared)",
+   "assertionId": "A1",
+   "status": "pass"
+  },
+  {
+   "actual": "313 stable snapshot records compared across base->head",
+   "assertionId": "A2",
+   "status": "pass"
+  }
+ ],
+ "message": "RIS-only workloads remained unchanged",
+ "subjectArtifacts": [
+  {
+   "buildSource": "go build ./cmd/rbgs with review-only namespace scope",
+   "digest": "sha256:7c33bff0fce113bd1b39376c434ffef95850178c13988a8daac5ed9dfe8017ee",
+   "name": "namespace-scoped-rbgs-binaries"
+  }
+ ]
+}

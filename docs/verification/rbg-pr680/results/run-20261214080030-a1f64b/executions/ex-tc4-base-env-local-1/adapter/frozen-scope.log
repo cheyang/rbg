@@ -1,0 +1,10 @@
+$ go test -buildvcs=false ./test/e2e/upgrade -run ^TestRBG680FrozenSnapshotScope$ -count=1 -v
+=== RUN   TestRBG680FrozenSnapshotScope
+    frozen_snapshot_acceptance_test.go:44: sections=[the set of RoleBasedGroups changed across the upgrade:
+          - RoleBasedGroup "up-standalone" appeared]
+    frozen_snapshot_acceptance_test.go:46: mixed-scope caller was accepted: unrelated fixtures were not detected
+--- FAIL: TestRBG680FrozenSnapshotScope (0.00s)
+FAIL
+FAIL	sigs.k8s.io/rbgs/test/e2e/upgrade	0.020s
+FAIL
+

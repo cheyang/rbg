@@ -1,0 +1,548 @@
+{
+  "schemaVersion": "2",
+  "id": "ac-rbg-pr680",
+  "pr": {
+    "url": "https://github.com/sgl-project/rbg/pull/680",
+    "repository": "sgl-project/rbg",
+    "number": 680
+  },
+  "revisions": {
+    "baseBranch": "main",
+    "baseSha": "be3b2749ba680dacb452fd87a074a9d5c8a2a49d",
+    "mergeBaseSha": "be3b2749ba680dacb452fd87a074a9d5c8a2a49d",
+    "headSha": "0161da025333441d14f6a668a8423db6e6a05f70",
+    "harnessRepository": "cheyang/skills",
+    "harnessSha": "10e5c182c727d21dd24a9a0a10069db3693ed263"
+  },
+  "policy": {
+    "kubernetesRequired": true,
+    "requiredEnvironmentIds": [
+      "env-k8s"
+    ],
+    "baseHeadValidity": "both-required",
+    "harnessCurrentness": "required",
+    "allowSkipRequired": false,
+    "cleanupMustSucceed": true,
+    "clusterAuthorization": {
+      "reference": "art-authorization",
+      "scope": {
+        "environmentIds": [
+          "env-k8s"
+        ],
+        "namespacePrefixes": [
+          "rbg680ac-"
+        ],
+        "allowSharedCluster": true,
+        "allowClusterScopedChanges": false,
+        "clusterScopedResources": []
+      }
+    }
+  },
+  "problem": {
+    "id": "P1",
+    "type": "bug",
+    "source": "https://github.com/sgl-project/rbg/pull/680",
+    "statement": "The base still serves v1alpha1 and generates legacy CRDs, so the v0.10 cutoff cannot provide a coherent v1alpha2-only API surface.",
+    "currentBehavior": "All four dual-version CRDs serve v1alpha1 and the legacy Instance/InstanceSet manifests remain generated.",
+    "expectedBehavior": "The four dual-version CRDs serve/store only v1alpha2, legacy manifests are gone, and existing RIS-only workloads remain stable.",
+    "scope": "v0.10 API/CRD/controller cutoff; v0.9-to-v0.10 Helm upgrade coverage is explicitly deferred to a follow-up and is outside this acceptance.",
+    "nonGoals": [
+      "running the deferred v0.9-to-v0.10 Helm upgrade leg",
+      "changing or deleting shared cluster CRDs during verification"
+    ],
+    "requirements": {
+      "trigger": "upgrade the controller and CRD bundle to v0.10",
+      "observed": "base dry-run shows v1alpha1 served and legacy manifests generated",
+      "expected": "head dry-run shows only v1alpha2 served/storage and no legacy manifests",
+      "premise": "base causal execution proves the old serving matrix and generated legacy files"
+    }
+  },
+  "rootCauses": [
+    {
+      "id": "RC1",
+      "problemId": "P1",
+      "hypothesis": "Retained legacy API types and CRD/controller paths keep v1alpha1 served and legacy workloads supported.",
+      "mechanism": "controller-gen emits Instance/InstanceSet CRDs from retained Go types and the four dual-version CRDs mark v1alpha1 served=true.",
+      "supportingEvidence": [
+        {
+          "evidenceRef": "art-tc1-base-env-k8s-1",
+          "description": "base causal execution from real API-server dry-run and manifest inspection"
+        }
+      ],
+      "status": "confirmed",
+      "conditions": "v0.10 cutoff",
+      "scope": "API types, CRD manifests, and controller workload selection"
+    }
+  ],
+  "solutionAssessment": {
+    "status": "sufficient",
+    "mappings": [
+      {
+        "rootCauseId": "RC1",
+        "changedPaths": [
+          "api/workloads",
+          "config/crd/bases",
+          "internal/controller/workloads",
+          "pkg/reconciler",
+          "pkg/discovery"
+        ],
+        "rationale": "remove legacy types/reconcilers, stop serving v1alpha1, and preserve the RIS-only path"
+      }
+    ],
+    "coverage": "API serving, manifests, and RIS-only reconcile behavior",
+    "gaps": [
+      "the v0.9-to-v0.10 Helm upgrade profile is deferred to a separate follow-up"
+    ],
+    "behavioralChange": "v1alpha2-only serving and RoleInstanceSet-only reconciliation",
+    "compatibility": "RIS-only workloads must not roll; deprecated objects freeze with InvalidSpec"
+  },
+  "authorTestAudit": {
+    "status": "completed",
+    "entries": [
+      {
+        "testPath": "test/e2e/upgrade/specs.go",
+        "change": "modified",
+        "origin": "pr-modified",
+        "purposes": [
+          "regression"
+        ],
+        "testCaseIds": [
+          "TC4"
+        ],
+        "discovered": true,
+        "executed": true,
+        "assertsBusinessOutcome": true,
+        "mocksTargetBehavior": false,
+        "weakenedAssertions": false,
+        "addedSkip": false,
+        "revertFixCheck": {
+          "status": "failed-for-target-reason",
+          "evidenceRef": "art-tc4-base-env-local-1",
+          "reason": "ba091362 mixed-scope caller fails with up-standalone appeared while base/head scoped controls pass"
+        },
+        "baseCompatibility": "compatible",
+        "evidenceRef": "art-tc4-head-env-local-1",
+        "conclusion": "effective",
+        "notes": "audits the modified frozen spec with a deterministic revert control; no mocks of the snapshot comparator"
+      }
+    ]
+  },
+  "acceptanceCriteria": [
+    {
+      "id": "AC1",
+      "problemId": "P1",
+      "statement": "The head CRD bundle serves and stores only v1alpha2 for the four dual-version resources without reinstalling legacy manifests.",
+      "observableOutcome": "real API-server dry-run returns v1alpha1 served/storage=false and v1alpha2 served/storage=true for all four, with unchanged live resourceVersions",
+      "liveRequired": true,
+      "liveReason": "CRD storage/serving validation and dry-run behavior are API-server behavior and cannot be established by file inspection alone",
+      "testCaseIds": [
+        "TC2"
+      ]
+    }
+  ],
+  "regressionRisks": [
+    {
+      "id": "R1",
+      "changedPaths": [
+        "api/workloads",
+        "config/crd/bases",
+        "internal/controller/workloads",
+        "pkg/reconciler",
+        "pkg/discovery"
+      ],
+      "affectedBehavior": "RIS-only rendering, revisions, Pods, Services, and endpoints",
+      "impactExplanation": "the cutoff removes shared render/reconcile paths and could roll unchanged workloads",
+      "severity": "major",
+      "disposition": "test",
+      "reason": "real controller restart and base-head snapshot comparison is required",
+      "liveRequired": true,
+      "testCaseIds": [
+        "TC3"
+      ]
+    },
+    {
+      "id": "R2",
+      "changedPaths": [
+        "test/e2e/upgrade/specs.go"
+      ],
+      "affectedBehavior": "frozen fixture snapshot comparison",
+      "impactExplanation": "a singleton before map compared with full after capture falsely reports unrelated fixtures as appeared",
+      "severity": "major",
+      "disposition": "test",
+      "reason": "a deterministic base/head control plus the broken intermediate revert is required",
+      "liveRequired": false,
+      "testCaseIds": [
+        "TC5"
+      ]
+    }
+  ],
+  "environments": [
+    {
+      "id": "env-k8s",
+      "kind": "kubernetes",
+      "requirements": [
+        "kubectl",
+        "jq",
+        "KUBECONFIG"
+      ],
+      "capabilities": [
+        "live-api-server",
+        "live-scheduler"
+      ],
+      "setupDocument": "environments/kubernetes.md",
+      "provider": "shared-kubernetes",
+      "versionConstraint": ">=1.28",
+      "namespacePrefix": "rbg680ac-",
+      "isolation": "shared-namespaced",
+      "clusterScopedChanges": false,
+      "authorizationRequired": true
+    },
+    {
+      "id": "env-local",
+      "kind": "local",
+      "requirements": [
+        "python3",
+        "go",
+        "git"
+      ],
+      "capabilities": [
+        "deterministic"
+      ],
+      "setupDocument": "environments/local.md"
+    }
+  ],
+  "testCases": [
+    {
+      "id": "TC1",
+      "title": "Premise: base still serves the legacy API surface",
+      "role": "business",
+      "origin": "reviewer-added",
+      "purposes": [
+        "premise",
+        "root-cause"
+      ],
+      "required": true,
+      "criterionIds": [],
+      "riskIds": [],
+      "causeIds": [
+        "RC1"
+      ],
+      "layer": "kubernetes",
+      "environmentIds": [
+        "env-k8s"
+      ],
+      "document": "cases/crd_matrix.md",
+      "sourcePaths": [
+        "cases/crd_matrix.py",
+        "cases/crd_matrix.md"
+      ],
+      "command": {
+        "argv": [
+          "python3",
+          "crd_matrix.py"
+        ],
+        "cwd": "cases"
+      },
+      "timeoutSeconds": 300,
+      "repetitions": 1,
+      "preconditions": [],
+      "steps": [
+        "Premise: base still serves the legacy API surface"
+      ],
+      "assertions": [
+        {
+          "id": "A1",
+          "description": "four dual-version CRDs are v1alpha2-only served/storage",
+          "expected": "base fails; head passes"
+        },
+        {
+          "id": "A2",
+          "description": "legacy Instance/InstanceSet manifests are absent",
+          "expected": "base fails; head passes"
+        },
+        {
+          "id": "A3",
+          "description": "dry-run leaves live resourceVersions unchanged",
+          "expected": "passes on both"
+        }
+      ],
+      "expectations": [
+        {
+          "target": "base",
+          "outcome": "target-failure",
+          "failureAssertionIds": [
+            "A1",
+            "A2"
+          ]
+        }
+      ],
+      "cleanup": {
+        "status": "not-required",
+        "verification": "no Kubernetes resources; temporary files/worktrees are removed"
+      }
+    },
+    {
+      "id": "TC2",
+      "title": "Acceptance: head serves only v1alpha2 on the dual-version CRDs",
+      "role": "business",
+      "origin": "reviewer-added",
+      "purposes": [
+        "acceptance"
+      ],
+      "required": true,
+      "criterionIds": [
+        "AC1"
+      ],
+      "riskIds": [],
+      "causeIds": [],
+      "layer": "kubernetes",
+      "environmentIds": [
+        "env-k8s"
+      ],
+      "document": "cases/crd_matrix.md",
+      "sourcePaths": [
+        "cases/crd_matrix.py",
+        "cases/crd_matrix.md"
+      ],
+      "command": {
+        "argv": [
+          "python3",
+          "crd_matrix.py"
+        ],
+        "cwd": "cases"
+      },
+      "timeoutSeconds": 300,
+      "repetitions": 1,
+      "preconditions": [],
+      "steps": [
+        "Acceptance: head serves only v1alpha2 on the dual-version CRDs"
+      ],
+      "assertions": [
+        {
+          "id": "A1",
+          "description": "four dual-version CRDs are v1alpha2-only served/storage",
+          "expected": "base fails; head passes"
+        },
+        {
+          "id": "A2",
+          "description": "legacy Instance/InstanceSet manifests are absent",
+          "expected": "base fails; head passes"
+        },
+        {
+          "id": "A3",
+          "description": "dry-run leaves live resourceVersions unchanged",
+          "expected": "passes on both"
+        }
+      ],
+      "expectations": [
+        {
+          "target": "base",
+          "outcome": "target-failure",
+          "failureAssertionIds": [
+            "A1",
+            "A2"
+          ]
+        },
+        {
+          "target": "head",
+          "outcome": "pass"
+        }
+      ],
+      "cleanup": {
+        "status": "not-required",
+        "verification": "no Kubernetes resources; temporary files/worktrees are removed"
+      }
+    },
+    {
+      "id": "TC3",
+      "title": "Regression: RIS-only workloads do not churn on restart or base-head swap",
+      "role": "business",
+      "origin": "reviewer-added",
+      "purposes": [
+        "regression"
+      ],
+      "required": true,
+      "criterionIds": [],
+      "riskIds": [
+        "R1"
+      ],
+      "causeIds": [],
+      "layer": "kubernetes",
+      "environmentIds": [
+        "env-k8s"
+      ],
+      "document": "cases/ris_no_churn.md",
+      "sourcePaths": [
+        "cases/ris_no_churn.py",
+        "cases/tc3_cleanup.py",
+        "cases/tc3_cleanup_verify.py",
+        "cases/ris_no_churn.md"
+      ],
+      "command": {
+        "argv": [
+          "python3",
+          "ris_no_churn.py"
+        ],
+        "cwd": "cases"
+      },
+      "timeoutSeconds": 1200,
+      "repetitions": 1,
+      "preconditions": [],
+      "steps": [
+        "Regression: RIS-only workloads do not churn on restart or base-head swap"
+      ],
+      "assertions": [
+        {
+          "id": "A1",
+          "description": "snapshot comparison reports no changes",
+          "expected": "passes on base and head"
+        },
+        {
+          "id": "A2",
+          "description": "all snapshot records are stable",
+          "expected": "more than 300 stable records"
+        }
+      ],
+      "expectations": [
+        {
+          "target": "base",
+          "outcome": "pass"
+        },
+        {
+          "target": "head",
+          "outcome": "pass"
+        }
+      ],
+      "cleanup": {
+        "status": "required",
+        "command": "python3 cases/tc3_cleanup.py",
+        "verification": "python3 cases/tc3_cleanup_verify.py"
+      }
+    },
+    {
+      "id": "TC4",
+      "title": "Regression: frozen snapshot comparisons are symmetric and the revert control bites",
+      "role": "business",
+      "origin": "pr-modified",
+      "purposes": [
+        "regression"
+      ],
+      "required": true,
+      "criterionIds": [],
+      "riskIds": [],
+      "causeIds": [],
+      "layer": "local",
+      "environmentIds": [
+        "env-local"
+      ],
+      "document": "cases/frozen_scope.md",
+      "sourcePaths": [
+        "cases/frozen_scope.py",
+        "cases/frozen_snapshot_acceptance_test.go",
+        "cases/frozen_scope.md",
+        "test/e2e/upgrade/specs.go"
+      ],
+      "command": {
+        "argv": [
+          "python3",
+          "frozen_scope.py"
+        ],
+        "cwd": "cases"
+      },
+      "timeoutSeconds": 600,
+      "repetitions": 1,
+      "preconditions": [],
+      "steps": [
+        "Regression: frozen snapshot comparisons are symmetric and the revert control bites"
+      ],
+      "assertions": [
+        {
+          "id": "A1",
+          "description": "mixed-scope revert control fails",
+          "expected": "base revert control fails; head passes"
+        },
+        {
+          "id": "A2",
+          "description": "temporary control worktree is removed",
+          "expected": "passes on base and head"
+        }
+      ],
+      "expectations": [
+        {
+          "target": "base",
+          "outcome": "target-failure",
+          "failureAssertionIds": [
+            "A1"
+          ]
+        },
+        {
+          "target": "head",
+          "outcome": "pass"
+        }
+      ],
+      "cleanup": {
+        "status": "not-required",
+        "verification": "no Kubernetes resources; temporary files/worktrees are removed"
+      }
+    },
+    {
+      "id": "TC5",
+      "title": "Regression: base and head keep frozen snapshot comparisons symmetric",
+      "role": "business",
+      "origin": "reviewer-added",
+      "purposes": [
+        "regression"
+      ],
+      "required": true,
+      "criterionIds": [],
+      "riskIds": [
+        "R2"
+      ],
+      "causeIds": [],
+      "layer": "local",
+      "environmentIds": [
+        "env-local"
+      ],
+      "document": "cases/frozen_scope.md",
+      "sourcePaths": [
+        "cases/frozen_scope.py",
+        "cases/frozen_snapshot_acceptance_test.go",
+        "cases/frozen_scope.md"
+      ],
+      "command": {
+        "argv": [
+          "python3",
+          "frozen_scope.py"
+        ],
+        "cwd": "cases"
+      },
+      "timeoutSeconds": 600,
+      "repetitions": 1,
+      "preconditions": [],
+      "steps": [
+        "Regression: frozen snapshot comparisons are symmetric and the revert control bites"
+      ],
+      "assertions": [
+        {
+          "id": "A1",
+          "description": "symmetric comparison passes on base and head",
+          "expected": "passes on both"
+        }
+      ],
+      "expectations": [
+        {
+          "target": "base",
+          "outcome": "pass"
+        },
+        {
+          "target": "head",
+          "outcome": "pass"
+        }
+      ],
+      "cleanup": {
+        "status": "not-required",
+        "verification": "no Kubernetes resources; temporary files/worktrees are removed"
+      }
+    }
+  ]
+}

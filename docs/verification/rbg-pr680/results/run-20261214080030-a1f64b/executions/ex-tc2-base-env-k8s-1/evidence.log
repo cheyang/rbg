@@ -1,0 +1,69 @@
+run=run-20261214080030-a1f64b execution=ex-tc2-base-env-k8s-1 testcase=TC2 target=base env=env-k8s repetition=1
+
+argv=['python3', 'crd_matrix.py'] cwd=/tmp/acceptance-package-4hyytc6_/pkg/cases
+
+targetSha=be3b2749ba680dacb452fd87a074a9d5c8a2a49d worktree=/tmp/acceptance-worktrees-ufh687jp/base
+
+=== stdout ===
+{
+  "assertions": [
+    {
+      "assertionId": "A1",
+      "status": "fail",
+      "actual": "rolebasedgroups: v1alpha1 served/storage=True/False, v1alpha2 served/storage=True/True; rolebasedgroupsets: v1alpha1 served/storage=True/False, v1alpha2 served/storage=True/True; rolebasedgroupscalingadapters: v1alpha1 served/storage=True/False, v1alpha2 served/storage=True/True; clusterengineruntimeprofiles: v1alpha1 served/storage=True/False, v1alpha2 served/storage=True/True"
+    },
+    {
+      "assertionId": "A2",
+      "status": "fail",
+      "actual": "one or both legacy manifests still exist"
+    },
+    {
+      "assertionId": "A3",
+      "status": "pass",
+      "actual": "all live resourceVersions stayed unchanged"
+    }
+  ],
+  "message": "real API-server server-side dry-run replacement; no live CRD mutation",
+  "subjectArtifacts": [
+    {
+      "name": "dual-version-crd-bundle",
+      "digest": "sha256:3cd2c2094549d4ca16f0aaba1b2dcfdffbb34c0f5dd8fbed41377bc0ddf8ef40",
+      "buildSource": "target config/crd/bases"
+    }
+  ]
+}
+
+=== stderr ===
+
+
+=== result.json ===
+{
+ "assertions": [
+  {
+   "actual": "rolebasedgroups: v1alpha1 served/storage=True/False, v1alpha2 served/storage=True/True; rolebasedgroupsets: v1alpha1 served/storage=True/False, v1alpha2 served/storage=True/True; rolebasedgroupscalingadapters: v1alpha1 served/storage=True/False, v1alpha2 served/storage=True/True; clusterengineruntimeprofiles: v1alpha1 served/storage=True/False, v1alpha2 served/storage=True/True",
+   "assertionId": "A1",
+   "status": "fail"
+  },
+  {
+   "actual": "one or both legacy manifests still exist",
+   "assertionId": "A2",
+   "status": "fail"
+  },
+  {
+   "actual": "all live resourceVersions stayed unchanged",
+   "assertionId": "A3",
+   "status": "pass"
+  }
+ ],
+ "message": "real API-server server-side dry-run replacement; no live CRD mutation",
+ "subjectArtifacts": [
+  {
+   "buildSource": "target config/crd/bases",
+   "digest": "sha256:3cd2c2094549d4ca16f0aaba1b2dcfdffbb34c0f5dd8fbed41377bc0ddf8ef40",
+   "name": "dual-version-crd-bundle"
+  }
+ ]
+}
+
+
+dropped non-regular adapter entries (nofollow): .kube

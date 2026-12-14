@@ -1,0 +1,27 @@
+{
+ "assertions": [
+  {
+   "actual": "all four dual-version CRDs are v1alpha2-only served/storage",
+   "assertionId": "A1",
+   "status": "pass"
+  },
+  {
+   "actual": "both Instance and InstanceSet manifests are absent",
+   "assertionId": "A2",
+   "status": "pass"
+  },
+  {
+   "actual": "all live resourceVersions stayed unchanged",
+   "assertionId": "A3",
+   "status": "pass"
+  }
+ ],
+ "message": "real API-server server-side dry-run replacement; no live CRD mutation",
+ "subjectArtifacts": [
+  {
+   "buildSource": "target config/crd/bases",
+   "digest": "sha256:638a93f9d12d910ed530df5ed11d4816401095883c5ab17c9c16c19bf29eafd9",
+   "name": "dual-version-crd-bundle"
+  }
+ ]
+}

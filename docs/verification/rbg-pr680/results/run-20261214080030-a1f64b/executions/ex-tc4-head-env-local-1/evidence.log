@@ -1,0 +1,45 @@
+run=run-20261214080030-a1f64b execution=ex-tc4-head-env-local-1 testcase=TC4 target=head env=env-local repetition=1
+
+argv=['python3', 'frozen_scope.py'] cwd=/tmp/acceptance-package-4hyytc6_/pkg/cases
+
+targetSha=0161da025333441d14f6a668a8423db6e6a05f70 worktree=/tmp/acceptance-worktrees-ufh687jp/head
+
+=== stdout ===
+{
+  "assertions": [
+    {
+      "assertionId": "A1",
+      "status": "pass",
+      "actual": "base/head scoped comparisons pass; ba091362 mixed-scope control fails with up-standalone appeared"
+    },
+    {
+      "assertionId": "A2",
+      "status": "pass",
+      "actual": "broken control was removed; current worktree test passed"
+    }
+  ],
+  "message": "frozen snapshot regression and revert control passed"
+}
+
+=== stderr ===
+
+
+=== result.json ===
+{
+ "assertions": [
+  {
+   "actual": "base/head scoped comparisons pass; ba091362 mixed-scope control fails with up-standalone appeared",
+   "assertionId": "A1",
+   "status": "pass"
+  },
+  {
+   "actual": "broken control was removed; current worktree test passed",
+   "assertionId": "A2",
+   "status": "pass"
+  }
+ ],
+ "message": "frozen snapshot regression and revert control passed"
+}
+
+
+dropped non-regular adapter entries (nofollow): .cache, .config, current-source

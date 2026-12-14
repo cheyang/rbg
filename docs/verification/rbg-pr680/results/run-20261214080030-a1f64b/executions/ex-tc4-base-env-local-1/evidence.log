@@ -1,0 +1,45 @@
+run=run-20261214080030-a1f64b execution=ex-tc4-base-env-local-1 testcase=TC4 target=base env=env-local repetition=1
+
+argv=['python3', 'frozen_scope.py'] cwd=/tmp/acceptance-package-4hyytc6_/pkg/cases
+
+targetSha=be3b2749ba680dacb452fd87a074a9d5c8a2a49d worktree=/tmp/acceptance-worktrees-ufh687jp/base
+
+=== stdout ===
+{
+  "assertions": [
+    {
+      "assertionId": "A1",
+      "status": "fail",
+      "actual": "ba091362 mixed-scope caller fails with up-standalone appeared"
+    },
+    {
+      "assertionId": "A2",
+      "status": "pass",
+      "actual": "revert control executed and removed"
+    }
+  ],
+  "message": "expected revert-control target failure"
+}
+
+=== stderr ===
+
+
+=== result.json ===
+{
+ "assertions": [
+  {
+   "actual": "ba091362 mixed-scope caller fails with up-standalone appeared",
+   "assertionId": "A1",
+   "status": "fail"
+  },
+  {
+   "actual": "revert control executed and removed",
+   "assertionId": "A2",
+   "status": "pass"
+  }
+ ],
+ "message": "expected revert-control target failure"
+}
+
+
+dropped non-regular adapter entries (nofollow): .cache, .config, current-source

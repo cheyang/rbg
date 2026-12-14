@@ -1,0 +1,11 @@
+{
+  "authorization": {
+    "environmentIds": ["env-k8s"],
+    "namespacePrefixes": ["rbg680ac-"],
+    "allowSharedCluster": true,
+    "allowClusterScopedChanges": false,
+    "serverDryRunClusterScoped": true,
+    "source": "User explicitly authorized real-cluster verification with KUBECONFIG=/home/ecs-user/.kube/test, scoped resources and cleanup, and no cluster-wide destructive actions.",
+    "credentials": "not included"
+  }
+}

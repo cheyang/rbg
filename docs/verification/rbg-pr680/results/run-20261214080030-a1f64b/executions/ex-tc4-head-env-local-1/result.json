@@ -1,0 +1,15 @@
+{
+ "assertions": [
+  {
+   "actual": "base/head scoped comparisons pass; ba091362 mixed-scope control fails with up-standalone appeared",
+   "assertionId": "A1",
+   "status": "pass"
+  },
+  {
+   "actual": "broken control was removed; current worktree test passed",
+   "assertionId": "A2",
+   "status": "pass"
+  }
+ ],
+ "message": "frozen snapshot regression and revert control passed"
+}

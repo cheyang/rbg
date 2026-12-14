@@ -1,0 +1,538 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openclaw.local/review-finding-verifier/run-report.v2.schema.json",
+  "title": "PR acceptance run report (v2)",
+  "description": "A report is untrusted declarative input on its own. runner.trust stays synthetic|unknown; trusted execution provenance arrives only via a PR-2b attestation envelope, which binds this report's raw bytes.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "runId",
+    "manifestId",
+    "manifestSha256",
+    "revisions",
+    "runner",
+    "startedAt",
+    "finishedAt",
+    "environmentSnapshots",
+    "executions",
+    "artifacts"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "2"
+    },
+    "runId": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+    },
+    "manifestId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "manifestSha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "revisions": {
+      "$ref": "#/$defs/revisions"
+    },
+    "runner": {
+      "$ref": "#/$defs/runner"
+    },
+    "harnessEvidence": {
+      "$ref": "#/$defs/harnessEvidence"
+    },
+    "packageEvidence": {
+      "$ref": "#/$defs/packageEvidence"
+    },
+    "startedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "finishedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "environmentSnapshots": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/environmentSnapshot"
+      },
+      "minItems": 1
+    },
+    "executions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/execution"
+      },
+      "minItems": 1
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/artifact"
+      }
+    }
+  },
+  "$defs": {
+    "revisions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "baseSha",
+        "mergeBaseSha",
+        "headSha",
+        "harnessRepository",
+        "harnessSha"
+      ],
+      "properties": {
+        "baseSha": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "mergeBaseSha": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "headSha": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "harnessRepository": {
+          "type": "string",
+          "minLength": 3,
+          "pattern": "^[^/]+/[^/]+$"
+        },
+        "harnessSha": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        }
+      }
+    },
+    "runner": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "producer",
+        "version",
+        "trust"
+      ],
+      "properties": {
+        "producer": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "trust": {
+          "type": "string",
+          "enum": [
+            "synthetic",
+            "unknown"
+          ]
+        }
+      }
+    },
+    "harnessEvidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "headSha",
+        "repository",
+        "worktreeClean"
+      ],
+      "properties": {
+        "headSha": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "repository": {
+          "type": "string",
+          "minLength": 3,
+          "pattern": "^[^/]+/[^/]+$"
+        },
+        "worktreeClean": {
+          "type": "boolean"
+        },
+        "dirtyPaths": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "cellIsolation": {
+          "type": "string",
+          "enum": [
+            "uid",
+            "none"
+          ],
+          "description": "uid = cells ran as an unprivileged user under setpriv (required for attestation); none = same-UID execution (local/untrusted only)."
+        }
+      },
+      "description": "Recorded by the runner, bound by the attestation. worktreeClean=true is required at the attestation layer (PR-2b); a dirty harness makes the report unattestable."
+    },
+    "packageEvidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "testCaseDigests"
+      ],
+      "properties": {
+        "treeSha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "testCaseDigests": {
+          "type": "object"
+        }
+      },
+      "description": "Digests of the case bytes the runner executed, per testCase id. The gate recomputes them from the current package and refuses PASS on any mismatch (PR-2b)."
+    },
+    "command": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "argv",
+        "cwd"
+      ],
+      "properties": {
+        "argv": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "cwd": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "environmentSnapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "version",
+        "requirements"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "unit",
+            "integration",
+            "kubernetes",
+            "local"
+          ]
+        },
+        "version": {
+          "type": "string"
+        },
+        "requirements": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "capabilities": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "clusterIdentity": {
+          "type": "string",
+          "description": "Sanitized only; never raw kubeconfig/token."
+        },
+        "namespace": {
+          "type": "string"
+        },
+        "authorizationEvidenceRef": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+        },
+        "workloadIdentity": {
+          "type": "string"
+        }
+      }
+    },
+    "execution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "testCaseId",
+        "target",
+        "targetSha",
+        "environmentSnapshotId",
+        "repetition",
+        "command",
+        "startedAt",
+        "finishedAt",
+        "status",
+        "failureKind",
+        "exitCode",
+        "assertions",
+        "artifactIds",
+        "cleanup"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "testCaseId": {
+          "type": "string",
+          "pattern": "^TC[0-9]+$"
+        },
+        "target": {
+          "type": "string",
+          "enum": [
+            "base",
+            "head"
+          ]
+        },
+        "targetSha": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "environmentSnapshotId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "repetition": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "command": {
+          "$ref": "#/$defs/command"
+        },
+        "startedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "finishedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "PASS",
+            "FAIL",
+            "ERROR",
+            "BLOCKED",
+            "SKIPPED",
+            "NOT_RUN",
+            "CANCELLED"
+          ]
+        },
+        "failureKind": {
+          "type": "string",
+          "enum": [
+            "none",
+            "assertion",
+            "infrastructure",
+            "build",
+            "harness",
+            "timeout",
+            "authorization",
+            "cancelled"
+          ]
+        },
+        "exitCode": {
+          "type": "integer"
+        },
+        "message": {
+          "type": "string"
+        },
+        "subjectArtifacts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/subjectArtifact"
+          }
+        },
+        "namespace": {
+          "type": "string",
+          "maxLength": 63,
+          "pattern": "^[a-z0-9]([-a-z0-9]*[a-z0-9])?$",
+          "description": "Per-cell namespace the execution ran in; required for kubernetes executions. Must be <snapshot.namespace>-<cell>."
+        },
+        "assertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/assertionResult"
+          },
+          "minItems": 1
+        },
+        "artifactIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
+        "cleanup": {
+          "$ref": "#/$defs/cleanupResult"
+        }
+      }
+    },
+    "subjectArtifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "digest",
+        "buildSource",
+        "sourceSha"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "digest": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "buildSource": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourceSha": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        }
+      }
+    },
+    "assertionResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "assertionId",
+        "actual",
+        "status",
+        "evidenceRef"
+      ],
+      "properties": {
+        "assertionId": {
+          "type": "string",
+          "pattern": "^A[0-9]+$"
+        },
+        "actual": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "pass",
+            "fail",
+            "error",
+            "skipped"
+          ]
+        },
+        "evidenceRef": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "cleanupResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "failureKind",
+        "evidenceRef"
+      ],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "pass",
+            "fail",
+            "not-run"
+          ]
+        },
+        "failureKind": {
+          "type": "string",
+          "enum": [
+            "none",
+            "authorization",
+            "infrastructure",
+            "product"
+          ]
+        },
+        "evidenceRef": {
+          "type": "string",
+          "minLength": 1
+        },
+        "message": {
+          "type": "string"
+        }
+      }
+    },
+    "artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "path",
+        "sha256",
+        "type",
+        "sanitized"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "log",
+            "evidence",
+            "authorization-evidence"
+          ]
+        },
+        "sanitized": {
+          "type": "boolean"
+        },
+        "environmentSnapshotIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        }
+      }
+    }
+  }
+}

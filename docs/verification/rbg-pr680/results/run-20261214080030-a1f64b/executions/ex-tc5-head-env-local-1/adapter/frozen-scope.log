@@ -1,0 +1,6 @@
+$ go test -buildvcs=false ./test/e2e/upgrade -run ^TestRBG680FrozenSnapshotScope$ -count=1 -v
+=== RUN   TestRBG680FrozenSnapshotScope
+--- PASS: TestRBG680FrozenSnapshotScope (0.00s)
+PASS
+ok  	sigs.k8s.io/rbgs/test/e2e/upgrade	0.021s
+

@@ -1,0 +1,67 @@
+run=run-20261214080030-a1f64b execution=ex-tc3-base-env-k8s-1 testcase=TC3 target=base env=env-k8s repetition=1
+
+argv=['python3', 'ris_no_churn.py'] cwd=/tmp/acceptance-package-4hyytc6_/pkg/cases
+
+targetSha=be3b2749ba680dacb452fd87a074a9d5c8a2a49d worktree=/tmp/acceptance-worktrees-ufh687jp/base
+
+=== stdout ===
+deleted namespace rbg680ac-run-20261214080030-a1f64b-tc3-base-1
+{
+  "assertions": [
+    {
+      "assertionId": "A1",
+      "status": "pass",
+      "actual": "PASS: nothing changed (313 records compared)"
+    },
+    {
+      "assertionId": "A2",
+      "status": "pass",
+      "actual": "313 stable snapshot records compared across base restart"
+    }
+  ],
+  "message": "RIS-only workloads remained unchanged",
+  "subjectArtifacts": [
+    {
+      "name": "namespace-scoped-rbgs-binaries",
+      "digest": "sha256:5c6829361e110787761e5b2ef4394eda421f5890e4253a040a74fe4ba6820211",
+      "buildSource": "go build ./cmd/rbgs with review-only namespace scope"
+    }
+  ]
+}
+
+=== stderr ===
+
+
+=== result.json ===
+{
+ "assertions": [
+  {
+   "actual": "PASS: nothing changed (313 records compared)",
+   "assertionId": "A1",
+   "status": "pass"
+  },
+  {
+   "actual": "313 stable snapshot records compared across base restart",
+   "assertionId": "A2",
+   "status": "pass"
+  }
+ ],
+ "message": "RIS-only workloads remained unchanged",
+ "subjectArtifacts": [
+  {
+   "buildSource": "go build ./cmd/rbgs with review-only namespace scope",
+   "digest": "sha256:5c6829361e110787761e5b2ef4394eda421f5890e4253a040a74fe4ba6820211",
+   "name": "namespace-scoped-rbgs-binaries"
+  }
+ ]
+}
+
+
+=== cleanup command: python3 cases/tc3_cleanup.py ===
+
+
+=== cleanup verification: python3 cases/tc3_cleanup_verify.py ===
+namespace absent: rbg680ac-run-20261214080030-a1f64b-tc3-base-1
+
+
+dropped non-regular adapter entries (nofollow): .cache, .config, .kube, src-rbgs-base, state

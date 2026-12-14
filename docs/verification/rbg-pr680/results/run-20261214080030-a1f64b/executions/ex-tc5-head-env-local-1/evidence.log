@@ -1,0 +1,35 @@
+run=run-20261214080030-a1f64b execution=ex-tc5-head-env-local-1 testcase=TC5 target=head env=env-local repetition=1
+
+argv=['python3', 'frozen_scope.py'] cwd=/tmp/acceptance-package-4hyytc6_/pkg/cases
+
+targetSha=0161da025333441d14f6a668a8423db6e6a05f70 worktree=/tmp/acceptance-worktrees-ufh687jp/head
+
+=== stdout ===
+{
+  "assertions": [
+    {
+      "assertionId": "A1",
+      "status": "pass",
+      "actual": "base/head symmetric comparison passed"
+    }
+  ],
+  "message": "frozen scope regression passed"
+}
+
+=== stderr ===
+
+
+=== result.json ===
+{
+ "assertions": [
+  {
+   "actual": "base/head symmetric comparison passed",
+   "assertionId": "A1",
+   "status": "pass"
+  }
+ ],
+ "message": "frozen scope regression passed"
+}
+
+
+dropped non-regular adapter entries (nofollow): .cache, .config, current-source

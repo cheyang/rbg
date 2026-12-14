@@ -1,0 +1,69 @@
+run=run-20261214080030-a1f64b execution=ex-tc2-head-env-k8s-1 testcase=TC2 target=head env=env-k8s repetition=1
+
+argv=['python3', 'crd_matrix.py'] cwd=/tmp/acceptance-package-4hyytc6_/pkg/cases
+
+targetSha=0161da025333441d14f6a668a8423db6e6a05f70 worktree=/tmp/acceptance-worktrees-ufh687jp/head
+
+=== stdout ===
+{
+  "assertions": [
+    {
+      "assertionId": "A1",
+      "status": "pass",
+      "actual": "all four dual-version CRDs are v1alpha2-only served/storage"
+    },
+    {
+      "assertionId": "A2",
+      "status": "pass",
+      "actual": "both Instance and InstanceSet manifests are absent"
+    },
+    {
+      "assertionId": "A3",
+      "status": "pass",
+      "actual": "all live resourceVersions stayed unchanged"
+    }
+  ],
+  "message": "real API-server server-side dry-run replacement; no live CRD mutation",
+  "subjectArtifacts": [
+    {
+      "name": "dual-version-crd-bundle",
+      "digest": "sha256:638a93f9d12d910ed530df5ed11d4816401095883c5ab17c9c16c19bf29eafd9",
+      "buildSource": "target config/crd/bases"
+    }
+  ]
+}
+
+=== stderr ===
+
+
+=== result.json ===
+{
+ "assertions": [
+  {
+   "actual": "all four dual-version CRDs are v1alpha2-only served/storage",
+   "assertionId": "A1",
+   "status": "pass"
+  },
+  {
+   "actual": "both Instance and InstanceSet manifests are absent",
+   "assertionId": "A2",
+   "status": "pass"
+  },
+  {
+   "actual": "all live resourceVersions stayed unchanged",
+   "assertionId": "A3",
+   "status": "pass"
+  }
+ ],
+ "message": "real API-server server-side dry-run replacement; no live CRD mutation",
+ "subjectArtifacts": [
+  {
+   "buildSource": "target config/crd/bases",
+   "digest": "sha256:638a93f9d12d910ed530df5ed11d4816401095883c5ab17c9c16c19bf29eafd9",
+   "name": "dual-version-crd-bundle"
+  }
+ ]
+}
+
+
+dropped non-regular adapter entries (nofollow): .kube

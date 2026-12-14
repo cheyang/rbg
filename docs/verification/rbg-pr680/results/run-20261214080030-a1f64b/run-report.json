@@ -1,0 +1,779 @@
+{
+  "artifacts": [
+    {
+      "id": "art-tc1-base-env-k8s-1",
+      "path": "executions/ex-tc1-base-env-k8s-1/evidence.log",
+      "sanitized": true,
+      "sha256": "cea5a8215eaf6c0e88bb38e93fcfb6cbbb56da0dbdc4a096aa9f4c18b6e8d6b0",
+      "type": "log"
+    },
+    {
+      "id": "art-tc1-base-env-k8s-1-crd-matrix.json",
+      "path": "executions/ex-tc1-base-env-k8s-1/adapter/crd-matrix.json",
+      "sanitized": true,
+      "sha256": "67796ff9fc6eec8d73364a0b83bf0fd9697afb829b52af30ddb153cb5c803e4d",
+      "type": "evidence"
+    },
+    {
+      "id": "art-tc2-base-env-k8s-1",
+      "path": "executions/ex-tc2-base-env-k8s-1/evidence.log",
+      "sanitized": true,
+      "sha256": "0210ceae05cdf3c549160ca9873dd85c9cebd5383b1dfcfed43f5418f4986a92",
+      "type": "log"
+    },
+    {
+      "id": "art-tc2-base-env-k8s-1-crd-matrix.json",
+      "path": "executions/ex-tc2-base-env-k8s-1/adapter/crd-matrix.json",
+      "sanitized": true,
+      "sha256": "67796ff9fc6eec8d73364a0b83bf0fd9697afb829b52af30ddb153cb5c803e4d",
+      "type": "evidence"
+    },
+    {
+      "id": "art-tc2-head-env-k8s-1",
+      "path": "executions/ex-tc2-head-env-k8s-1/evidence.log",
+      "sanitized": true,
+      "sha256": "3bcb142255fde926d7a135dc8a67f2510e3c0911479814685c0ef8b8d3e13404",
+      "type": "log"
+    },
+    {
+      "id": "art-tc2-head-env-k8s-1-crd-matrix.json",
+      "path": "executions/ex-tc2-head-env-k8s-1/adapter/crd-matrix.json",
+      "sanitized": true,
+      "sha256": "49bbf61a0bf4a1a47f22b21bb7395bfa94906fe7da8492c28abc3ea94d36cd49",
+      "type": "evidence"
+    },
+    {
+      "id": "art-tc3-base-env-k8s-1",
+      "path": "executions/ex-tc3-base-env-k8s-1/evidence.log",
+      "sanitized": true,
+      "sha256": "1c3efd91a3f81699339dc9b28996e2551c36f4b3d2535d7e87e04c280800ad91",
+      "type": "log"
+    },
+    {
+      "id": "art-tc3-base-env-k8s-1-after.txt",
+      "path": "executions/ex-tc3-base-env-k8s-1/adapter/after.txt",
+      "sanitized": true,
+      "sha256": "e1d0931c1d6517fc9a67523e2f407181e57d05d23a0dc64dff575dedfda2d38f",
+      "type": "evidence"
+    },
+    {
+      "id": "art-tc3-base-env-k8s-1-base-controller-restart.log",
+      "path": "executions/ex-tc3-base-env-k8s-1/adapter/base-controller-restart.log",
+      "sanitized": true,
+      "sha256": "5ccf342d3544eeed1736af49f1eb4e1ac393c934da51a86c42427e0d06b393a4",
+      "type": "evidence"
+    },
+    {
+      "id": "art-tc3-base-env-k8s-1-base-controller.log",
+      "path": "executions/ex-tc3-base-env-k8s-1/adapter/base-controller.log",
+      "sanitized": true,
+      "sha256": "91b2db3231b8f6df964d51fbabc3d9a29e834315eabbcfc1677ccab7bc6bf68f",
+      "type": "evidence"
+    },
+    {
+      "id": "art-tc3-base-env-k8s-1-before.txt",
+      "path": "executions/ex-tc3-base-env-k8s-1/adapter/before.txt",
+      "sanitized": true,
+      "sha256": "e1d0931c1d6517fc9a67523e2f407181e57d05d23a0dc64dff575dedfda2d38f",
+      "type": "evidence"
+    },
+    {
+      "id": "art-tc3-base-env-k8s-1-fixtures-apply.log",
+      "path": "executions/ex-tc3-base-env-k8s-1/adapter/fixtures-apply.log",
+      "sanitized": true,
+      "sha256": "7e7f74f2ff23c89f812a903f765638a55fff9e7300a5417831acc43155c76d2b",
+      "type": "evidence"
+    },
+    {
+      "id": "art-tc3-head-env-k8s-1",
+      "path": "executions/ex-tc3-head-env-k8s-1/evidence.log",
+      "sanitized": true,
+      "sha256": "5d7effbcbfab7242bc884130d8bd28d89c1360da709e31c1e4e71f9618fa659a",
+      "type": "log"
+    },
+    {
+      "id": "art-tc3-head-env-k8s-1-after.txt",
+      "path": "executions/ex-tc3-head-env-k8s-1/adapter/after.txt",
+      "sanitized": true,
+      "sha256": "d373f4e42b2406bbe13fc75d67a07efde4a0c91b1c875c5c4c3c5971c7ee282c",
+      "type": "evidence"
+    },
+    {
+      "id": "art-tc3-head-env-k8s-1-base-controller.log",
+      "path": "executions/ex-tc3-head-env-k8s-1/adapter/base-controller.log",
+      "sanitized": true,
+      "sha256": "5d275b326bb4a2744116118abc736e72f85f21abc3f8aab755d4c757b51e4bc1",
+      "type": "evidence"
+    },
+    {
+      "id": "art-tc3-head-env-k8s-1-before.txt",
+      "path": "executions/ex-tc3-head-env-k8s-1/adapter/before.txt",
+      "sanitized": true,
+      "sha256": "d373f4e42b2406bbe13fc75d67a07efde4a0c91b1c875c5c4c3c5971c7ee282c",
+      "type": "evidence"
+    },
+    {
+      "id": "art-tc3-head-env-k8s-1-fixtures-apply.log",
+      "path": "executions/ex-tc3-head-env-k8s-1/adapter/fixtures-apply.log",
+      "sanitized": true,
+      "sha256": "6986ac3d56ad74ededa816e31abd013f2bb971bc94f37a27f89425cfa262bc2a",
+      "type": "evidence"
+    },
+    {
+      "id": "art-tc3-head-env-k8s-1-head-controller.log",
+      "path": "executions/ex-tc3-head-env-k8s-1/adapter/head-controller.log",
+      "sanitized": true,
+      "sha256": "f422c41a3cc361210347907790654b16b354a6399c2d2d34f3312ed67184b7c9",
+      "type": "evidence"
+    },
+    {
+      "id": "art-tc4-base-env-local-1",
+      "path": "executions/ex-tc4-base-env-local-1/evidence.log",
+      "sanitized": true,
+      "sha256": "565ff80730115def4222f6bfd8435547d65b94865a5db4944b2b3f8cc49af4c2",
+      "type": "log"
+    },
+    {
+      "id": "art-tc4-base-env-local-1-frozen-scope.log",
+      "path": "executions/ex-tc4-base-env-local-1/adapter/frozen-scope.log",
+      "sanitized": true,
+      "sha256": "e67223d73b1ef1656a3780f91d4cc0f4506685add36bec166f17735d5c897539",
+      "type": "evidence"
+    },
+    {
+      "id": "art-tc4-head-env-local-1",
+      "path": "executions/ex-tc4-head-env-local-1/evidence.log",
+      "sanitized": true,
+      "sha256": "e5b40891a0663fde8d79205c116fd1bf343f7264b0ebec2c350e282dd8017b91",
+      "type": "log"
+    },
+    {
+      "id": "art-tc4-head-env-local-1-frozen-scope.log",
+      "path": "executions/ex-tc4-head-env-local-1/adapter/frozen-scope.log",
+      "sanitized": true,
+      "sha256": "11f7c8a9695bbdebbd0a2b9f49af8ac9a731b77f3fe863e2dbb83800dca90ff3",
+      "type": "evidence"
+    },
+    {
+      "id": "art-tc5-base-env-local-1",
+      "path": "executions/ex-tc5-base-env-local-1/evidence.log",
+      "sanitized": true,
+      "sha256": "b4d8b9e06d022a9edde6f58f3aed838124e325b3ab0096511ec0a86f5219777c",
+      "type": "log"
+    },
+    {
+      "id": "art-tc5-base-env-local-1-frozen-scope.log",
+      "path": "executions/ex-tc5-base-env-local-1/adapter/frozen-scope.log",
+      "sanitized": true,
+      "sha256": "105a637fab6831bf739af90457c65692e1988eb002bc51f8f61e2dc83959882d",
+      "type": "evidence"
+    },
+    {
+      "id": "art-tc5-head-env-local-1",
+      "path": "executions/ex-tc5-head-env-local-1/evidence.log",
+      "sanitized": true,
+      "sha256": "e257da10e9f1c3e16fe37faca3e339b1708ba5904c7c5a4512a2fbbef72b67cf",
+      "type": "log"
+    },
+    {
+      "id": "art-tc5-head-env-local-1-frozen-scope.log",
+      "path": "executions/ex-tc5-head-env-local-1/adapter/frozen-scope.log",
+      "sanitized": true,
+      "sha256": "9c69665857be8946463d5bbd5467256c37ea2532810777fe179d3108637f1a2a",
+      "type": "evidence"
+    },
+    {
+      "environmentSnapshotIds": [
+        "env-k8s"
+      ],
+      "id": "art-authorization",
+      "path": "evidence/authorization-evidence.txt",
+      "sanitized": true,
+      "sha256": "41dbc9e59c7c0f1f16e3a1d18c68523338cbe000f58e073889f4b4c82d4cc068",
+      "type": "authorization-evidence"
+    }
+  ],
+  "environmentSnapshots": [
+    {
+      "authorizationEvidenceRef": "art-authorization",
+      "clusterIdentity": "kubectl-context:kind-rbg-pr680-acceptance-8c529a",
+      "id": "env-k8s",
+      "kind": "kubernetes",
+      "namespace": "rbg680ac-run-20261214080030-a1f64b",
+      "requirements": [
+        "kubectl",
+        "jq",
+        "KUBECONFIG"
+      ],
+      "version": "1.31.0"
+    },
+    {
+      "id": "env-local",
+      "kind": "local",
+      "requirements": [
+        "python3",
+        "go",
+        "git"
+      ],
+      "version": "3.11.6"
+    }
+  ],
+  "executions": [
+    {
+      "artifactIds": [
+        "art-tc1-base-env-k8s-1",
+        "art-tc1-base-env-k8s-1-crd-matrix.json"
+      ],
+      "assertions": [
+        {
+          "actual": "rolebasedgroups: v1alpha1 served/storage=True/False, v1alpha2 served/storage=True/True; rolebasedgroupsets: v1alpha1 served/storage=True/False, v1alpha2 served/storage=True/True; rolebasedgroupscalingadapters: v1alpha1 served/storage=True/False, v1alpha2 served/storage=True/True; clusterengineruntimeprofiles: v1alpha1 served/storage=True/False, v1alpha2 served/storage=True/True",
+          "assertionId": "A1",
+          "evidenceRef": "art-tc1-base-env-k8s-1",
+          "status": "fail"
+        },
+        {
+          "actual": "one or both legacy manifests still exist",
+          "assertionId": "A2",
+          "evidenceRef": "art-tc1-base-env-k8s-1",
+          "status": "fail"
+        },
+        {
+          "actual": "all live resourceVersions stayed unchanged",
+          "assertionId": "A3",
+          "evidenceRef": "art-tc1-base-env-k8s-1",
+          "status": "pass"
+        }
+      ],
+      "cleanup": {
+        "evidenceRef": "art-tc1-base-env-k8s-1",
+        "failureKind": "none",
+        "message": "cleanup not required: no Kubernetes resources; temporary files/worktrees are removed",
+        "status": "pass"
+      },
+      "command": {
+        "argv": [
+          "python3",
+          "crd_matrix.py"
+        ],
+        "cwd": "cases"
+      },
+      "environmentSnapshotId": "env-k8s",
+      "exitCode": 1,
+      "failureKind": "assertion",
+      "finishedAt": "2026-12-14T08:00:34.649616Z",
+      "id": "ex-tc1-base-env-k8s-1",
+      "message": "real API-server server-side dry-run replacement; no live CRD mutation",
+      "namespace": "rbg680ac-run-20261214080030-a1f64b-tc1-base-1",
+      "repetition": 1,
+      "startedAt": "2026-12-14T08:00:31.457365Z",
+      "status": "FAIL",
+      "subjectArtifacts": [
+        {
+          "buildSource": "target config/crd/bases",
+          "digest": "sha256:3cd2c2094549d4ca16f0aaba1b2dcfdffbb34c0f5dd8fbed41377bc0ddf8ef40",
+          "name": "dual-version-crd-bundle",
+          "sourceSha": "be3b2749ba680dacb452fd87a074a9d5c8a2a49d"
+        }
+      ],
+      "target": "base",
+      "targetSha": "be3b2749ba680dacb452fd87a074a9d5c8a2a49d",
+      "testCaseId": "TC1"
+    },
+    {
+      "artifactIds": [
+        "art-tc2-base-env-k8s-1",
+        "art-tc2-base-env-k8s-1-crd-matrix.json"
+      ],
+      "assertions": [
+        {
+          "actual": "rolebasedgroups: v1alpha1 served/storage=True/False, v1alpha2 served/storage=True/True; rolebasedgroupsets: v1alpha1 served/storage=True/False, v1alpha2 served/storage=True/True; rolebasedgroupscalingadapters: v1alpha1 served/storage=True/False, v1alpha2 served/storage=True/True; clusterengineruntimeprofiles: v1alpha1 served/storage=True/False, v1alpha2 served/storage=True/True",
+          "assertionId": "A1",
+          "evidenceRef": "art-tc2-base-env-k8s-1",
+          "status": "fail"
+        },
+        {
+          "actual": "one or both legacy manifests still exist",
+          "assertionId": "A2",
+          "evidenceRef": "art-tc2-base-env-k8s-1",
+          "status": "fail"
+        },
+        {
+          "actual": "all live resourceVersions stayed unchanged",
+          "assertionId": "A3",
+          "evidenceRef": "art-tc2-base-env-k8s-1",
+          "status": "pass"
+        }
+      ],
+      "cleanup": {
+        "evidenceRef": "art-tc2-base-env-k8s-1",
+        "failureKind": "none",
+        "message": "cleanup not required: no Kubernetes resources; temporary files/worktrees are removed",
+        "status": "pass"
+      },
+      "command": {
+        "argv": [
+          "python3",
+          "crd_matrix.py"
+        ],
+        "cwd": "cases"
+      },
+      "environmentSnapshotId": "env-k8s",
+      "exitCode": 1,
+      "failureKind": "assertion",
+      "finishedAt": "2026-12-14T08:00:38.279446Z",
+      "id": "ex-tc2-base-env-k8s-1",
+      "message": "real API-server server-side dry-run replacement; no live CRD mutation",
+      "namespace": "rbg680ac-run-20261214080030-a1f64b-tc2-base-1",
+      "repetition": 1,
+      "startedAt": "2026-12-14T08:00:35.093316Z",
+      "status": "FAIL",
+      "subjectArtifacts": [
+        {
+          "buildSource": "target config/crd/bases",
+          "digest": "sha256:3cd2c2094549d4ca16f0aaba1b2dcfdffbb34c0f5dd8fbed41377bc0ddf8ef40",
+          "name": "dual-version-crd-bundle",
+          "sourceSha": "be3b2749ba680dacb452fd87a074a9d5c8a2a49d"
+        }
+      ],
+      "target": "base",
+      "targetSha": "be3b2749ba680dacb452fd87a074a9d5c8a2a49d",
+      "testCaseId": "TC2"
+    },
+    {
+      "artifactIds": [
+        "art-tc2-head-env-k8s-1",
+        "art-tc2-head-env-k8s-1-crd-matrix.json"
+      ],
+      "assertions": [
+        {
+          "actual": "all four dual-version CRDs are v1alpha2-only served/storage",
+          "assertionId": "A1",
+          "evidenceRef": "art-tc2-head-env-k8s-1",
+          "status": "pass"
+        },
+        {
+          "actual": "both Instance and InstanceSet manifests are absent",
+          "assertionId": "A2",
+          "evidenceRef": "art-tc2-head-env-k8s-1",
+          "status": "pass"
+        },
+        {
+          "actual": "all live resourceVersions stayed unchanged",
+          "assertionId": "A3",
+          "evidenceRef": "art-tc2-head-env-k8s-1",
+          "status": "pass"
+        }
+      ],
+      "cleanup": {
+        "evidenceRef": "art-tc2-head-env-k8s-1",
+        "failureKind": "none",
+        "message": "cleanup not required: no Kubernetes resources; temporary files/worktrees are removed",
+        "status": "pass"
+      },
+      "command": {
+        "argv": [
+          "python3",
+          "crd_matrix.py"
+        ],
+        "cwd": "cases"
+      },
+      "environmentSnapshotId": "env-k8s",
+      "exitCode": 0,
+      "failureKind": "none",
+      "finishedAt": "2026-12-14T08:00:41.344036Z",
+      "id": "ex-tc2-head-env-k8s-1",
+      "message": "real API-server server-side dry-run replacement; no live CRD mutation",
+      "namespace": "rbg680ac-run-20261214080030-a1f64b-tc2-head-1",
+      "repetition": 1,
+      "startedAt": "2026-12-14T08:00:38.300352Z",
+      "status": "PASS",
+      "subjectArtifacts": [
+        {
+          "buildSource": "target config/crd/bases",
+          "digest": "sha256:638a93f9d12d910ed530df5ed11d4816401095883c5ab17c9c16c19bf29eafd9",
+          "name": "dual-version-crd-bundle",
+          "sourceSha": "0161da025333441d14f6a668a8423db6e6a05f70"
+        }
+      ],
+      "target": "head",
+      "targetSha": "0161da025333441d14f6a668a8423db6e6a05f70",
+      "testCaseId": "TC2"
+    },
+    {
+      "artifactIds": [
+        "art-tc3-base-env-k8s-1",
+        "art-tc3-base-env-k8s-1-after.txt",
+        "art-tc3-base-env-k8s-1-base-controller-restart.log",
+        "art-tc3-base-env-k8s-1-base-controller.log",
+        "art-tc3-base-env-k8s-1-before.txt",
+        "art-tc3-base-env-k8s-1-fixtures-apply.log"
+      ],
+      "assertions": [
+        {
+          "actual": "PASS: nothing changed (313 records compared)",
+          "assertionId": "A1",
+          "evidenceRef": "art-tc3-base-env-k8s-1",
+          "status": "pass"
+        },
+        {
+          "actual": "313 stable snapshot records compared across base restart",
+          "assertionId": "A2",
+          "evidenceRef": "art-tc3-base-env-k8s-1",
+          "status": "pass"
+        }
+      ],
+      "cleanup": {
+        "evidenceRef": "art-tc3-base-env-k8s-1",
+        "failureKind": "none",
+        "message": "cleanup command and verification succeeded",
+        "status": "pass"
+      },
+      "command": {
+        "argv": [
+          "python3",
+          "ris_no_churn.py"
+        ],
+        "cwd": "cases"
+      },
+      "environmentSnapshotId": "env-k8s",
+      "exitCode": 0,
+      "failureKind": "none",
+      "finishedAt": "2026-12-14T08:02:07.628310Z",
+      "id": "ex-tc3-base-env-k8s-1",
+      "message": "RIS-only workloads remained unchanged",
+      "namespace": "rbg680ac-run-20261214080030-a1f64b-tc3-base-1",
+      "repetition": 1,
+      "startedAt": "2026-12-14T08:00:41.779655Z",
+      "status": "PASS",
+      "subjectArtifacts": [
+        {
+          "buildSource": "go build ./cmd/rbgs with review-only namespace scope",
+          "digest": "sha256:5c6829361e110787761e5b2ef4394eda421f5890e4253a040a74fe4ba6820211",
+          "name": "namespace-scoped-rbgs-binaries",
+          "sourceSha": "be3b2749ba680dacb452fd87a074a9d5c8a2a49d"
+        }
+      ],
+      "target": "base",
+      "targetSha": "be3b2749ba680dacb452fd87a074a9d5c8a2a49d",
+      "testCaseId": "TC3"
+    },
+    {
+      "artifactIds": [
+        "art-tc3-head-env-k8s-1",
+        "art-tc3-head-env-k8s-1-after.txt",
+        "art-tc3-head-env-k8s-1-base-controller.log",
+        "art-tc3-head-env-k8s-1-before.txt",
+        "art-tc3-head-env-k8s-1-fixtures-apply.log",
+        "art-tc3-head-env-k8s-1-head-controller.log"
+      ],
+      "assertions": [
+        {
+          "actual": "PASS: nothing changed (313 records compared)",
+          "assertionId": "A1",
+          "evidenceRef": "art-tc3-head-env-k8s-1",
+          "status": "pass"
+        },
+        {
+          "actual": "313 stable snapshot records compared across base->head",
+          "assertionId": "A2",
+          "evidenceRef": "art-tc3-head-env-k8s-1",
+          "status": "pass"
+        }
+      ],
+      "cleanup": {
+        "evidenceRef": "art-tc3-head-env-k8s-1",
+        "failureKind": "none",
+        "message": "cleanup command and verification succeeded",
+        "status": "pass"
+      },
+      "command": {
+        "argv": [
+          "python3",
+          "ris_no_churn.py"
+        ],
+        "cwd": "cases"
+      },
+      "environmentSnapshotId": "env-k8s",
+      "exitCode": 0,
+      "failureKind": "none",
+      "finishedAt": "2026-12-14T08:03:56.033988Z",
+      "id": "ex-tc3-head-env-k8s-1",
+      "message": "RIS-only workloads remained unchanged",
+      "namespace": "rbg680ac-run-20261214080030-a1f64b-tc3-head-1",
+      "repetition": 1,
+      "startedAt": "2026-12-14T08:02:07.885166Z",
+      "status": "PASS",
+      "subjectArtifacts": [
+        {
+          "buildSource": "go build ./cmd/rbgs with review-only namespace scope",
+          "digest": "sha256:7c33bff0fce113bd1b39376c434ffef95850178c13988a8daac5ed9dfe8017ee",
+          "name": "namespace-scoped-rbgs-binaries",
+          "sourceSha": "0161da025333441d14f6a668a8423db6e6a05f70"
+        }
+      ],
+      "target": "head",
+      "targetSha": "0161da025333441d14f6a668a8423db6e6a05f70",
+      "testCaseId": "TC3"
+    },
+    {
+      "artifactIds": [
+        "art-tc4-base-env-local-1",
+        "art-tc4-base-env-local-1-frozen-scope.log"
+      ],
+      "assertions": [
+        {
+          "actual": "ba091362 mixed-scope caller fails with up-standalone appeared",
+          "assertionId": "A1",
+          "evidenceRef": "art-tc4-base-env-local-1",
+          "status": "fail"
+        },
+        {
+          "actual": "revert control executed and removed",
+          "assertionId": "A2",
+          "evidenceRef": "art-tc4-base-env-local-1",
+          "status": "pass"
+        }
+      ],
+      "cleanup": {
+        "evidenceRef": "art-tc4-base-env-local-1",
+        "failureKind": "none",
+        "message": "cleanup not required: no Kubernetes resources; temporary files/worktrees are removed",
+        "status": "pass"
+      },
+      "command": {
+        "argv": [
+          "python3",
+          "frozen_scope.py"
+        ],
+        "cwd": "cases"
+      },
+      "environmentSnapshotId": "env-local",
+      "exitCode": 1,
+      "failureKind": "assertion",
+      "finishedAt": "2026-12-14T08:04:23.954804Z",
+      "id": "ex-tc4-base-env-local-1",
+      "message": "expected revert-control target failure",
+      "repetition": 1,
+      "startedAt": "2026-12-14T08:03:56.350816Z",
+      "status": "FAIL",
+      "target": "base",
+      "targetSha": "be3b2749ba680dacb452fd87a074a9d5c8a2a49d",
+      "testCaseId": "TC4"
+    },
+    {
+      "artifactIds": [
+        "art-tc4-head-env-local-1",
+        "art-tc4-head-env-local-1-frozen-scope.log"
+      ],
+      "assertions": [
+        {
+          "actual": "base/head scoped comparisons pass; ba091362 mixed-scope control fails with up-standalone appeared",
+          "assertionId": "A1",
+          "evidenceRef": "art-tc4-head-env-local-1",
+          "status": "pass"
+        },
+        {
+          "actual": "broken control was removed; current worktree test passed",
+          "assertionId": "A2",
+          "evidenceRef": "art-tc4-head-env-local-1",
+          "status": "pass"
+        }
+      ],
+      "cleanup": {
+        "evidenceRef": "art-tc4-head-env-local-1",
+        "failureKind": "none",
+        "message": "cleanup not required: no Kubernetes resources; temporary files/worktrees are removed",
+        "status": "pass"
+      },
+      "command": {
+        "argv": [
+          "python3",
+          "frozen_scope.py"
+        ],
+        "cwd": "cases"
+      },
+      "environmentSnapshotId": "env-local",
+      "exitCode": 0,
+      "failureKind": "none",
+      "finishedAt": "2026-12-14T08:05:12.996988Z",
+      "id": "ex-tc4-head-env-local-1",
+      "message": "frozen snapshot regression and revert control passed",
+      "repetition": 1,
+      "startedAt": "2026-12-14T08:04:24.046978Z",
+      "status": "PASS",
+      "target": "head",
+      "targetSha": "0161da025333441d14f6a668a8423db6e6a05f70",
+      "testCaseId": "TC4"
+    },
+    {
+      "artifactIds": [
+        "art-tc5-base-env-local-1",
+        "art-tc5-base-env-local-1-frozen-scope.log"
+      ],
+      "assertions": [
+        {
+          "actual": "base/head symmetric comparison passed",
+          "assertionId": "A1",
+          "evidenceRef": "art-tc5-base-env-local-1",
+          "status": "pass"
+        }
+      ],
+      "cleanup": {
+        "evidenceRef": "art-tc5-base-env-local-1",
+        "failureKind": "none",
+        "message": "cleanup not required: no Kubernetes resources; temporary files/worktrees are removed",
+        "status": "pass"
+      },
+      "command": {
+        "argv": [
+          "python3",
+          "frozen_scope.py"
+        ],
+        "cwd": "cases"
+      },
+      "environmentSnapshotId": "env-local",
+      "exitCode": 0,
+      "failureKind": "none",
+      "finishedAt": "2026-12-14T08:05:39.969015Z",
+      "id": "ex-tc5-base-env-local-1",
+      "message": "frozen scope regression passed",
+      "repetition": 1,
+      "startedAt": "2026-12-14T08:05:13.106715Z",
+      "status": "PASS",
+      "target": "base",
+      "targetSha": "be3b2749ba680dacb452fd87a074a9d5c8a2a49d",
+      "testCaseId": "TC5"
+    },
+    {
+      "artifactIds": [
+        "art-tc5-head-env-local-1",
+        "art-tc5-head-env-local-1-frozen-scope.log"
+      ],
+      "assertions": [
+        {
+          "actual": "base/head symmetric comparison passed",
+          "assertionId": "A1",
+          "evidenceRef": "art-tc5-head-env-local-1",
+          "status": "pass"
+        }
+      ],
+      "cleanup": {
+        "evidenceRef": "art-tc5-head-env-local-1",
+        "failureKind": "none",
+        "message": "cleanup not required: no Kubernetes resources; temporary files/worktrees are removed",
+        "status": "pass"
+      },
+      "command": {
+        "argv": [
+          "python3",
+          "frozen_scope.py"
+        ],
+        "cwd": "cases"
+      },
+      "environmentSnapshotId": "env-local",
+      "exitCode": 0,
+      "failureKind": "none",
+      "finishedAt": "2026-12-14T08:06:07.156894Z",
+      "id": "ex-tc5-head-env-local-1",
+      "message": "frozen scope regression passed",
+      "repetition": 1,
+      "startedAt": "2026-12-14T08:05:40.060159Z",
+      "status": "PASS",
+      "target": "head",
+      "targetSha": "0161da025333441d14f6a668a8423db6e6a05f70",
+      "testCaseId": "TC5"
+    }
+  ],
+  "finishedAt": "2026-12-14T08:06:09.034751Z",
+  "harnessEvidence": {
+    "cellIsolation": "uid",
+    "headSha": "10e5c182c727d21dd24a9a0a10069db3693ed263",
+    "repository": "cheyang/skills",
+    "worktreeClean": true
+  },
+  "manifestId": "ac-rbg-pr680",
+  "manifestSha256": "f6afce3773b8ce75d71aceada785e4f5892b0e03d9cd523ccd6ccdd48b80e8c7",
+  "packageEvidence": {
+    "testCaseDigests": {
+      "TC1": {
+        "cleanupFileSha256": {},
+        "commandFileSha256": {
+          "crd_matrix.py": "7b9026717542ae2eaa6a1448e0fb52ae2c5739bdd2970accf7dd7919eebe2a17"
+        },
+        "documentSha256": "528c7fd84df28b5000bca1d7bb9282ae99ee5f0b2bf30a8d6a154b7d26210f21",
+        "sourceSha256": {
+          "cases/crd_matrix.md": "528c7fd84df28b5000bca1d7bb9282ae99ee5f0b2bf30a8d6a154b7d26210f21",
+          "cases/crd_matrix.py": "7b9026717542ae2eaa6a1448e0fb52ae2c5739bdd2970accf7dd7919eebe2a17"
+        }
+      },
+      "TC2": {
+        "cleanupFileSha256": {},
+        "commandFileSha256": {
+          "crd_matrix.py": "7b9026717542ae2eaa6a1448e0fb52ae2c5739bdd2970accf7dd7919eebe2a17"
+        },
+        "documentSha256": "528c7fd84df28b5000bca1d7bb9282ae99ee5f0b2bf30a8d6a154b7d26210f21",
+        "sourceSha256": {
+          "cases/crd_matrix.md": "528c7fd84df28b5000bca1d7bb9282ae99ee5f0b2bf30a8d6a154b7d26210f21",
+          "cases/crd_matrix.py": "7b9026717542ae2eaa6a1448e0fb52ae2c5739bdd2970accf7dd7919eebe2a17"
+        }
+      },
+      "TC3": {
+        "cleanupFileSha256": {
+          "cases/tc3_cleanup.py": "b02efa10fa16cf560401ebeabf5d10ab8b0b0d56e679abe74daff18c76748eee",
+          "cases/tc3_cleanup_verify.py": "8e524d31139cefd97c7287ebf77d5841c2be7f343322edd05090ac17fdd5c040"
+        },
+        "commandFileSha256": {
+          "ris_no_churn.py": "47285b9a4b828c89819800d5d277994b4a7615757c6dc7bda21a7caf162812ec"
+        },
+        "documentSha256": "665bc5918b20b8ad7e906af51fa31705d0431cce988f4851e9997985a1223732",
+        "sourceSha256": {
+          "cases/ris_no_churn.md": "665bc5918b20b8ad7e906af51fa31705d0431cce988f4851e9997985a1223732",
+          "cases/ris_no_churn.py": "47285b9a4b828c89819800d5d277994b4a7615757c6dc7bda21a7caf162812ec",
+          "cases/tc3_cleanup.py": "b02efa10fa16cf560401ebeabf5d10ab8b0b0d56e679abe74daff18c76748eee",
+          "cases/tc3_cleanup_verify.py": "8e524d31139cefd97c7287ebf77d5841c2be7f343322edd05090ac17fdd5c040"
+        }
+      },
+      "TC4": {
+        "cleanupFileSha256": {},
+        "commandFileSha256": {
+          "frozen_scope.py": "9b214594769d0a12fe3b2d8711c1bb0d1a2f11d7065c4048ebba0e96e82d1fa7"
+        },
+        "documentSha256": "e1a74f4adf7a81e7af107efd5271fb9b676b683fff3f7ad4cf214858fcc78da9",
+        "sourceSha256": {
+          "cases/frozen_scope.md": "e1a74f4adf7a81e7af107efd5271fb9b676b683fff3f7ad4cf214858fcc78da9",
+          "cases/frozen_scope.py": "9b214594769d0a12fe3b2d8711c1bb0d1a2f11d7065c4048ebba0e96e82d1fa7",
+          "cases/frozen_snapshot_acceptance_test.go": "8ae9ab55491e7b8b44d3ae4b0d9a4c09237da03ecb6b79f07796d1d5795c869e",
+          "test/e2e/upgrade/specs.go": "90ce29ec3f210849124451ae95472a27dfa9d789b46924548b5fb9b0518112bd"
+        }
+      },
+      "TC5": {
+        "cleanupFileSha256": {},
+        "commandFileSha256": {
+          "frozen_scope.py": "9b214594769d0a12fe3b2d8711c1bb0d1a2f11d7065c4048ebba0e96e82d1fa7"
+        },
+        "documentSha256": "e1a74f4adf7a81e7af107efd5271fb9b676b683fff3f7ad4cf214858fcc78da9",
+        "sourceSha256": {
+          "cases/frozen_scope.md": "e1a74f4adf7a81e7af107efd5271fb9b676b683fff3f7ad4cf214858fcc78da9",
+          "cases/frozen_scope.py": "9b214594769d0a12fe3b2d8711c1bb0d1a2f11d7065c4048ebba0e96e82d1fa7",
+          "cases/frozen_snapshot_acceptance_test.go": "8ae9ab55491e7b8b44d3ae4b0d9a4c09237da03ecb6b79f07796d1d5795c869e"
+        }
+      }
+    },
+    "treeSha256": "78d390775a0af2c077259ceb308299e4bcfa326f3307d10cb5d203189e37b2ea"
+  },
+  "revisions": {
+    "baseSha": "be3b2749ba680dacb452fd87a074a9d5c8a2a49d",
+    "harnessRepository": "cheyang/skills",
+    "harnessSha": "10e5c182c727d21dd24a9a0a10069db3693ed263",
+    "headSha": "0161da025333441d14f6a668a8423db6e6a05f70",
+    "mergeBaseSha": "be3b2749ba680dacb452fd87a074a9d5c8a2a49d"
+  },
+  "runId": "run-20261214080030-a1f64b",
+  "runner": {
+    "producer": "run_acceptance.py",
+    "trust": "unknown",
+    "version": "2a.1"
+  },
+  "schemaVersion": "2",
+  "startedAt": "2026-12-14T08:00:30.300246Z"
+}

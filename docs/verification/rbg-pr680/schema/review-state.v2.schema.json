@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openclaw.local/review-finding-verifier/review-state.v2.schema.json",
+  "title": "PR acceptance review state (v2)",
+  "description": "Resumability metadata only. State never supplies execution evidence or independently authorizes PASS.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "id", "manifestId", "manifestSha256", "phase", "lastProcessedRevisions", "invalidatedReasons", "updatedAt"],
+  "properties": {
+    "schemaVersion": {"type": "string", "const": "2"},
+    "id": {"type": "string", "minLength": 1},
+    "manifestId": {"type": "string", "minLength": 1},
+    "manifestSha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "phase": {"type": "string", "enum": ["draft", "planned", "executing", "evaluating", "completed", "stale", "invalidated"]},
+    "lastProcessedRevisions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["baseSha", "mergeBaseSha", "headSha", "harnessRepository", "harnessSha"],
+      "properties": {
+        "baseSha": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+        "mergeBaseSha": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+        "headSha": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+        "harnessRepository": {"type": "string", "minLength": 3, "pattern": "^[^/]+/[^/]+$"},
+        "harnessSha": {"type": "string", "pattern": "^[0-9a-f]{40}$"}
+      }
+    },
+    "lastRunId": {"type": "string", "minLength": 1},
+    "invalidatedReasons": {"type": "array", "items": {"type": "string", "minLength": 1}},
+    "updatedAt": {"type": "string", "format": "date-time"}
+  }
+}
