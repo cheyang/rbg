@@ -1,0 +1,281 @@
+name: acceptance
+
+# PR acceptance runner + attestation signer (PR-2b-2).
+#
+# Trust design (see skills/review-finding-verifier/references/acceptance-policy.md):
+# - the "run" job executes the UNTRUSTED acceptance package (test code from the
+#   review branch) with no Environment attached and no persisted checkout
+#   credentials, so it can neither reach any secret nor push anywhere;
+# - the "sign" job never executes package code and never uses code from the
+#   manifest-pinned harness SHA: the signer/gate are checked out from the
+#   workflow's own commit (github.sha, master), because the Environment only
+#   deploys from master. It parses JSON, compares the report digest reported
+#   over the run job's trusted stdout channel, signs, and commits back;
+# - dispatch inputs reach shell only through environment variables, never via
+#   expression interpolation, so they cannot inject shell source;
+# - the gate independently re-verifies signature, allowlisted workflow identity
+#   (provider/repository/path/ref/runner type), subject bindings, and freshness;
+#   this workflow is just the producer.
+
+on:
+  workflow_dispatch:
+    inputs:
+      package_ref:
+        description: "Branch of THIS repository holding the acceptance package"
+        required: true
+        type: string
+      package_path:
+        description: "Package root inside the repository (contains verify-manifest.json)"
+        required: true
+        type: string
+      target_repo:
+        description: "Full HTTPS clone URL of the target repository under review"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: acceptance-${{ inputs.package_ref }}
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    # Deliberately attaches no GitHub Environment: this job runs untrusted code.
+    outputs:
+      runner_exit: ${{ steps.exec.outputs.runner_exit }}
+      run_id: ${{ steps.exec.outputs.run_id }}
+      report_sha256: ${{ steps.exec.outputs.report_sha256 }}
+      harness_sha: ${{ steps.pin.outputs.harness_sha }}
+    steps:
+      - name: Check out package ref
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+        with:
+          path: package
+          ref: ${{ inputs.package_ref }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Check out the trusted skills harness
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+        with:
+          repository: cheyang/skills
+          path: harness
+          ref: master
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Verify the manifest pins the trusted skills harness
+        id: pin
+        env:
+          PACKAGE_PATH: ${{ inputs.package_path }}
+        run: |
+          repository=$(jq -r .revisions.harnessRepository "package/$PACKAGE_PATH/verify-manifest.json")
+          sha=$(jq -r .revisions.harnessSha "package/$PACKAGE_PATH/verify-manifest.json")
+          echo "$sha" | grep -qE '^[0-9a-f]{40}$'
+          trusted=$(git -C harness rev-parse HEAD)
+          # The trusted runner is cheyang/skills@master, not this package ref or
+          # the workflow commit in rbg. Both repository and SHA must match it.
+          if [ "$repository" != "cheyang/skills" ] || [ "$sha" != "$trusted" ]; then
+            echo "manifest harness $repository@$sha != cheyang/skills@$trusted" >&2
+            exit 1
+          fi
+          echo "harness_sha=$sha" >> "$GITHUB_OUTPUT"
+
+      - name: Clone target repository
+        env:
+          TARGET_REPO: ${{ inputs.target_repo }}
+          # step-scoped: never reaches the exec step's environment, and -c
+          # http.extraheader writes nothing into the clone's config
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: >-
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic
+          $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          clone --quiet "$TARGET_REPO" target
+
+      - name: Create a disposable Kind cluster with base CRDs
+        env:
+          PACKAGE_PATH: ${{ inputs.package_path }}
+          KIND_CLUSTER_NAME: acceptance-${{ github.run_id }}
+          KUBECONFIG: /tmp/acceptance-kubeconfig
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/acceptance-tools /tmp/acceptance-base-crds
+          curl -fsSL https://kind.sigs.k8s.io/dl/v0.27.0/kind-linux-amd64 -o /tmp/acceptance-tools/kind
+          curl -fsSL https://github.com/jqlang/jq/releases/download/jq-1.7.1/jq-linux-amd64 -o /tmp/acceptance-tools/jq
+          chmod +x /tmp/acceptance-tools/kind /tmp/acceptance-tools/jq
+          /tmp/acceptance-tools/kind create cluster --name "$KIND_CLUSTER_NAME"             --kubeconfig "$KUBECONFIG" --image kindest/node:v1.31.0 --wait 180s
+          chmod 644 "$KUBECONFIG"
+          export PATH=/tmp/acceptance-tools:$PATH
+          kubectl wait --for=condition=Ready nodes --all --timeout=120s
+          base=$(jq -r .revisions.mergeBaseSha "package/$PACKAGE_PATH/verify-manifest.json")
+          git -C target archive "$base" config/crd/bases | tar -x -C /tmp/acceptance-base-crds
+          kubectl apply --server-side -f /tmp/acceptance-base-crds/config/crd/bases
+
+      - name: Execute acceptance matrix
+        id: exec
+        env:
+          PACKAGE_PATH: ${{ inputs.package_path }}
+          KUBECONFIG: /tmp/acceptance-kubeconfig
+        run: |
+          export PATH=/tmp/acceptance-tools:$PATH
+          # cells run as nobody via setpriv (runner under sudo): a UID boundary
+          # is what makes the package snapshot and the report/stdout channel
+          # unforgeable by testcase code.
+          set +e
+          sudo GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=safe.directory GIT_CONFIG_VALUE_0='*' \
+            python3 harness/skills/review-finding-verifier/scripts/run_acceptance.py run \
+            "package/$PACKAGE_PATH/verify-manifest.json" \
+            --package-root "package/$PACKAGE_PATH" \
+            --target-repo target \
+            --harness-repo harness \
+            --isolate-cells nobody \
+            --results-dir /tmp/acceptance-results > run-output.json
+          code=$?
+          set -e
+          cat run-output.json
+          echo "runner_exit=$code" >> "$GITHUB_OUTPUT"
+          if [ "$code" -le 2 ]; then
+            # runId and the report digest come from the runner's own stdout
+            # (a channel the untrusted package cannot write), never from
+            # scanning the shared workspace.
+            run_id=$(jq -r '.runId // empty' run-output.json)
+            test -n "$run_id"
+            echo "run_id=$run_id" >> "$GITHUB_OUTPUT"
+            echo "report_sha256=$(jq -r '.reportSha256 // empty' run-output.json)" >> "$GITHUB_OUTPUT"
+            unexpected=$(ls -A /tmp/acceptance-results | grep -vx "$run_id" || true)
+            if [ -n "$unexpected" ]; then
+              echo "unexpected entries beside the run dir (possible fabrication): $unexpected" >&2
+              exit 4
+            fi
+          fi
+
+      - name: Delete the disposable Kind cluster
+        if: always()
+        env:
+          KIND_CLUSTER_NAME: acceptance-${{ github.run_id }}
+        run: /tmp/acceptance-tools/kind delete cluster --name "$KIND_CLUSTER_NAME" || true
+
+      - name: Stage a regular-files-only artifact tree
+        if: steps.exec.outputs.run_id != ''
+        env:
+          RUN_ID: ${{ steps.exec.outputs.run_id }}
+        run: |
+          # upload-artifact v4 always dereferences symlinks (no opt-out
+          # input), and a detached cell process could recreate adapter/
+          # symlinks after the runner's scan. Revoke, THEN lock, THEN scan:
+          # chown alone preserves a cell-chmod'd 0777, so strip group/other
+          # write before deleting non-regular entries and staging the copy.
+          sudo chown -R root:root "/tmp/acceptance-results/$RUN_ID"
+          sudo chmod -R go-w "/tmp/acceptance-results/$RUN_ID"
+          sudo find "/tmp/acceptance-results/$RUN_ID" ! -type f ! -type d -delete
+          mkdir -p staged
+          sudo cp -a "/tmp/acceptance-results/$RUN_ID" "staged/$RUN_ID"
+          sudo chown -R "$(id -u):$(id -g)" "staged/$RUN_ID"
+
+      - name: Upload run results
+        if: steps.exec.outputs.run_id != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
+        with:
+          name: acceptance-results-${{ steps.exec.outputs.run_id }}
+          path: staged/${{ steps.exec.outputs.run_id }}
+          retention-days: 90
+
+  sign:
+    needs: run
+    # 0 = run complete, 1 = attested product FAIL is also valuable evidence;
+    # 2/3/4 = incomplete, invalid, or tampered run: nothing worth signing.
+    if: needs.run.outputs.runner_exit == '0' || needs.run.outputs.runner_exit == '1'
+    runs-on: ubuntu-latest
+    environment: acceptance-ci
+    permissions:
+      contents: write
+    steps:
+      - name: Check out the trusted CI code from skills
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+        with:
+          repository: cheyang/skills
+          path: ci
+          ref: master
+          persist-credentials: false
+
+      - name: Check out package ref (for commit-back)
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+        with:
+          path: package
+          ref: ${{ inputs.package_ref }}
+          fetch-depth: 0
+
+      - name: Download run results
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093  # v4.3.0
+        with:
+          name: acceptance-results-${{ needs.run.outputs.run_id }}
+          path: results/${{ needs.run.outputs.run_id }}
+
+      - name: Verify the report is what the runner produced
+        env:
+          REPORT_SHA256: ${{ needs.run.outputs.report_sha256 }}
+          RUN_ID: ${{ needs.run.outputs.run_id }}
+        run: |
+          test -n "$REPORT_SHA256"
+          actual=$(sha256sum "results/$RUN_ID/run-report.json" | cut -d' ' -f1)
+          if [ "$actual" != "$REPORT_SHA256" ]; then
+            echo "report digest mismatch: runner said $REPORT_SHA256, artifact holds $actual" >&2
+            exit 1
+          fi
+
+      - name: Sign attestation
+        env:
+          ACCEPTANCE_SIGNING_SEED: ${{ secrets.ACCEPTANCE_SIGNING_SEED }}
+          PACKAGE_PATH: ${{ inputs.package_path }}
+          RUN_ID: ${{ needs.run.outputs.run_id }}
+        run: |
+          python3 ci/skills/review-finding-verifier/scripts/sign_attestation.py sign \
+            --manifest "package/$PACKAGE_PATH/verify-manifest.json" \
+            --report "results/$RUN_ID/run-report.json" \
+            --from-github-env \
+            --key-id acceptance-ci-2026-10
+
+      - name: Commit report and attestation back to the package branch
+        env:
+          PACKAGE_REF: ${{ inputs.package_ref }}
+          PACKAGE_PATH: ${{ inputs.package_path }}
+          RUN_ID: ${{ needs.run.outputs.run_id }}
+        run: |
+          set -e
+          cd package
+          mkdir -p "$PACKAGE_PATH/results" "$PACKAGE_PATH/results-archive"
+          # the gate requires exactly one run per results dir: archive previous
+          # runs outside it (kept for audit, invisible to _find_reports there).
+          shopt -s nullglob
+          for d in "$PACKAGE_PATH"/results/*/; do
+            name=$(basename "$d")
+            if [ "$name" != "$RUN_ID" ]; then
+              mv "$d" "$PACKAGE_PATH/results-archive/$name"
+            fi
+          done
+          cp -a "../results/$RUN_ID" "$PACKAGE_PATH/results/"
+          git config user.name "acceptance-ci"
+          git config user.email "acceptance-ci@users.noreply.github.com"
+          git checkout -B "$PACKAGE_REF"
+          git add -A "$PACKAGE_PATH/results" "$PACKAGE_PATH/results-archive"
+          git commit -m "acceptance run $RUN_ID (workflow run $GITHUB_RUN_ID attempt $GITHUB_RUN_ATTEMPT)"
+          git push origin "HEAD:refs/heads/$PACKAGE_REF"
+
+      - name: Smoke-check the gate verdict (non-blocking)
+        continue-on-error: true
+        env:
+          PACKAGE_PATH: ${{ inputs.package_path }}
+          HARNESS_SHA: ${{ needs.run.outputs.harness_sha }}
+          RUNNER_EXIT: ${{ needs.run.outputs.runner_exit }}
+        run: |
+          python3 ci/skills/review-finding-verifier/scripts/validate_acceptance.py gate \
+            "package/$PACKAGE_PATH/verify-manifest.json" \
+            "package/$PACKAGE_PATH/results" \
+            --package-root "package/$PACKAGE_PATH" \
+            --current-base "$(jq -r .revisions.baseSha "package/$PACKAGE_PATH/verify-manifest.json")" \
+            --current-head "$(jq -r .revisions.headSha "package/$PACKAGE_PATH/verify-manifest.json")" \
+            --current-harness "$HARNESS_SHA" \
+            --current-harness-repository "$GITHUB_REPOSITORY" || true
