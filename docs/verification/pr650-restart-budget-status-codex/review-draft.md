@@ -53,4 +53,4 @@ The verification harness, raw objects, logs, and rerun instructions are in `docs
 
 ## Status
 
-Draft only. Nothing has been published to GitHub. B1 already has an open thread, so a later approved response should add this evidence there. The release-guide thread is resolved by the latest revert; no duplicate inline comments are proposed.
+Draft only. Nothing has been published to GitHub. B1 already has an open thread, so a later approved response should add this evidence there. The latest revert fixes the release-guide issue, although its existing thread is still open and can be resolved by the author. No duplicate inline comments are proposed.
