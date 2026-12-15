@@ -1,0 +1,47 @@
+[restart-budget-status] clears exhaustion after a Pod template change	skipped
+[restart-budget] retains complete groups, rejects implicit recovery and cleans up on RI deletion	skipped
+[restart-budget] remains exhausted after retained Pod objects are removed	skipped
+RBG leaderWorkerPattern	skipped
+RBG customComponentsPattern	skipped
+RBGSet leaderWorkerPattern	skipped
+RBGSet customComponentsPattern	skipped
+[restart-budget] rejects negative limits and budgets without a recreate policy via CEL	skipped
+stateful in-place	skipped
+stateful recreate	skipped
+stateless in-place with surge	skipped
+stateless recreate with surge	skipped
+exhausted stateful recreate	skipped
+exhausted stateless recreate	skipped
+exhausted stateful recreate, then recover	skipped
+exhausted stateless recreate, then recover	skipped
+stateful	pass
+stateless	pass
+[restart-budget-status] exposes a peer rollout and a Pod quota blocker while a role is exhausted	skipped
+should verify the full controller chain creates all objects	skipped
+should recreate pod when it fails with single-pod LeaderWorker pattern	skipped
+should recreate all component pods when worker fails in LeaderWorker pattern	skipped
+should set and clear Restarting condition during recreation cycle	skipped
+should not recreate when container restart is on Ignore-annotated pod	skipped
+should only replace the failed pod, not recreate all pods	skipped
+should resolve both-unset-defaults-to-recreate on leaderWorkerPattern	skipped
+should resolve config-none on leaderWorkerPattern	skipped
+should resolve conflict-config-none-wins on leaderWorkerPattern	skipped
+should resolve conflict-config-recreate-wins on leaderWorkerPattern	skipped
+should resolve legacy-none on leaderWorkerPattern	skipped
+should resolve legacy-recreate on leaderWorkerPattern	skipped
+should resolve the deprecated field on customComponentsPattern	skipped
+should not trigger instance recreation when pod fails	skipped
+should recreate all pods when container RestartCount > 0	skipped
+should not recreate during initial creation (instance not yet Ready)	skipped
+should only recreate the affected role's instance, not other roles	skipped
+should not trigger recreation again during an active restart cycle	skipped
+should recreate again when the rebuilt group fails before Ready	skipped
+should track RestartCount and LastRestartTime after recreation	skipped
+should delay second recreation due to backoff	skipped
+should propagate BaseDelaySeconds and MaxDelaySeconds from RBG to RoleInstance	skipped
+should reset RestartCount after stable period	skipped
+should keep restart triggers armed after Ready flips to False	skipped
+should not recreate a never-Ready generation with expired restart history (#409)	skipped
+should rebuild the whole instance when a member disappears during backoff (#542, #566)	skipped
+rebuilds the whole instance when a desired member is deleted	skipped
+should not freeze rolling update when revision mismatch occurs during backoff	skipped

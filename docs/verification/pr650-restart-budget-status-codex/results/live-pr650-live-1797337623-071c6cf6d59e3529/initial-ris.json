@@ -1,0 +1,351 @@
+{
+    "apiVersion": "workloads.x-k8s.io/v1alpha2",
+    "kind": "RoleInstanceSet",
+    "metadata": {
+        "annotations": {
+            "rbg.workloads.x-k8s.io/role-instance-pattern": "Stateful",
+            "rbg.workloads.x-k8s.io/role-size": "1"
+        },
+        "creationTimestamp": "2026-12-15T12:27:19Z",
+        "generation": 2,
+        "labels": {
+            "rbg.workloads.x-k8s.io/group-name": "budget",
+            "rbg.workloads.x-k8s.io/group-uid": "6b802da5f065b7bef0c2b33f15caf1d765bbef5c",
+            "rbg.workloads.x-k8s.io/role-name": "worker",
+            "rbg.workloads.x-k8s.io/role-revision-worker": "665d98dcd7",
+            "rbg.workloads.x-k8s.io/role-type": "LeaderWorkerSet"
+        },
+        "name": "budget-worker",
+        "namespace": "pr650-live-1797337623-071c6cf6d59e3529",
+        "ownerReferences": [
+            {
+                "apiVersion": "workloads.x-k8s.io/v1alpha2",
+                "blockOwnerDeletion": true,
+                "controller": true,
+                "kind": "RoleBasedGroup",
+                "name": "budget",
+                "uid": "e2c45631-9bb2-4165-83c2-3c3fd25780a7"
+            }
+        ],
+        "resourceVersion": "47088156",
+        "uid": "d62910cd-a7f0-4132-b03e-b694f9994a56"
+    },
+    "spec": {
+        "minReadySeconds": 0,
+        "podManagementPolicy": "Parallel",
+        "replicas": 1,
+        "revisionHistoryLimit": 10,
+        "roleInstanceTemplate": {
+            "components": [
+                {
+                    "name": "leader",
+                    "serviceName": "s-budget-worker",
+                    "size": 1,
+                    "template": {
+                        "metadata": {
+                            "labels": {
+                                "rbg.workloads.x-k8s.io/component-name": "leader",
+                                "rbg.workloads.x-k8s.io/component-size": "2",
+                                "rbg.workloads.x-k8s.io/group-name": "budget",
+                                "rbg.workloads.x-k8s.io/group-uid": "6b802da5f065b7bef0c2b33f15caf1d765bbef5c",
+                                "rbg.workloads.x-k8s.io/role-name": "worker"
+                            }
+                        },
+                        "spec": {
+                            "containers": [
+                                {
+                                    "command": [
+                                        "sh",
+                                        "-c",
+                                        "touch /tmp/ready; sleep 30; exit 1"
+                                    ],
+                                    "env": [
+                                        {
+                                            "name": "RBG_COMPONENT_INDEX",
+                                            "valueFrom": {
+                                                "fieldRef": {
+                                                    "fieldPath": "metadata.labels['rbg.workloads.x-k8s.io/component-id']"
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "name": "RBG_COMPONENT_NAME",
+                                            "valueFrom": {
+                                                "fieldRef": {
+                                                    "fieldPath": "metadata.labels['rbg.workloads.x-k8s.io/component-name']"
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "name": "RBG_GROUP_NAME",
+                                            "value": "budget"
+                                        },
+                                        {
+                                            "name": "RBG_ROLE_INDEX",
+                                            "valueFrom": {
+                                                "fieldRef": {
+                                                    "fieldPath": "metadata.labels['rbg.workloads.x-k8s.io/role-instance-index']"
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "name": "RBG_ROLE_INSTANCE_NAME",
+                                            "valueFrom": {
+                                                "fieldRef": {
+                                                    "fieldPath": "metadata.labels['rbg.workloads.x-k8s.io/role-instance-name']"
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "name": "RBG_ROLE_NAME",
+                                            "value": "worker"
+                                        },
+                                        {
+                                            "name": "RBG_LWP_LEADER_ADDRESS",
+                                            "value": "$(RBG_ROLE_INSTANCE_NAME)-0.s-budget-worker.pr650-live-1797337623-071c6cf6d59e3529"
+                                        },
+                                        {
+                                            "name": "RBG_LWP_WORKER_INDEX",
+                                            "valueFrom": {
+                                                "fieldRef": {
+                                                    "fieldPath": "metadata.labels['rbg.workloads.x-k8s.io/component-index']"
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "name": "RBG_LWP_GROUP_SIZE",
+                                            "valueFrom": {
+                                                "fieldRef": {
+                                                    "fieldPath": "metadata.labels['rbg.workloads.x-k8s.io/component-size']"
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "image": "busybox:1.36",
+                                    "name": "main",
+                                    "readinessProbe": {
+                                        "exec": {
+                                            "command": [
+                                                "test",
+                                                "-f",
+                                                "/tmp/ready"
+                                            ]
+                                        },
+                                        "failureThreshold": 3,
+                                        "periodSeconds": 1,
+                                        "timeoutSeconds": 1
+                                    },
+                                    "resources": {},
+                                    "volumeMounts": [
+                                        {
+                                            "mountPath": "/etc/rbg",
+                                            "name": "rbg-cluster-config",
+                                            "readOnly": true
+                                        }
+                                    ]
+                                }
+                            ],
+                            "volumes": [
+                                {
+                                    "configMap": {
+                                        "items": [
+                                            {
+                                                "key": "config.yaml",
+                                                "path": "config.yaml"
+                                            }
+                                        ],
+                                        "name": "budget"
+                                    },
+                                    "name": "rbg-cluster-config"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "worker",
+                    "size": 1,
+                    "template": {
+                        "metadata": {
+                            "labels": {
+                                "rbg.workloads.x-k8s.io/component-name": "worker",
+                                "rbg.workloads.x-k8s.io/component-size": "2",
+                                "rbg.workloads.x-k8s.io/group-name": "budget",
+                                "rbg.workloads.x-k8s.io/group-uid": "6b802da5f065b7bef0c2b33f15caf1d765bbef5c",
+                                "rbg.workloads.x-k8s.io/role-name": "worker"
+                            }
+                        },
+                        "spec": {
+                            "containers": [
+                                {
+                                    "command": [
+                                        "sh",
+                                        "-c",
+                                        "touch /tmp/ready; sleep 30; exit 1"
+                                    ],
+                                    "env": [
+                                        {
+                                            "name": "RBG_COMPONENT_INDEX",
+                                            "valueFrom": {
+                                                "fieldRef": {
+                                                    "fieldPath": "metadata.labels['rbg.workloads.x-k8s.io/component-id']"
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "name": "RBG_COMPONENT_NAME",
+                                            "valueFrom": {
+                                                "fieldRef": {
+                                                    "fieldPath": "metadata.labels['rbg.workloads.x-k8s.io/component-name']"
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "name": "RBG_GROUP_NAME",
+                                            "value": "budget"
+                                        },
+                                        {
+                                            "name": "RBG_ROLE_INDEX",
+                                            "valueFrom": {
+                                                "fieldRef": {
+                                                    "fieldPath": "metadata.labels['rbg.workloads.x-k8s.io/role-instance-index']"
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "name": "RBG_ROLE_INSTANCE_NAME",
+                                            "valueFrom": {
+                                                "fieldRef": {
+                                                    "fieldPath": "metadata.labels['rbg.workloads.x-k8s.io/role-instance-name']"
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "name": "RBG_ROLE_NAME",
+                                            "value": "worker"
+                                        },
+                                        {
+                                            "name": "RBG_LWP_LEADER_ADDRESS",
+                                            "value": "$(RBG_ROLE_INSTANCE_NAME)-0.s-budget-worker.pr650-live-1797337623-071c6cf6d59e3529"
+                                        },
+                                        {
+                                            "name": "RBG_LWP_WORKER_INDEX",
+                                            "valueFrom": {
+                                                "fieldRef": {
+                                                    "fieldPath": "metadata.labels['rbg.workloads.x-k8s.io/component-index']"
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "name": "RBG_LWP_GROUP_SIZE",
+                                            "valueFrom": {
+                                                "fieldRef": {
+                                                    "fieldPath": "metadata.labels['rbg.workloads.x-k8s.io/component-size']"
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "image": "busybox:1.36",
+                                    "name": "main",
+                                    "readinessProbe": {
+                                        "exec": {
+                                            "command": [
+                                                "test",
+                                                "-f",
+                                                "/tmp/ready"
+                                            ]
+                                        },
+                                        "failureThreshold": 3,
+                                        "periodSeconds": 1,
+                                        "timeoutSeconds": 1
+                                    },
+                                    "resources": {},
+                                    "volumeMounts": [
+                                        {
+                                            "mountPath": "/etc/rbg",
+                                            "name": "rbg-cluster-config",
+                                            "readOnly": true
+                                        }
+                                    ]
+                                }
+                            ],
+                            "volumes": [
+                                {
+                                    "configMap": {
+                                        "items": [
+                                            {
+                                                "key": "config.yaml",
+                                                "path": "config.yaml"
+                                            }
+                                        ],
+                                        "name": "budget"
+                                    },
+                                    "name": "rbg-cluster-config"
+                                }
+                            ]
+                        }
+                    }
+                }
+            ],
+            "restartPolicyConfig": {
+                "activateAfter": "Created",
+                "baseDelaySeconds": 0,
+                "maxDelaySeconds": 0,
+                "maxGroupRestarts": 0,
+                "type": "RecreateRoleInstanceOnPodRestart"
+            }
+        },
+        "selector": {
+            "matchLabels": {
+                "rbg.workloads.x-k8s.io/group-name": "budget",
+                "rbg.workloads.x-k8s.io/group-uid": "6b802da5f065b7bef0c2b33f15caf1d765bbef5c",
+                "rbg.workloads.x-k8s.io/role-name": "worker"
+            }
+        },
+        "updateStrategy": {
+            "maxSurge": 0,
+            "maxUnavailable": 1,
+            "partition": 0,
+            "paused": false,
+            "type": "InPlaceIfPossible"
+        }
+    },
+    "status": {
+        "availableReplicas": 1,
+        "collisionCount": 0,
+        "conditions": [
+            {
+                "lastTransitionTime": "2026-12-15T12:27:22Z",
+                "observedGeneration": 2,
+                "reason": "Converged",
+                "status": "False",
+                "type": "Progressing"
+            },
+            {
+                "lastTransitionTime": "2026-12-15T12:27:21Z",
+                "message": "the set has established the instances of a previous target",
+                "reason": "InstancesEstablished",
+                "status": "True",
+                "type": "Established"
+            },
+            {
+                "lastTransitionTime": "2026-12-15T12:27:19Z",
+                "message": "all RoleInstances have automatic group recovery available",
+                "observedGeneration": 2,
+                "reason": "AsExpected",
+                "status": "False",
+                "type": "Degraded"
+            }
+        ],
+        "currentReplicas": 1,
+        "currentRevision": "budget-worker-7f756fb9bb",
+        "expectedUpdatedReplicas": 1,
+        "labelSelector": "rbg.workloads.x-k8s.io/group-name=budget,rbg.workloads.x-k8s.io/group-uid=6b802da5f065b7bef0c2b33f15caf1d765bbef5c,rbg.workloads.x-k8s.io/role-name=worker",
+        "observedGeneration": 2,
+        "readyReplicas": 1,
+        "replicas": 1,
+        "updateRevision": "budget-worker-7f756fb9bb",
+        "updatedReadyReplicas": 1,
+        "updatedReplicas": 1
+    }
+}

@@ -1,0 +1,111 @@
+{
+    "apiVersion": "workloads.x-k8s.io/v1alpha2",
+    "kind": "RoleBasedGroup",
+    "metadata": {
+        "annotations": {
+            "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"workloads.x-k8s.io/v1alpha2\",\"kind\":\"RoleBasedGroup\",\"metadata\":{\"annotations\":{},\"name\":\"budget\",\"namespace\":\"pr650-live-1797337623-071c6cf6d59e3529\"},\"spec\":{\"roles\":[{\"annotations\":{\"rbg.workloads.x-k8s.io/role-instance-pattern\":\"Stateful\"},\"leaderWorkerPattern\":{\"restartPolicyConfig\":{\"activateAfter\":\"Created\",\"baseDelaySeconds\":0,\"maxDelaySeconds\":0,\"maxGroupRestarts\":0,\"type\":\"RecreateRoleInstanceOnPodRestart\"},\"size\":2,\"template\":{\"spec\":{\"containers\":[{\"command\":[\"sh\",\"-c\",\"touch /tmp/ready; sleep 30; exit 1\"],\"image\":\"busybox:1.36\",\"name\":\"main\",\"readinessProbe\":{\"exec\":{\"command\":[\"test\",\"-f\",\"/tmp/ready\"]},\"failureThreshold\":3,\"initialDelaySeconds\":0,\"periodSeconds\":1,\"timeoutSeconds\":1}}]}}},\"name\":\"worker\",\"replicas\":1}]}}\n"
+        },
+        "creationTimestamp": "2026-12-15T12:27:19Z",
+        "generation": 1,
+        "name": "budget",
+        "namespace": "pr650-live-1797337623-071c6cf6d59e3529",
+        "resourceVersion": "47088463",
+        "uid": "e2c45631-9bb2-4165-83c2-3c3fd25780a7"
+    },
+    "spec": {
+        "roles": [
+            {
+                "annotations": {
+                    "rbg.workloads.x-k8s.io/role-instance-pattern": "Stateful"
+                },
+                "leaderWorkerPattern": {
+                    "restartPolicyConfig": {
+                        "activateAfter": "Created",
+                        "baseDelaySeconds": 0,
+                        "maxDelaySeconds": 0,
+                        "maxGroupRestarts": 0,
+                        "type": "RecreateRoleInstanceOnPodRestart"
+                    },
+                    "size": 2,
+                    "template": {
+                        "spec": {
+                            "containers": [
+                                {
+                                    "command": [
+                                        "sh",
+                                        "-c",
+                                        "touch /tmp/ready; sleep 30; exit 1"
+                                    ],
+                                    "image": "busybox:1.36",
+                                    "name": "main",
+                                    "readinessProbe": {
+                                        "exec": {
+                                            "command": [
+                                                "test",
+                                                "-f",
+                                                "/tmp/ready"
+                                            ]
+                                        },
+                                        "failureThreshold": 3,
+                                        "initialDelaySeconds": 0,
+                                        "periodSeconds": 1,
+                                        "timeoutSeconds": 1
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                },
+                "minReadySeconds": 0,
+                "name": "worker",
+                "podManagementPolicy": "Parallel",
+                "replicas": 1
+            }
+        ]
+    },
+    "status": {
+        "conditions": [
+            {
+                "lastTransitionTime": "2026-12-15T12:27:50Z",
+                "message": "Not all role ready",
+                "observedGeneration": 1,
+                "reason": "RoleNotReady",
+                "status": "False",
+                "type": "Ready"
+            },
+            {
+                "lastTransitionTime": "2026-12-15T12:27:50Z",
+                "message": "Waiting for all target role workloads to be updated and ready",
+                "observedGeneration": 1,
+                "reason": "RolesUpdating",
+                "status": "True",
+                "type": "RollingUpdateInProgress"
+            },
+            {
+                "lastTransitionTime": "2026-12-15T12:27:50Z",
+                "message": "automatic group recovery exhausted for roles worker; annotate the affected RoleInstances with rbg.workloads.x-k8s.io/recover=true to recover",
+                "observedGeneration": 1,
+                "reason": "GroupRestartBudgetExceeded",
+                "status": "True",
+                "type": "Degraded"
+            },
+            {
+                "lastTransitionTime": "2026-12-15T12:27:50Z",
+                "message": "roles worker are not ready",
+                "observedGeneration": 1,
+                "reason": "RolesNotReady",
+                "status": "True",
+                "type": "Progressing"
+            }
+        ],
+        "observedGeneration": 1,
+        "roleStatuses": [
+            {
+                "name": "worker",
+                "readyReplicas": 0,
+                "replicas": 1,
+                "updatedReplicas": 1
+            }
+        ]
+    }
+}

@@ -1,0 +1,20 @@
+=== RUN   TestReportRoleObservationErrorRetainsConfirmedBlocker
+--- PASS: TestReportRoleObservationErrorRetainsConfirmedBlocker (0.07s)
+PASS
+ok  	sigs.k8s.io/rbgs/internal/controller/workloads	0.087s
+=== RUN   TestFirstActivityWriteDoesNotRecordEstablishment
+--- PASS: TestFirstActivityWriteDoesNotRecordEstablishment (0.00s)
+=== RUN   TestSetProgressingWithStaleOrUnwrittenInstances
+=== RUN   TestSetProgressingWithStaleOrUnwrittenInstances/behind-generation_RI_without_current-generation_update_evidence
+=== RUN   TestSetProgressingWithStaleOrUnwrittenInstances/paused_right_after_the_last_dispatch
+=== RUN   TestSetProgressingWithStaleOrUnwrittenInstances/established_scale-up_with_a_never-written_RI
+=== RUN   TestSetProgressingWithStaleOrUnwrittenInstances/recovery_replacement_that_has_not_written_status
+=== RUN   TestSetProgressingWithStaleOrUnwrittenInstances/set_upgraded_without_latches_keeps_the_RI-latch_fallback
+--- PASS: TestSetProgressingWithStaleOrUnwrittenInstances (0.00s)
+    --- PASS: TestSetProgressingWithStaleOrUnwrittenInstances/behind-generation_RI_without_current-generation_update_evidence (0.00s)
+    --- PASS: TestSetProgressingWithStaleOrUnwrittenInstances/paused_right_after_the_last_dispatch (0.00s)
+    --- PASS: TestSetProgressingWithStaleOrUnwrittenInstances/established_scale-up_with_a_never-written_RI (0.00s)
+    --- PASS: TestSetProgressingWithStaleOrUnwrittenInstances/recovery_replacement_that_has_not_written_status (0.00s)
+    --- PASS: TestSetProgressingWithStaleOrUnwrittenInstances/set_upgraded_without_latches_keeps_the_RI-latch_fallback (0.00s)
+PASS
+ok  	sigs.k8s.io/rbgs/pkg/reconciler/roleinstanceset	0.017s

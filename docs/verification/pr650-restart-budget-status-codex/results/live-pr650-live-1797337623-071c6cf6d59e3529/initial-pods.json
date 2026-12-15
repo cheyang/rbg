@@ -1,0 +1,761 @@
+{
+    "apiVersion": "v1",
+    "items": [
+        {
+            "apiVersion": "v1",
+            "kind": "Pod",
+            "metadata": {
+                "annotations": {
+                    "k8s.aliyun.com/pod-ips": "10.225.3.75",
+                    "node-local-dns-webhook.k8s.io/status": "injected"
+                },
+                "creationTimestamp": "2026-12-15T12:27:19Z",
+                "generateName": "budget-worker-0-",
+                "generation": 1,
+                "labels": {
+                    "controller-revision-hash": "5b65d7bf4c",
+                    "rbg.workloads.x-k8s.io/component-id": "0",
+                    "rbg.workloads.x-k8s.io/component-index": "0",
+                    "rbg.workloads.x-k8s.io/component-name": "leader",
+                    "rbg.workloads.x-k8s.io/component-size": "2",
+                    "rbg.workloads.x-k8s.io/group-name": "budget",
+                    "rbg.workloads.x-k8s.io/group-uid": "6b802da5f065b7bef0c2b33f15caf1d765bbef5c",
+                    "rbg.workloads.x-k8s.io/managed": "true",
+                    "rbg.workloads.x-k8s.io/role-instance-index": "0",
+                    "rbg.workloads.x-k8s.io/role-instance-name": "budget-worker-0",
+                    "rbg.workloads.x-k8s.io/role-name": "worker",
+                    "statefulset.kubernetes.io/pod-name": "budget-worker-0",
+                    "topology.kubernetes.io/region": "cn-hongkong",
+                    "topology.kubernetes.io/zone": "cn-hongkong-c"
+                },
+                "name": "budget-worker-0-0",
+                "namespace": "pr650-live-1797337623-071c6cf6d59e3529",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "workloads.x-k8s.io/v1alpha2",
+                        "blockOwnerDeletion": true,
+                        "controller": true,
+                        "kind": "RoleInstance",
+                        "name": "budget-worker-0",
+                        "uid": "91d2ba39-8534-4740-a5fd-87993da592c3"
+                    }
+                ],
+                "resourceVersion": "47088153",
+                "uid": "2fbf45e5-ef37-48c1-a007-4e627b978361"
+            },
+            "spec": {
+                "containers": [
+                    {
+                        "command": [
+                            "sh",
+                            "-c",
+                            "touch /tmp/ready; sleep 30; exit 1"
+                        ],
+                        "env": [
+                            {
+                                "name": "RBG_COMPONENT_INDEX",
+                                "valueFrom": {
+                                    "fieldRef": {
+                                        "apiVersion": "v1",
+                                        "fieldPath": "metadata.labels['rbg.workloads.x-k8s.io/component-id']"
+                                    }
+                                }
+                            },
+                            {
+                                "name": "RBG_COMPONENT_NAME",
+                                "valueFrom": {
+                                    "fieldRef": {
+                                        "apiVersion": "v1",
+                                        "fieldPath": "metadata.labels['rbg.workloads.x-k8s.io/component-name']"
+                                    }
+                                }
+                            },
+                            {
+                                "name": "RBG_GROUP_NAME",
+                                "value": "budget"
+                            },
+                            {
+                                "name": "RBG_ROLE_INDEX",
+                                "valueFrom": {
+                                    "fieldRef": {
+                                        "apiVersion": "v1",
+                                        "fieldPath": "metadata.labels['rbg.workloads.x-k8s.io/role-instance-index']"
+                                    }
+                                }
+                            },
+                            {
+                                "name": "RBG_ROLE_INSTANCE_NAME",
+                                "valueFrom": {
+                                    "fieldRef": {
+                                        "apiVersion": "v1",
+                                        "fieldPath": "metadata.labels['rbg.workloads.x-k8s.io/role-instance-name']"
+                                    }
+                                }
+                            },
+                            {
+                                "name": "RBG_ROLE_NAME",
+                                "value": "worker"
+                            },
+                            {
+                                "name": "RBG_LWP_LEADER_ADDRESS",
+                                "value": "$(RBG_ROLE_INSTANCE_NAME)-0.s-budget-worker.pr650-live-1797337623-071c6cf6d59e3529"
+                            },
+                            {
+                                "name": "RBG_LWP_WORKER_INDEX",
+                                "valueFrom": {
+                                    "fieldRef": {
+                                        "apiVersion": "v1",
+                                        "fieldPath": "metadata.labels['rbg.workloads.x-k8s.io/component-index']"
+                                    }
+                                }
+                            },
+                            {
+                                "name": "RBG_LWP_GROUP_SIZE",
+                                "valueFrom": {
+                                    "fieldRef": {
+                                        "apiVersion": "v1",
+                                        "fieldPath": "metadata.labels['rbg.workloads.x-k8s.io/component-size']"
+                                    }
+                                }
+                            }
+                        ],
+                        "image": "busybox:1.36",
+                        "imagePullPolicy": "IfNotPresent",
+                        "name": "main",
+                        "readinessProbe": {
+                            "exec": {
+                                "command": [
+                                    "test",
+                                    "-f",
+                                    "/tmp/ready"
+                                ]
+                            },
+                            "failureThreshold": 3,
+                            "periodSeconds": 1,
+                            "successThreshold": 1,
+                            "timeoutSeconds": 1
+                        },
+                        "resources": {},
+                        "terminationMessagePath": "/dev/termination-log",
+                        "terminationMessagePolicy": "File",
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/etc/rbg",
+                                "name": "rbg-cluster-config",
+                                "readOnly": true
+                            },
+                            {
+                                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                                "name": "kube-api-access-67pls",
+                                "readOnly": true
+                            }
+                        ]
+                    }
+                ],
+                "dnsConfig": {
+                    "nameservers": [
+                        "169.254.20.10",
+                        "192.168.0.10"
+                    ],
+                    "options": [
+                        {
+                            "name": "ndots",
+                            "value": "3"
+                        },
+                        {
+                            "name": "timeout",
+                            "value": "1"
+                        },
+                        {
+                            "name": "attempts",
+                            "value": "2"
+                        }
+                    ],
+                    "searches": [
+                        "pr650-live-1797337623-071c6cf6d59e3529.svc.cluster.local",
+                        "svc.cluster.local",
+                        "cluster.local"
+                    ]
+                },
+                "dnsPolicy": "None",
+                "enableServiceLinks": true,
+                "hostname": "budget-worker-0-0",
+                "nodeName": "cn-hongkong.10.225.2.16",
+                "preemptionPolicy": "PreemptLowerPriority",
+                "priority": 0,
+                "readinessGates": [
+                    {
+                        "conditionType": "InPlaceUpdateReady"
+                    },
+                    {
+                        "conditionType": "InstancePodReady"
+                    }
+                ],
+                "restartPolicy": "Always",
+                "schedulerName": "default-scheduler",
+                "securityContext": {},
+                "serviceAccount": "default",
+                "serviceAccountName": "default",
+                "subdomain": "s-budget-worker",
+                "terminationGracePeriodSeconds": 30,
+                "tolerations": [
+                    {
+                        "effect": "NoExecute",
+                        "key": "node.kubernetes.io/not-ready",
+                        "operator": "Exists",
+                        "tolerationSeconds": 300
+                    },
+                    {
+                        "effect": "NoExecute",
+                        "key": "node.kubernetes.io/unreachable",
+                        "operator": "Exists",
+                        "tolerationSeconds": 300
+                    }
+                ],
+                "volumes": [
+                    {
+                        "configMap": {
+                            "defaultMode": 420,
+                            "items": [
+                                {
+                                    "key": "config.yaml",
+                                    "path": "config.yaml"
+                                }
+                            ],
+                            "name": "budget"
+                        },
+                        "name": "rbg-cluster-config"
+                    },
+                    {
+                        "name": "kube-api-access-67pls",
+                        "projected": {
+                            "defaultMode": 420,
+                            "sources": [
+                                {
+                                    "serviceAccountToken": {
+                                        "expirationSeconds": 3607,
+                                        "path": "token"
+                                    }
+                                },
+                                {
+                                    "configMap": {
+                                        "items": [
+                                            {
+                                                "key": "ca.crt",
+                                                "path": "ca.crt"
+                                            }
+                                        ],
+                                        "name": "kube-root-ca.crt"
+                                    }
+                                },
+                                {
+                                    "downwardAPI": {
+                                        "items": [
+                                            {
+                                                "fieldRef": {
+                                                    "apiVersion": "v1",
+                                                    "fieldPath": "metadata.namespace"
+                                                },
+                                                "path": "namespace"
+                                            }
+                                        ]
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                ]
+            },
+            "status": {
+                "conditions": [
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-15T12:27:19Z",
+                        "status": "True",
+                        "type": "InPlaceUpdateReady"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-15T12:27:21Z",
+                        "message": "[]",
+                        "status": "True",
+                        "type": "InstancePodReady"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-15T12:27:20Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "PodReadyToStartContainers"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-15T12:27:19Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "Initialized"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-15T12:27:22Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "Ready"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-15T12:27:21Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "ContainersReady"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-15T12:27:19Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "PodScheduled"
+                    }
+                ],
+                "containerStatuses": [
+                    {
+                        "containerID": "containerd://1b950634d6e1b874ce12bef707be876aab15a7a6d2b270a27f0c1b622a1b7640",
+                        "image": "docker.io/library/busybox:1.36",
+                        "imageID": "docker.io/library/busybox@sha256:73aaf090f3d85aa34ee199857f03fa3a95c8ede2ffd4cc2cdb5b94e566b11662",
+                        "lastState": {},
+                        "name": "main",
+                        "ready": true,
+                        "resources": {},
+                        "restartCount": 0,
+                        "started": true,
+                        "state": {
+                            "running": {
+                                "startedAt": "2026-12-15T12:27:20Z"
+                            }
+                        },
+                        "user": {
+                            "linux": {
+                                "gid": 0,
+                                "supplementalGroups": [
+                                    0,
+                                    10
+                                ],
+                                "uid": 0
+                            }
+                        },
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/etc/rbg",
+                                "name": "rbg-cluster-config",
+                                "readOnly": true,
+                                "recursiveReadOnly": "Disabled"
+                            },
+                            {
+                                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                                "name": "kube-api-access-67pls",
+                                "readOnly": true,
+                                "recursiveReadOnly": "Disabled"
+                            }
+                        ]
+                    }
+                ],
+                "hostIP": "10.225.2.16",
+                "hostIPs": [
+                    {
+                        "ip": "10.225.2.16"
+                    }
+                ],
+                "observedGeneration": 1,
+                "phase": "Running",
+                "podIP": "10.225.3.75",
+                "podIPs": [
+                    {
+                        "ip": "10.225.3.75"
+                    }
+                ],
+                "qosClass": "BestEffort",
+                "resources": {},
+                "startTime": "2026-12-15T12:27:19Z"
+            }
+        },
+        {
+            "apiVersion": "v1",
+            "kind": "Pod",
+            "metadata": {
+                "annotations": {
+                    "k8s.aliyun.com/pod-ips": "10.87.219.254",
+                    "node-local-dns-webhook.k8s.io/status": "injected"
+                },
+                "creationTimestamp": "2026-12-15T12:27:19Z",
+                "generateName": "budget-worker-0-",
+                "generation": 1,
+                "labels": {
+                    "controller-revision-hash": "5b65d7bf4c",
+                    "rbg.workloads.x-k8s.io/component-id": "0",
+                    "rbg.workloads.x-k8s.io/component-index": "1",
+                    "rbg.workloads.x-k8s.io/component-name": "worker",
+                    "rbg.workloads.x-k8s.io/component-size": "2",
+                    "rbg.workloads.x-k8s.io/group-name": "budget",
+                    "rbg.workloads.x-k8s.io/group-uid": "6b802da5f065b7bef0c2b33f15caf1d765bbef5c",
+                    "rbg.workloads.x-k8s.io/managed": "true",
+                    "rbg.workloads.x-k8s.io/role-instance-index": "0",
+                    "rbg.workloads.x-k8s.io/role-instance-name": "budget-worker-0",
+                    "rbg.workloads.x-k8s.io/role-name": "worker",
+                    "statefulset.kubernetes.io/pod-name": "budget-worker-0",
+                    "topology.kubernetes.io/region": "cn-hongkong",
+                    "topology.kubernetes.io/zone": "cn-hongkong-b"
+                },
+                "name": "budget-worker-0-1",
+                "namespace": "pr650-live-1797337623-071c6cf6d59e3529",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "workloads.x-k8s.io/v1alpha2",
+                        "blockOwnerDeletion": true,
+                        "controller": true,
+                        "kind": "RoleInstance",
+                        "name": "budget-worker-0",
+                        "uid": "91d2ba39-8534-4740-a5fd-87993da592c3"
+                    }
+                ],
+                "resourceVersion": "47088149",
+                "uid": "db2621c8-a70e-4596-b914-7457482fda9a"
+            },
+            "spec": {
+                "containers": [
+                    {
+                        "command": [
+                            "sh",
+                            "-c",
+                            "touch /tmp/ready; sleep 30; exit 1"
+                        ],
+                        "env": [
+                            {
+                                "name": "RBG_COMPONENT_INDEX",
+                                "valueFrom": {
+                                    "fieldRef": {
+                                        "apiVersion": "v1",
+                                        "fieldPath": "metadata.labels['rbg.workloads.x-k8s.io/component-id']"
+                                    }
+                                }
+                            },
+                            {
+                                "name": "RBG_COMPONENT_NAME",
+                                "valueFrom": {
+                                    "fieldRef": {
+                                        "apiVersion": "v1",
+                                        "fieldPath": "metadata.labels['rbg.workloads.x-k8s.io/component-name']"
+                                    }
+                                }
+                            },
+                            {
+                                "name": "RBG_GROUP_NAME",
+                                "value": "budget"
+                            },
+                            {
+                                "name": "RBG_ROLE_INDEX",
+                                "valueFrom": {
+                                    "fieldRef": {
+                                        "apiVersion": "v1",
+                                        "fieldPath": "metadata.labels['rbg.workloads.x-k8s.io/role-instance-index']"
+                                    }
+                                }
+                            },
+                            {
+                                "name": "RBG_ROLE_INSTANCE_NAME",
+                                "valueFrom": {
+                                    "fieldRef": {
+                                        "apiVersion": "v1",
+                                        "fieldPath": "metadata.labels['rbg.workloads.x-k8s.io/role-instance-name']"
+                                    }
+                                }
+                            },
+                            {
+                                "name": "RBG_ROLE_NAME",
+                                "value": "worker"
+                            },
+                            {
+                                "name": "RBG_LWP_LEADER_ADDRESS",
+                                "value": "$(RBG_ROLE_INSTANCE_NAME)-0.s-budget-worker.pr650-live-1797337623-071c6cf6d59e3529"
+                            },
+                            {
+                                "name": "RBG_LWP_WORKER_INDEX",
+                                "valueFrom": {
+                                    "fieldRef": {
+                                        "apiVersion": "v1",
+                                        "fieldPath": "metadata.labels['rbg.workloads.x-k8s.io/component-index']"
+                                    }
+                                }
+                            },
+                            {
+                                "name": "RBG_LWP_GROUP_SIZE",
+                                "valueFrom": {
+                                    "fieldRef": {
+                                        "apiVersion": "v1",
+                                        "fieldPath": "metadata.labels['rbg.workloads.x-k8s.io/component-size']"
+                                    }
+                                }
+                            }
+                        ],
+                        "image": "busybox:1.36",
+                        "imagePullPolicy": "IfNotPresent",
+                        "name": "main",
+                        "readinessProbe": {
+                            "exec": {
+                                "command": [
+                                    "test",
+                                    "-f",
+                                    "/tmp/ready"
+                                ]
+                            },
+                            "failureThreshold": 3,
+                            "periodSeconds": 1,
+                            "successThreshold": 1,
+                            "timeoutSeconds": 1
+                        },
+                        "resources": {},
+                        "terminationMessagePath": "/dev/termination-log",
+                        "terminationMessagePolicy": "File",
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/etc/rbg",
+                                "name": "rbg-cluster-config",
+                                "readOnly": true
+                            },
+                            {
+                                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                                "name": "kube-api-access-9cb6k",
+                                "readOnly": true
+                            }
+                        ]
+                    }
+                ],
+                "dnsConfig": {
+                    "nameservers": [
+                        "169.254.20.10",
+                        "192.168.0.10"
+                    ],
+                    "options": [
+                        {
+                            "name": "ndots",
+                            "value": "3"
+                        },
+                        {
+                            "name": "timeout",
+                            "value": "1"
+                        },
+                        {
+                            "name": "attempts",
+                            "value": "2"
+                        }
+                    ],
+                    "searches": [
+                        "pr650-live-1797337623-071c6cf6d59e3529.svc.cluster.local",
+                        "svc.cluster.local",
+                        "cluster.local"
+                    ]
+                },
+                "dnsPolicy": "None",
+                "enableServiceLinks": true,
+                "nodeName": "cn-hongkong.10.87.219.174",
+                "preemptionPolicy": "PreemptLowerPriority",
+                "priority": 0,
+                "readinessGates": [
+                    {
+                        "conditionType": "InPlaceUpdateReady"
+                    },
+                    {
+                        "conditionType": "InstancePodReady"
+                    }
+                ],
+                "restartPolicy": "Always",
+                "schedulerName": "default-scheduler",
+                "securityContext": {},
+                "serviceAccount": "default",
+                "serviceAccountName": "default",
+                "terminationGracePeriodSeconds": 30,
+                "tolerations": [
+                    {
+                        "effect": "NoExecute",
+                        "key": "node.kubernetes.io/not-ready",
+                        "operator": "Exists",
+                        "tolerationSeconds": 300
+                    },
+                    {
+                        "effect": "NoExecute",
+                        "key": "node.kubernetes.io/unreachable",
+                        "operator": "Exists",
+                        "tolerationSeconds": 300
+                    }
+                ],
+                "volumes": [
+                    {
+                        "configMap": {
+                            "defaultMode": 420,
+                            "items": [
+                                {
+                                    "key": "config.yaml",
+                                    "path": "config.yaml"
+                                }
+                            ],
+                            "name": "budget"
+                        },
+                        "name": "rbg-cluster-config"
+                    },
+                    {
+                        "name": "kube-api-access-9cb6k",
+                        "projected": {
+                            "defaultMode": 420,
+                            "sources": [
+                                {
+                                    "serviceAccountToken": {
+                                        "expirationSeconds": 3607,
+                                        "path": "token"
+                                    }
+                                },
+                                {
+                                    "configMap": {
+                                        "items": [
+                                            {
+                                                "key": "ca.crt",
+                                                "path": "ca.crt"
+                                            }
+                                        ],
+                                        "name": "kube-root-ca.crt"
+                                    }
+                                },
+                                {
+                                    "downwardAPI": {
+                                        "items": [
+                                            {
+                                                "fieldRef": {
+                                                    "apiVersion": "v1",
+                                                    "fieldPath": "metadata.namespace"
+                                                },
+                                                "path": "namespace"
+                                            }
+                                        ]
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                ]
+            },
+            "status": {
+                "conditions": [
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-15T12:27:19Z",
+                        "status": "True",
+                        "type": "InPlaceUpdateReady"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-15T12:27:21Z",
+                        "message": "[]",
+                        "status": "True",
+                        "type": "InstancePodReady"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-15T12:27:20Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "PodReadyToStartContainers"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-15T12:27:19Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "Initialized"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-15T12:27:22Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "Ready"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-15T12:27:21Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "ContainersReady"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-15T12:27:19Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "PodScheduled"
+                    }
+                ],
+                "containerStatuses": [
+                    {
+                        "containerID": "containerd://9da57284b24906c6f7cd05bafbaa7aa7458a08cec029328785d6ad2f836e2039",
+                        "image": "docker.io/library/busybox:1.36",
+                        "imageID": "docker.io/library/busybox@sha256:73aaf090f3d85aa34ee199857f03fa3a95c8ede2ffd4cc2cdb5b94e566b11662",
+                        "lastState": {},
+                        "name": "main",
+                        "ready": true,
+                        "resources": {},
+                        "restartCount": 0,
+                        "started": true,
+                        "state": {
+                            "running": {
+                                "startedAt": "2026-12-15T12:27:20Z"
+                            }
+                        },
+                        "user": {
+                            "linux": {
+                                "gid": 0,
+                                "supplementalGroups": [
+                                    0,
+                                    10
+                                ],
+                                "uid": 0
+                            }
+                        },
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/etc/rbg",
+                                "name": "rbg-cluster-config",
+                                "readOnly": true,
+                                "recursiveReadOnly": "Disabled"
+                            },
+                            {
+                                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                                "name": "kube-api-access-9cb6k",
+                                "readOnly": true,
+                                "recursiveReadOnly": "Disabled"
+                            }
+                        ]
+                    }
+                ],
+                "hostIP": "10.87.219.174",
+                "hostIPs": [
+                    {
+                        "ip": "10.87.219.174"
+                    }
+                ],
+                "observedGeneration": 1,
+                "phase": "Running",
+                "podIP": "10.87.219.254",
+                "podIPs": [
+                    {
+                        "ip": "10.87.219.254"
+                    }
+                ],
+                "qosClass": "BestEffort",
+                "resources": {},
+                "startTime": "2026-12-15T12:27:19Z"
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}

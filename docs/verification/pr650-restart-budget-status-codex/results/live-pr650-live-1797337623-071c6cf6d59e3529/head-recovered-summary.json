@@ -1,0 +1,121 @@
+{
+  "rbg": {
+    "generation": 1,
+    "observedGeneration": 1,
+    "conditions": [
+      {
+        "type": "Ready",
+        "status": "True",
+        "reason": "AllRolesReady",
+        "observedGeneration": 1,
+        "message": "All roles are ready"
+      },
+      {
+        "type": "RollingUpdateInProgress",
+        "status": "False",
+        "reason": "AllRolesUpdated",
+        "observedGeneration": 1,
+        "message": "All target role workloads are updated and ready"
+      },
+      {
+        "type": "Degraded",
+        "status": "False",
+        "reason": "AsExpected",
+        "observedGeneration": 1,
+        "message": "all roles have automatic group recovery available"
+      },
+      {
+        "type": "Progressing",
+        "status": "False",
+        "reason": "Converged",
+        "observedGeneration": 1,
+        "message": ""
+      }
+    ]
+  },
+  "ris": {
+    "generation": 2,
+    "observedGeneration": 2,
+    "conditions": [
+      {
+        "type": "Progressing",
+        "status": "False",
+        "reason": "Converged",
+        "observedGeneration": 2,
+        "message": null
+      },
+      {
+        "type": "Established",
+        "status": "True",
+        "reason": "InstancesEstablished",
+        "observedGeneration": null,
+        "message": "the set has established the instances of a previous target"
+      },
+      {
+        "type": "Degraded",
+        "status": "False",
+        "reason": "AsExpected",
+        "observedGeneration": 2,
+        "message": "all RoleInstances have automatic group recovery available"
+      }
+    ]
+  },
+  "ri": {
+    "generation": 1,
+    "observedGeneration": 1,
+    "conditions": [
+      {
+        "type": "RoleInstanceReady",
+        "status": "True",
+        "reason": "Ready",
+        "observedGeneration": null,
+        "message": null
+      },
+      {
+        "type": "RoleInstanceAllPodsReady",
+        "status": "True",
+        "reason": "PodsReady",
+        "observedGeneration": null,
+        "message": "Ready"
+      },
+      {
+        "type": "Progressing",
+        "status": "False",
+        "reason": "Converged",
+        "observedGeneration": 1,
+        "message": null
+      }
+    ]
+  },
+  "restartBudgetExhausted": null,
+  "pods": [
+    {
+      "name": "budget-worker-0-0",
+      "uid": "b3afd872-8870-445d-b0ee-ea455734c7fd",
+      "phase": "Running",
+      "ready": [
+        "True"
+      ],
+      "restarts": [
+        {
+          "name": "main",
+          "restartCount": 0
+        }
+      ]
+    },
+    {
+      "name": "budget-worker-0-1",
+      "uid": "34484a1d-346b-4c45-bf24-227896bb79ac",
+      "phase": "Running",
+      "ready": [
+        "True"
+      ],
+      "restarts": [
+        {
+          "name": "main",
+          "restartCount": 0
+        }
+      ]
+    }
+  ]
+}

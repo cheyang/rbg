@@ -1,0 +1,7 @@
+=== RUN   TestPR650ReportRoleObservationErrorRetainsRestartBudgetContract
+    pr650_verification_test.go:100: fresh child restart-budget evidence was erased: &Condition{Type:Progressing,Status:Unknown,ObservedGeneration:6,LastTransitionTime:2026-12-15 20:20:42.522289418 +0800 CST m=+0.104036015,Reason:ObservationIncomplete,Message:rollout status read timed out,}
+--- FAIL: TestPR650ReportRoleObservationErrorRetainsRestartBudgetContract (0.08s)
+FAIL
+FAIL	sigs.k8s.io/rbgs/internal/controller/workloads	0.112s
+FAIL
+exit_status=1
