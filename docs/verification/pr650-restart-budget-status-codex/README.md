@@ -1,8 +1,12 @@
 # PR #650 restart-budget status verification
 
-Draft evidence for https://github.com/sgl-project/rbg/pull/650. The reviewed head is `ecf70f59aa0490f8f2d5602d1cc8b8db15b91dce`; the merge-base is `4f728fa76be2ec743ee2cfe1d0030bab2406525e`. The verification branch is `verify/pr650-restart-budget-status-codex`. Production code is unchanged. The live run used `f417bdd7ffe0de7ac975dc482c25c9a7d38ae897`; the only later delta removes release documentation and leaves the controller code unchanged.
+Draft evidence for https://github.com/sgl-project/rbg/pull/650. The reviewed head is `ba5ce87f9c10fb9b523f49aaf3ddbef8d6b878f5`; the merge-base is `4f728fa76be2ec743ee2cfe1d0030bab2406525e`. The verification branch is `verify/pr650-restart-budget-status-codex`. Production code is unchanged. The live run used `f417bdd7ffe0de7ac975dc482c25c9a7d38ae897`; later commits address review feedback, including B1.
 
-No GitHub review, issue comment, or inline comment has been published.
+Two reproduction notes were posted to the existing B1 thread on 2026-12-15. No standalone review verdict has been published, and no comment has been posted about `ba5ce87f`.
+
+## Current round: `ba5ce87f`
+
+`7f7a1f4a` refreshes child evidence in `reportRoleObservationError` and retains it through the rollout-observation error. `ba5ce87f` addresses the remaining review feedback. On the latest head, `scripts/re-verify.sh` reports `B1=FIXED`, `A1=FIXED (pass=2)`, and `RESULT: all findings fixed`. The earlier reproduction below remains as the negative control.
 
 ## How to run
 
@@ -34,12 +38,12 @@ The literal all-`Recovering` report is refuted on the current merge-base. The re
 | --- | --- | --- | --- | --- |
 | P0 | Base RIS/RBG expose the missing propagation | RIS=`InstancesNotReady`, RBG=`RolesNotReady` after a real exit | Confirmed | `results/live-pr650-live-1797337623-071c6cf6d59e3529/base-exhausted-summary.json` |
 | A1 | PR reports the dedicated reason and recovers at all levels | Both parents moved to `RestartBudgetExceeded`; `recover=true` replaced both Pods and restored current-generation `False/Converged` at RI/RIS/RBG | Confirmed | `results/live-pr650-live-1797337623-071c6cf6d59e3529/head-exhausted-summary.json`, `head-recovered-summary.json`, `results/head-envtest-restart-policy.log` |
-| B1 | A role-observation error retains fresh child restart-budget evidence and appends the incomplete observation | The test got `Unknown/ObservationIncomplete` even though both current RIS objects still reported `RestartBudgetExceeded` | Confirmed | `results/head-b1-contract-red.log`, `results/head-b1-contract-green-with-proposed-fix.log` |
+| B1 | A role-observation error retains fresh child restart-budget evidence and appends the incomplete observation | Initially reproduced as `Unknown/ObservationIncomplete`; the contract test now passes on `ba5ce87f` | Fixed in `7f7a1f4a`, verified on latest head | `results/head-b1-contract-red.log`, `results/ba5-b1-contract-green.json` |
 | D1 | KEP precedence agrees with the residual-reason implementation | The code block places `RestartBudget` directly after `Configuration`, while the surrounding text puts it below operation blockers, activities, and pause | Confirmed, minor | `keps/502-workload-status-model/README.md:200` |
-| P1 | Initial RI Degraded carries its generation | `observedGeneration` is absent on base and on the PR head after exhaustion | Confirmed, pre-existing follow-up | `results/live-pr650-live-1797337623-071c6cf6d59e3529/base-exhausted-ri.json`, `head-exhausted-ri.json` |
+| P1 | Initial RI Degraded carries its generation | `observedGeneration` was absent on base and the earlier PR head; latest code sets it for every budget condition | Fixed in `ba5ce87f` | `results/live-pr650-live-1797337623-071c6cf6d59e3529/base-exhausted-ri.json`, latest `pkg/reconciler/roleinstance/sync/restart_budget.go` |
 | D2 | Release guidance names an actual target | `ecf70f59` reverts the release-guide paragraph, resolving the stale v0.9.0 wording found in the first round | Fixed during review | `f417bdd7..ecf70f59` diff |
 
-P1 exists in the merge-base implementation of `setBudgetCondition`, so it is not a merge gate for this PR. Setting `ObservedGeneration` for every budget condition type would address it in a separate change.
+P1 existed in the merge-base implementation of `setBudgetCondition`. The latest head sets `ObservedGeneration` for every budget condition type, so no separate follow-up is needed for it.
 
 D2 is fixed by the latest documentation-only commit. The PR body still lists release-note guidance in its Modifications and Special notes sections, so an optional description cleanup remains.
 
@@ -78,9 +82,9 @@ This issue was also raised in existing threads `discussion_r4927450533` and `dis
 | Focused RBG affinity envtest | Pass in 15.460s | `results/head-envtest-rbg-affinity.log` |
 | Historical stale-generation and establishment regressions | Pass | `results/head-historical-regressions.log` |
 | Vendor build and package listing | Pass | `results/head-vendor-packages.log` |
-| `scripts/re-verify.sh` on `ecf70f59` | B1=`STILL-BROKEN`; A1=`FIXED`, two specs passed | `results/reverify/unit.out`, `results/reverify/integration.out` |
+| `scripts/re-verify.sh` on `ba5ce87f` | B1=`FIXED`; A1=`FIXED`, two specs passed; all findings fixed | `results/ba5-b1-contract-green.json`, `results/reverify/integration.out` |
 
-The CI matrix was green at `f417bdd7`. At `ecf70f59`, lint, unit, build, and several other checks are green while the envtest/e2e jobs are still running at draft time. I did not rerun the complete envtest/e2e matrix, `make lint`, or the cluster-wide upgrade suite locally. The upgrade suite is inappropriate for this shared cluster because it deletes CRDs during teardown.
+At `ba5ce87f`, all checks except `Manifest installation e2e` were green at the latest read; that job is still running. I did not rerun the complete envtest/e2e matrix, `make lint`, or the cluster-wide upgrade suite locally. The upgrade suite is inappropriate for this shared cluster because it deletes CRDs during teardown.
 
 ## Continuing after the fix
 
