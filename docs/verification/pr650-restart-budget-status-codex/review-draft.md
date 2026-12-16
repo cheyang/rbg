@@ -57,4 +57,4 @@ The verification harness, raw objects, logs, and rerun instructions are in `docs
 
 ## Status
 
-Draft only. Two B1 reproduction notes were posted to the existing thread on 2026-12-15. No standalone review verdict has been published, and no new comment is proposed for the verified fix. The release-guide issue is fixed, although its existing thread remains open and can be resolved by the author.
+Draft only. Two B1 reproduction notes were posted to the existing thread on 2026-12-15. B2/B3 evidence was posted to their existing threads on 2026-12-16 (`discussion_r4942865650`, `discussion_r4942867653`). No standalone review verdict has been published. The release-guide issue is fixed, although its existing thread remains open and can be resolved by the author.

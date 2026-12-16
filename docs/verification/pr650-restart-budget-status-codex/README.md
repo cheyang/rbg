@@ -2,7 +2,7 @@
 
 Draft evidence for https://github.com/sgl-project/rbg/pull/650. The reviewed head is `ba5ce87f9c10fb9b523f49aaf3ddbef8d6b878f5`; the merge-base is `4f728fa76be2ec743ee2cfe1d0030bab2406525e`. The verification branch is `verify/pr650-restart-budget-status-codex`. Production code is unchanged. The live run used `f417bdd7ffe0de7ac975dc482c25c9a7d38ae897`; later commits address review feedback, including B1.
 
-Two reproduction notes were posted to the existing B1 thread on 2026-12-15. No standalone review verdict has been published, and no comment has been posted about `ba5ce87f`.
+Two reproduction notes were posted to the existing B1 thread on 2026-12-15. On 2026-12-16, B2/B3 evidence was posted to their existing threads: `discussion_r4942865650` and `discussion_r4942867653`. No standalone review verdict has been published.
 
 ## Current round: `ba5ce87f`
 
