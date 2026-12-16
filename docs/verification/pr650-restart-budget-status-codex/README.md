@@ -6,7 +6,7 @@ Two reproduction notes were posted to the existing B1 thread on 2026-12-15. No s
 
 ## Current round: `ba5ce87f`
 
-`7f7a1f4a` refreshes child evidence in `reportRoleObservationError` and retains it through the rollout-observation error. `ba5ce87f` addresses the remaining review feedback. On the latest head, `scripts/re-verify.sh` reports `B1=FIXED`, `A1=FIXED (pass=2)`, and `RESULT: all findings fixed`. The earlier reproduction below remains as the negative control.
+`7f7a1f4a` refreshes child evidence in `reportRoleObservationError` and retains it through the rollout-observation error. B1 and A1 pass on `ba5ce87f`. Two follow-up precedence contracts fail on the same head: B2 (`runtime observation failure masks PermissionDenied`) and B3 (`unclassified own failure masks PermissionDenied`). The current result is therefore `B1=FIXED`, `A1=FIXED`, `B2=STILL-BROKEN`, `B3=STILL-BROKEN`; approval is not recommended yet.
 
 ## How to run
 
@@ -42,6 +42,8 @@ The literal all-`Recovering` report is refuted on the current merge-base. The re
 | D1 | KEP precedence agrees with the residual-reason implementation | The code block places `RestartBudget` directly after `Configuration`, while the surrounding text puts it below operation blockers, activities, and pause | Confirmed, minor | `keps/502-workload-status-model/README.md:200` |
 | P1 | Initial RI Degraded carries its generation | `observedGeneration` was absent on base and the earlier PR head; latest code sets it for every budget condition | Fixed in `ba5ce87f` | `results/live-pr650-live-1797337623-071c6cf6d59e3529/base-exhausted-ri.json`, latest `pkg/reconciler/roleinstance/sync/restart_budget.go` |
 | D2 | Release guidance names an actual target | `ecf70f59` reverts the release-guide paragraph, resolving the stale v0.9.0 wording found in the first round | Fixed during review | `f417bdd7..ecf70f59` diff |
+| B2 | Runtime-fact read failure must not hide a higher-priority child blocker | With one RIS reporting PermissionDenied and another RestartBudgetExceeded, a CoordinatedPolicy read timeout produces RestartBudgetExceeded | Confirmed on `ba5ce87f` | `results/ba5-b2-b3-contract-red.log` |
+| B3 | Unclassified own failure must not hide a higher-priority child blocker | With the same child facts and no runtime-fact error, an unclassified own operation error produces RestartBudgetExceeded instead of PermissionDenied | Confirmed on `ba5ce87f` | `results/ba5-b2-b3-contract-red.log` |
 
 P1 existed in the merge-base implementation of `setBudgetCondition`. The latest head sets `ObservedGeneration` for every budget condition type, so no separate follow-up is needed for it.
 
@@ -84,7 +86,7 @@ This issue was also raised in existing threads `discussion_r4927450533` and `dis
 | Vendor build and package listing | Pass | `results/head-vendor-packages.log` |
 | `scripts/re-verify.sh` on `ba5ce87f` | B1=`FIXED`; A1=`FIXED`, two specs passed; all findings fixed | `results/ba5-b1-contract-green.json`, `results/reverify/integration.out` |
 
-At `ba5ce87f`, all checks except `Manifest installation e2e` were green at the latest read; that job is still running. I did not rerun the complete envtest/e2e matrix, `make lint`, or the cluster-wide upgrade suite locally. The upgrade suite is inappropriate for this shared cluster because it deletes CRDs during teardown.
+At `ba5ce87f`, all CI checks were green at the latest read. I did not rerun the complete envtest/e2e matrix, `make lint`, or the cluster-wide upgrade suite locally. The upgrade suite is inappropriate for this shared cluster because it deletes CRDs during teardown.
 
 ## Continuing after the fix
 

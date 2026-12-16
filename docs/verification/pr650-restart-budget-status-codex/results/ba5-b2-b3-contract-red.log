@@ -1,0 +1,10 @@
+=== RUN   TestPR650RuntimeFailureDoesNotMaskHigherPriorityChildBlocker
+    pr650_precedence_verification_test.go:105: runtime observation failure masked PermissionDenied with a lower-priority reason: &Condition{Type:Progressing,Status:True,ObservedGeneration:6,LastTransitionTime:2026-12-16 16:33:31.61538995 +0800 CST m=+0.082607143,Reason:RestartBudgetExceeded,Message:RestartBudgetExceeded affects 1 role decode; observation incomplete: get CoordinatedPolicy default/inference: coordinated policy read timed out,}
+--- FAIL: TestPR650RuntimeFailureDoesNotMaskHigherPriorityChildBlocker (0.07s)
+=== RUN   TestPR650UnclassifiedOwnFailureDoesNotMaskHigherPriorityChildBlocker
+    pr650_precedence_verification_test.go:126: unclassified own failure masked PermissionDenied with a lower-priority reason: &Condition{Type:Progressing,Status:True,ObservedGeneration:6,LastTransitionTime:2026-12-16 16:33:31.616928666 +0800 CST m=+0.084145880,Reason:RestartBudgetExceeded,Message:RestartBudgetExceeded affects 1 role decode,}
+--- FAIL: TestPR650UnclassifiedOwnFailureDoesNotMaskHigherPriorityChildBlocker (0.00s)
+FAIL
+FAIL	sigs.k8s.io/rbgs/internal/controller/workloads	0.092s
+FAIL
+exit_status=1
