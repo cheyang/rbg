@@ -6,7 +6,8 @@
   "baseSha": "4f728fa76be2ec743ee2cfe1d0030bab2406525e",
   "harnessPaths": [
     "docs/verification/pr650-restart-budget-status-codex",
-    "internal/controller/workloads/pr650_verification_test.go"
+    "internal/controller/workloads/pr650_verification_test.go",
+    "internal/controller/workloads/pr650_precedence_verification_test.go"
   ],
   "premise": {
     "id": "P0",
@@ -23,7 +24,7 @@
   "layers": {
     "unit": {
       "kind": "gotest",
-      "cmd": "go test ./internal/controller/workloads -run '^TestPR650ReportRoleObservationErrorRetainsRestartBudgetContract$' -count=1 -json"
+      "cmd": "go test ./internal/controller/workloads -run '^TestPR650' -count=1 -json"
     },
     "integration": {
       "kind": "ginkgo",
@@ -43,6 +44,18 @@
       "polarity": "contract",
       "layer": "integration",
       "match": ["stateful", "stateless"]
+    },
+    {
+      "id": "B2",
+      "polarity": "contract",
+      "layer": "unit",
+      "match": ["TestPR650RuntimeFailureDoesNotMaskHigherPriorityChildBlocker"]
+    },
+    {
+      "id": "B3",
+      "polarity": "contract",
+      "layer": "unit",
+      "match": ["TestPR650UnclassifiedOwnFailureDoesNotMaskHigherPriorityChildBlocker"]
     }
   ],
   "liveNote": "L3 uses a real Kubernetes cluster. Run 00-setup.sh, 01-build-scoped.sh, then 10-live-ab.sh with KUBECONFIG set and PR650_BASE_DIR pointing to a worktree detached at baseSha. The scenario captures base exhaustion, swaps to the PR controller, and requires recover=true to replace both Pods and restore current-generation Converged at RI/RIS/RBG. 99-teardown.sh deletes only the owned namespace. Preflight exit 2 requires explicit review; PR650_ALLOW_INCOMPLETE_PREFLIGHT=1 is only for the documented unreadable, unrelated /manager processes on this machine."
