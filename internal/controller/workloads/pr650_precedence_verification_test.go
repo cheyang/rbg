@@ -126,3 +126,29 @@ func TestPR650UnclassifiedOwnFailureDoesNotMaskHigherPriorityChildBlocker(t *tes
 		t.Fatalf("unclassified own failure masked PermissionDenied with a lower-priority reason: %+v", progressing)
 	}
 }
+
+// Contract: a claimability failure is an unconfirmed child, not a deliberately
+// absent dependency-gated child whose recovery state can be cleared by a sibling.
+func TestPR650ClaimabilityFailureDoesNotBecomeDependencyGatedClearance(t *testing.T) {
+	rbg := newProgressingRBG()
+	observations := map[string]risObservation{
+		"prefill": {exists: false, claimabilityFailure: true},
+		"decode": {
+			exists:     true,
+			generation: rbg.Generation,
+			degraded: &workloadsv1alpha2.RoleInstanceSetCondition{
+				Type:               workloadsv1alpha2.RoleInstanceSetDegraded,
+				Status:             corev1.ConditionFalse,
+				Reason:             workloadconstants.DegradedReasonAsExpected,
+				ObservedGeneration: rbg.Generation,
+			},
+		},
+	}
+	r := &RoleBasedGroupReconciler{}
+	r.updateRBGDegradedCondition(rbg, observations, rbgRuntimeFacts{depsNotReady: []string{"decode"}})
+
+	degraded := apimeta.FindStatusCondition(rbg.Status.Conditions, string(workloadsv1alpha2.RoleBasedGroupDegraded))
+	if degraded == nil || degraded.Status != metav1.ConditionUnknown || degraded.Reason != workloadconstants.DegradedReasonObservationIncomplete {
+		t.Fatalf("foreign child was incorrectly treated as dependency-gated clearance: %+v", degraded)
+	}
+}

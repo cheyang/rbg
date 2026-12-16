@@ -1,7 +1,7 @@
 {
   "topic": "pr650-restart-budget-status-codex",
   "pr": "https://github.com/sgl-project/rbg/pull/650",
-  "reviewedHead": "ba5ce87f9c10fb9b523f49aaf3ddbef8d6b878f5",
+  "reviewedHead": "b5cd8c518220f520b7896f90d44d5a30a51c757b",
   "liveCodeHead": "f417bdd7ffe0de7ac975dc482c25c9a7d38ae897",
   "baseSha": "4f728fa76be2ec743ee2cfe1d0030bab2406525e",
   "harnessPaths": [
@@ -56,6 +56,12 @@
       "polarity": "contract",
       "layer": "unit",
       "match": ["TestPR650UnclassifiedOwnFailureDoesNotMaskHigherPriorityChildBlocker"]
+    },
+    {
+      "id": "B4",
+      "polarity": "contract",
+      "layer": "unit",
+      "match": ["TestPR650ClaimabilityFailureDoesNotBecomeDependencyGatedClearance"]
     }
   ],
   "liveNote": "L3 uses a real Kubernetes cluster. Run 00-setup.sh, 01-build-scoped.sh, then 10-live-ab.sh with KUBECONFIG set and PR650_BASE_DIR pointing to a worktree detached at baseSha. The scenario captures base exhaustion, swaps to the PR controller, and requires recover=true to replace both Pods and restore current-generation Converged at RI/RIS/RBG. 99-teardown.sh deletes only the owned namespace. Preflight exit 2 requires explicit review; PR650_ALLOW_INCOMPLETE_PREFLIGHT=1 is only for the documented unreadable, unrelated /manager processes on this machine."
