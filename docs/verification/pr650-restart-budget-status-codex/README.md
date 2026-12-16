@@ -1,12 +1,14 @@
 # PR #650 restart-budget status verification
 
-Draft evidence for https://github.com/sgl-project/rbg/pull/650. The reviewed head is `ba5ce87f9c10fb9b523f49aaf3ddbef8d6b878f5`; the merge-base is `4f728fa76be2ec743ee2cfe1d0030bab2406525e`. The verification branch is `verify/pr650-restart-budget-status-codex`. Production code is unchanged. The live run used `f417bdd7ffe0de7ac975dc482c25c9a7d38ae897`; later commits address review feedback, including B1.
+Draft evidence for https://github.com/sgl-project/rbg/pull/650. The reviewed head is `b5cd8c518220f520b7896f90d44d5a30a51c757b`; the merge-base is `4f728fa76be2ec743ee2cfe1d0030bab2406525e`. The verification branch is `verify/pr650-restart-budget-status-codex`. Production code is unchanged. The live run used `f417bdd7ffe0de7ac975dc482c25c9a7d38ae897`; later commits address review feedback, including B1.
 
 Two reproduction notes were posted to the existing B1 thread on 2026-12-15. On 2026-12-16, B2/B3 evidence was posted to their existing threads: `discussion_r4942865650` and `discussion_r4942867653`. No standalone review verdict has been published.
 
-## Current round: `ba5ce87f`
+## Current round: `b5cd8c51`
 
-`7f7a1f4a` refreshes child evidence in `reportRoleObservationError` and retains it through the rollout-observation error. B1 and A1 pass on `ba5ce87f`. Two follow-up precedence contracts fail on the same head: B2 (`runtime observation failure masks PermissionDenied`) and B3 (`unclassified own failure masks PermissionDenied`). The current result is therefore `B1=FIXED`, `A1=FIXED`, `B2=STILL-BROKEN`, `B3=STILL-BROKEN`; approval is not recommended yet.
+`7f7a1f4a` fixes B1, and `b5cd8c51` fixes B2/B3 by evaluating family precedence before budget retention. Those contracts now pass. B4 remains reproducible: a foreign RIS occupying a dependency-gated role is treated as deliberately absent, so an owned sibling can incorrectly produce `Degraded=False/AsExpected`. The current result is `B1=FIXED`, `A1=FIXED`, `B2=FIXED`, `B3=FIXED`, `B4=STILL-BROKEN`.
+
+The first B4 fixture accidentally put the foreign RIS on the non-dependent role and produced a false pass. Moving it to the dependent role makes the contract fail as expected. Evidence: `results/b5cd-b4-contract-red.log`.
 
 ## How to run
 
@@ -42,8 +44,9 @@ The literal all-`Recovering` report is refuted on the current merge-base. The re
 | D1 | KEP precedence agrees with the residual-reason implementation | The code block places `RestartBudget` directly after `Configuration`, while the surrounding text puts it below operation blockers, activities, and pause | Confirmed, minor | `keps/502-workload-status-model/README.md:200` |
 | P1 | Initial RI Degraded carries its generation | `observedGeneration` was absent on base and the earlier PR head; latest code sets it for every budget condition | Fixed in `ba5ce87f` | `results/live-pr650-live-1797337623-071c6cf6d59e3529/base-exhausted-ri.json`, latest `pkg/reconciler/roleinstance/sync/restart_budget.go` |
 | D2 | Release guidance names an actual target | `ecf70f59` reverts the release-guide paragraph, resolving the stale v0.9.0 wording found in the first round | Fixed during review | `f417bdd7..ecf70f59` diff |
-| B2 | Runtime-fact read failure must not hide a higher-priority child blocker | With one RIS reporting PermissionDenied and another RestartBudgetExceeded, a CoordinatedPolicy read timeout produces RestartBudgetExceeded | Confirmed on `ba5ce87f` | `results/ba5-b2-b3-contract-red.log` |
-| B3 | Unclassified own failure must not hide a higher-priority child blocker | With the same child facts and no runtime-fact error, an unclassified own operation error produces RestartBudgetExceeded instead of PermissionDenied | Confirmed on `ba5ce87f` | `results/ba5-b2-b3-contract-red.log` |
+| B2 | Runtime-fact read failure must not hide a higher-priority child blocker | `b5cd8c51` computes confirmed observed blockers before budget retention; PermissionDenied wins | Fixed on latest head | `results/ba5-b2-b3-contract-red.log` (negative control) |
+| B3 | Unclassified own failure must not hide a higher-priority child blocker | `b5cd8c51` computes the documented family precedence before the childBlocker fallback; PermissionDenied wins | Fixed on latest head | `results/ba5-b2-b3-contract-red.log` (negative control) |
+| B4 | A claimability failure must not become dependency-gated clearance | A foreign RIS on the dependent role plus an owned Degraded=False sibling produces RBG Degraded=False/AsExpected instead of Unknown/ObservationIncomplete | Confirmed on `b5cd8c51` | `results/b5cd-b4-contract-red.log` |
 
 P1 existed in the merge-base implementation of `setBudgetCondition`. The latest head sets `ObservedGeneration` for every budget condition type, so no separate follow-up is needed for it.
 
@@ -84,7 +87,7 @@ This issue was also raised in existing threads `discussion_r4927450533` and `dis
 | Focused RBG affinity envtest | Pass in 15.460s | `results/head-envtest-rbg-affinity.log` |
 | Historical stale-generation and establishment regressions | Pass | `results/head-historical-regressions.log` |
 | Vendor build and package listing | Pass | `results/head-vendor-packages.log` |
-| `scripts/re-verify.sh` on `ba5ce87f` | B1=`FIXED`; A1=`FIXED`, two specs passed; all findings fixed | `results/ba5-b1-contract-green.json`, `results/reverify/integration.out` |
+| `scripts/re-verify.sh` on `b5cd8c51` | B1/A1/B2/B3=`FIXED`; B4=`STILL-BROKEN` | `results/b5cd-b4-contract-red.log`, `results/reverify/integration.out` |
 
 At `ba5ce87f`, all CI checks were green at the latest read. I did not rerun the complete envtest/e2e matrix, `make lint`, or the cluster-wide upgrade suite locally. The upgrade suite is inappropriate for this shared cluster because it deletes CRDs during teardown.
 

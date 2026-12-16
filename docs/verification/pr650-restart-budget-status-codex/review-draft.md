@@ -2,7 +2,7 @@
 
 ## Verdict
 
-REQUEST_CHANGES. B1 is fixed on `ba5ce87f9c10fb9b523f49aaf3ddbef8d6b878f5`, but two new precedence contract tests reproduce `RestartBudgetExceeded` masking a higher-priority `PermissionDenied`. The current results are `B1=FIXED`, `A1=FIXED`, `B2=STILL-BROKEN`, and `B3=STILL-BROKEN`.
+REQUEST_CHANGES. `b5cd8c518220f520b7896f90d44d5a30a51c757b` fixes B2/B3, and B1/A1 still pass. B4 remains: a claimability failure on a dependency-gated role is incorrectly treated as deliberately absent, allowing RBG `Degraded=False/AsExpected` instead of `Unknown/ObservationIncomplete`.
 
 ## Problem being solved
 
@@ -16,8 +16,9 @@ On the PR controller, both parents report `RestartBudgetExceeded`. After `recove
 | --- | --- | --- | --- | --- |
 | B1 | Fixed | `internal/controller/workloads/rolebasedgroup_progressing.go` | `7f7a1f4a` refreshes `entryBlockers.child` and retains it through `reportRoleObservationError`. The contract test and the author's new regression tests pass on `ba5ce87f`. | Verified by `scripts/re-verify.sh`: `B1=FIXED`. |
 | D1 | Minor | `keps/502-workload-status-model/README.md:202` | The precedence block places `RestartBudget` immediately after `Configuration`, contradicting the new residual-reason text and the implementation. Move it below operation blockers, activity, and pause, or rewrite the block to separate blocker precedence from the residual budget reason. | Direct documentation review, introduced by this PR. |
-| B2 | Major / Should | `internal/controller/workloads/rolebasedgroup_progressing.go:228` | A runtime-fact read failure takes the retained-budget early return without consulting higher-priority blockers from successful RIS reads. With one RIS reporting PermissionDenied and another reporting budget exhaustion, a CoordinatedPolicy timeout returns RestartBudgetExceeded. Compute confirmed blockers from the successful observations before retaining the residual budget fact. | Unit reproduction on `ba5ce87f`; see `results/ba5-b2-b3-contract-red.log`. |
-| B3 | Major / Should | `internal/controller/workloads/rolebasedgroup_progressing.go:427` | An unclassified own operation error replaces the condition with the child budget fact even when every RIS read succeeds and one reports PermissionDenied. Run the documented family-precedence computation first and use the budget fact only when no higher-priority confirmed blocker is available. | Unit reproduction on `ba5ce87f`; see `results/ba5-b2-b3-contract-red.log`. |
+| B2 | Fixed | `internal/controller/workloads/rolebasedgroup_progressing.go` | `b5cd8c51` computes confirmed observed blockers before budget retention. The independent runtime-failure contract now passes. | Verified on latest head; the earlier failure is in `results/ba5-b2-b3-contract-red.log`. |
+| B3 | Fixed | `internal/controller/workloads/rolebasedgroup_progressing.go` | `b5cd8c51` computes family precedence before the childBlocker fallback. The independent unclassified-own-failure contract now passes. | Verified on latest head; the earlier failure is in `results/ba5-b2-b3-contract-red.log`. |
+| B4 | Major / Should | `internal/controller/workloads/rolebasedgroup_progressing.go:376` | The dependency-gated branch accepts every observed `exists:false` observation, including `claimabilityFailure`. Exclude claimability failures from `gatedMissing` so a foreign RIS remains unconfirmed and RBG Degraded becomes Unknown rather than AsExpected. | Unit reproduction on `b5cd8c51`; see `results/b5cd-b4-contract-red.log`. |
 | P1 | Fixed | `pkg/reconciler/roleinstance/sync/restart_budget.go` | A newly written RI `Degraded` condition previously omitted `observedGeneration`. Latest code sets it for every budget condition type. | Previously reproduced on base and the earlier PR head; fixed in `ba5ce87f`. |
 
 The stale v0.9.0 release guidance found in the first round was fixed by `ecf70f59`, which reverts that paragraph. The PR body still mentions the removed guidance in Modifications and Special notes; updating the description would be an optional cleanup.
@@ -49,9 +50,8 @@ The change fits the existing KEP-502 model: RI owns the exhaustion fact, RIS/RBG
 - Historical establishment and stale-generation regression tests pass.
 - On Kubernetes v1.37.2, base produced RI=`GroupRestartBudgetExceeded`, RIS=`InstancesNotReady`, RBG=`RolesNotReady`; the PR produced `RestartBudgetExceeded` at both parents.
 - `recover=true` replaced both initial Pod UIDs with two new UIDs and restored RI/RIS/RBG to current-generation `False/Converged`. The owned test namespace was deleted afterward.
-- On `ba5ce87f`, `scripts/re-verify.sh` reports `B1=FIXED`, `A1=FIXED (pass=2)`, and `RESULT: all findings fixed`.
-- All CI checks were green at the latest read of `ba5ce87f`. I did not rerun the full envtest/e2e matrix, lint, or the CRD-deleting upgrade suite locally.
-- Follow-up precedence verification on `ba5ce87f`: B1 and A1 pass, B2 and B3 fail. Raw output: `results/ba5-b2-b3-contract-red.log`.
+- On `b5cd8c51`, B1/A1/B2/B3 pass and B4 remains reproducible. Raw output: `results/b5cd-b4-contract-red.log`.
+- All CI checks were green at the latest read of `b5cd8c51`. I did not rerun the full envtest/e2e matrix, lint, or the CRD-deleting upgrade suite locally.
 
 The verification harness, raw objects, logs, and rerun instructions are in `docs/verification/pr650-restart-budget-status-codex/` on `verify/pr650-restart-budget-status-codex` at `https://github.com/cheyang/rbg`.
 
