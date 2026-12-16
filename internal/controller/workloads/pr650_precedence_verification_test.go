@@ -132,8 +132,8 @@ func TestPR650UnclassifiedOwnFailureDoesNotMaskHigherPriorityChildBlocker(t *tes
 func TestPR650ClaimabilityFailureDoesNotBecomeDependencyGatedClearance(t *testing.T) {
 	rbg := newProgressingRBG()
 	observations := map[string]risObservation{
-		"prefill": {exists: false, claimabilityFailure: true},
-		"decode": {
+		"decode": {exists: false, claimabilityFailure: true},
+		"prefill": {
 			exists:     true,
 			generation: rbg.Generation,
 			degraded: &workloadsv1alpha2.RoleInstanceSetCondition{
