@@ -1,0 +1,7 @@
+=== RUN   TestPR650ClaimabilityFailureDoesNotBecomeDependencyGatedClearance
+    pr650_precedence_verification_test.go:152: foreign child was incorrectly treated as dependency-gated clearance: &Condition{Type:Degraded,Status:False,ObservedGeneration:6,LastTransitionTime:2026-12-16 20:49:06.888296231 +0800 CST m=+0.015892005,Reason:AsExpected,Message:all roles have automatic group recovery available,}
+--- FAIL: TestPR650ClaimabilityFailureDoesNotBecomeDependencyGatedClearance (0.00s)
+FAIL
+FAIL	sigs.k8s.io/rbgs/internal/controller/workloads	0.021s
+FAIL
+exit_status=1
